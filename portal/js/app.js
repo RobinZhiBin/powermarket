@@ -255,7 +255,10 @@
 
     catalogLoadPromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "portal/data/catalog.js";
+      script.src =
+        window.location.protocol === "file:"
+          ? "portal/data/catalog.js"
+          : "portal/data/catalog.js?v=3.1.2";
       script.async = false;
       script.onload = () => {
         if (window.PMS_CATALOG) {

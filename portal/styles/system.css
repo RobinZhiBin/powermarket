@@ -953,10 +953,12 @@ body.mode-app #login-view {
 .workspace-column {
   flex: 1;
   min-width: 0;
+  max-width: 100%;
   margin-left: var(--sidebar-w);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: clip;
   transition: margin-left 0.2s ease;
 }
 
@@ -1226,6 +1228,7 @@ body.mode-app #login-view {
 /* Main Content Area */
 .main-view {
   flex: 1;
+  min-width: 0;
   padding: 22px 24px 36px;
   max-width: 1480px;
   width: 100%;
@@ -3696,9 +3699,47 @@ body.mode-app #login-view {
  * RESPONSIVE BREAKPOINTS (Tablet & Mobile 390×844)
  * ============================================================================ */
 
+@media (max-width: 1280px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topbar {
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .topbar-right {
+    gap: 7px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .search-trigger {
+    min-width: 150px;
+    max-width: 210px;
+  }
+  .user-name-label {
+    max-width: 96px;
+  }
+  .main-view {
+    padding: 18px 18px 32px;
+  }
+}
+
 @media (max-width: 1120px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .breadcrumb-root,
+  .breadcrumb-sep,
+  .search-trigger-text,
+  .kbd-chip,
+  .user-name-label {
+    display: none;
+  }
+  .search-trigger {
+    min-width: 0;
+    width: 34px;
+    padding: 0;
+    justify-content: center;
   }
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
