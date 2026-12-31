@@ -45,9 +45,85 @@
 
   const SEG7_KEYS = ["a", "b", "c", "d", "e", "f", "g"];
 
+  const APP_VERSION = "3.1.3";
   const OFFLINE_DEMO_USER = "powermarket";
   const OFFLINE_DEMO_PASS = "PMS@2026";
   const VALID_ROLES = ["grid-sim", "power-it", "ai-quant"];
+
+  const CHANGELOG_ENTRIES = [
+    {
+      version: "V3.1.3",
+      date: "2026-12-31",
+      tag: "功能新增",
+      badgeClass: "badge-blue",
+      title: "左下角版本说明与维护更新日志浮窗",
+      desc: "左下角新增版本号入口与维护记录浮窗，完整沉淀功能演进时间线；静态资源升级 ?v=3.1.3。",
+    },
+    {
+      version: "V3.1.2",
+      date: "2026-12-31",
+      tag: "体验优化",
+      badgeClass: "badge-emerald",
+      title: "静态资源防缓存与中屏笔记本适配",
+      desc: "全站 CSS/JS 与动态 catalog.js 接入版本号防缓存参数，Nginx 启用 Cache-Control: no-cache 并保留 4 项安全头；修复 1024–1280px 中等视口 KPI 与顶栏裁切。",
+    },
+    {
+      version: "V3.1.1",
+      date: "2026-12-31",
+      tag: "功能新增",
+      badgeClass: "badge-blue",
+      title: "双端 6 位 7 段式 SVG 数码管登录计数器",
+      desc: "在登录页与左下角上线工业调度台风 6 位 7 段数码管；后端认证服务新增原子落盘持久化接口（/api/auth/stats），容器重启不丢失且离线 file:// 自动回退。",
+    },
+    {
+      version: "V3.1.0",
+      date: "2026-12-31",
+      tag: "安全发布",
+      badgeClass: "badge-amber",
+      title: "统一账号登录、GitHub 开源与 ECS HTTPS 上线",
+      desc: "精简登录页为统一账号密码登录并新增 copyright 金智科技 2027 落款；上线零依赖 Python PBKDF2 认证 + Nginx :9321 Let's Encrypt IP 证书与 auth_request 全站鉴权；同步公开仓库 RobinZhiBin/powermarket。",
+    },
+    {
+      version: "V3.0.1",
+      date: "2026-12-26",
+      tag: "内容整合",
+      badgeClass: "badge-indigo",
+      title: "整合《电力市场推行痛点与瓶颈深度研究报告》",
+      desc: "新增一级「深度研究报告」4 模式模块（出版级嵌窗 / 术语浮窗全文 / 4 份底稿与 C1–C13 真源 / 4 图画廊），图谱中心扩容至 36 张 2× 高清图，全库 567 条链接 0 断链。",
+    },
+    {
+      version: "V3.0.0",
+      date: "2026-12-26",
+      tag: "课程里程碑",
+      badgeClass: "badge-emerald",
+      title: "五阶段全课程建成与 60 词条纯 Unicode 术语百科",
+      desc: "补齐第 03、04、05 课互动课堂、18 组高清图与 3 份 Python 仿真脚本，术语库扩至 60 词条纯 Unicode 上下标，全站汇聚 5 课 / 16 实验室 / 5 脚本。",
+    },
+    {
+      version: "V2.1.0",
+      date: "2026-12-26",
+      tag: "架构重构",
+      badgeClass: "badge-indigo",
+      title: "概念图谱中心、分章聚焦模式与术语浮窗",
+      desc: "补齐 8 组概念框架/系统/结构图并上线全屏灯箱；课程升级默认「分章聚焦步进模式」与 30 秒核心结论 TL;DR；推出 48 词条悬停/点击专业术语浮窗。",
+    },
+    {
+      version: "V2.0.0",
+      date: "2026-12-26",
+      tag: "系统上线",
+      badgeClass: "badge-slate",
+      title: "PMS·LAB 研学系统平台重构与第二课发布",
+      desc: "搭建登录页、课题目录、政策中心、文献库、仿真台与 ⌘K 全局检索；发布第 02 课（纯 JS 两阶段单纯形 DC-OPF、SCUC/Uplift 与 CfD 沙盘）。",
+    },
+    {
+      version: "V1.0.0",
+      date: "2026-12-26",
+      tag: "初始建库",
+      badgeClass: "badge-slate",
+      title: "五阶段学习清单、25 份一手资料库与第一课发布",
+      desc: "落盘 114 项路线清单，归档 14 份 .gov.cn 政策与 7 份 PJM/IEA 原版 PDF（16 份共 2,033 页），上线第 01 课互动网页。",
+    },
+  ];
 
   const ROUTE_META = {
     dashboard: { label: "工作台总览", title: "工作台总览" },
@@ -258,7 +334,7 @@
       script.src =
         window.location.protocol === "file:"
           ? "portal/data/catalog.js"
-          : "portal/data/catalog.js?v=3.1.2";
+          : "portal/data/catalog.js?v=" + APP_VERSION;
       script.async = false;
       script.onload = () => {
         if (window.PMS_CATALOG) {
@@ -2003,7 +2079,7 @@
       "<div>" +
       '<h1 class="view-title">研学工作台总览</h1>' +
       '<p class="view-subtitle tnum">V' +
-      escHtml(CATALOG.meta.version) +
+      escHtml(APP_VERSION) +
       " · " +
       stats.lessonReadyCount +
       " 门互动课 · " +
@@ -4164,12 +4240,121 @@
     }
   }
 
+  function renderChangelogList() {
+    const listEl = document.getElementById("changelog-list");
+    const cntEl = document.getElementById("changelog-count");
+    if (!listEl) return;
+    listEl.innerHTML =
+      '<div class="changelog-timeline">' +
+      CHANGELOG_ENTRIES.map(
+        (item, idx) =>
+          '<article class="changelog-item' +
+          (idx === 0 ? " is-latest" : "") +
+          '">' +
+          '<div class="changelog-item-meta">' +
+          '<span class="changelog-ver">' +
+          escHtml(item.version) +
+          "</span>" +
+          '<span class="changelog-date">' +
+          escHtml(item.date) +
+          "</span>" +
+          '<span class="badge ' +
+          escHtml(item.badgeClass || "badge-slate") +
+          '" style="font-size:10.5px;padding:1px 6px;">' +
+          escHtml(item.tag) +
+          "</span></div>" +
+          '<div class="changelog-item-title">' +
+          escHtml(item.title) +
+          "</div>" +
+          '<p class="changelog-item-desc">' +
+          escHtml(item.desc) +
+          "</p></article>"
+      ).join("") +
+      "</div>";
+    if (cntEl) cntEl.textContent = "共 " + CHANGELOG_ENTRIES.length + " 条维护记录";
+  }
+
+  function positionChangelogPopover() {
+    const pop = document.getElementById("version-changelog-popover");
+    const btn = document.getElementById("btn-version-changelog");
+    const bd = document.getElementById("version-changelog-backdrop");
+    if (!pop || pop.hidden) return;
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+    if (vw <= 640) {
+      pop.setAttribute("aria-modal", "true");
+      if (bd) bd.hidden = false;
+      pop.style.left = "";
+      pop.style.top = "";
+      pop.style.bottom = "";
+      return;
+    }
+
+    pop.setAttribute("aria-modal", "false");
+    if (bd) bd.hidden = true;
+
+    const popRect = pop.getBoundingClientRect();
+    const popW = popRect.width || 460;
+    const popH = popRect.height || Math.min(560, vh - 48);
+    const margin = 16;
+
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      let left = r.right + 12;
+      if (left + popW > vw - margin) {
+        left = Math.max(margin, vw - margin - popW);
+      }
+      if (left < margin) left = margin;
+
+      let top = r.bottom - popH;
+      if (top < margin) top = margin;
+      if (top + popH > vh - margin) {
+        top = Math.max(margin, vh - margin - popH);
+      }
+      pop.style.left = Math.round(left) + "px";
+      pop.style.top = Math.round(top) + "px";
+      pop.style.bottom = "auto";
+    } else {
+      pop.style.left = margin + "px";
+      pop.style.top = Math.max(margin, vh - margin - popH) + "px";
+      pop.style.bottom = "auto";
+    }
+  }
+
+  function openChangelogPopover() {
+    const pop = document.getElementById("version-changelog-popover");
+    const btn = document.getElementById("btn-version-changelog");
+    if (!pop) return;
+    renderChangelogList();
+    pop.hidden = false;
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    positionChangelogPopover();
+  }
+
+  function closeChangelogPopover() {
+    const pop = document.getElementById("version-changelog-popover");
+    const btn = document.getElementById("btn-version-changelog");
+    const bd = document.getElementById("version-changelog-backdrop");
+    if (pop) pop.hidden = true;
+    if (bd) bd.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleChangelogPopover() {
+    const pop = document.getElementById("version-changelog-popover");
+    if (!pop) return;
+    if (pop.hidden) openChangelogPopover();
+    else closeChangelogPopover();
+  }
+
   function enterLogin() {
     closeReader();
     closeSearchModal();
     closeGalleryModal();
     closeLightbox();
     closeConfirm();
+    closeChangelogPopover();
     if (window.PMSGlossaryUI) {
       window.PMSGlossaryUI.closePopover(false);
       window.PMSGlossaryUI.closeDrawer();
@@ -4376,6 +4561,33 @@
       showToast("已安全退出登录");
     });
 
+    // Version Changelog Popover controls
+    const verBtn = document.getElementById("btn-version-changelog");
+    const verPop = document.getElementById("version-changelog-popover");
+    const verClose = document.getElementById("btn-changelog-close");
+    const verBd = document.getElementById("version-changelog-backdrop");
+    if (verBtn) {
+      verBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        toggleChangelogPopover();
+      });
+    }
+    if (verClose) verClose.addEventListener("click", closeChangelogPopover);
+    if (verBd) verBd.addEventListener("click", closeChangelogPopover);
+    document.addEventListener("click", (ev) => {
+      if (
+        verPop &&
+        !verPop.hidden &&
+        !verPop.contains(ev.target) &&
+        (!verBtn || !verBtn.contains(ev.target))
+      ) {
+        closeChangelogPopover();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (verPop && !verPop.hidden) positionChangelogPopover();
+    });
+
     // Global Search Modal & Glossary Drawer
     document.getElementById("btn-open-search").addEventListener("click", openSearchModal);
     const glossaryBtn = document.getElementById("btn-open-glossary");
@@ -4512,6 +4724,7 @@
           return;
         }
         if (!document.getElementById("confirm-backdrop").hidden) closeConfirm();
+        else if (verPop && !verPop.hidden) closeChangelogPopover();
         else if (!document.getElementById("search-backdrop").hidden) closeSearchModal();
         else if (!document.getElementById("lightbox-backdrop").hidden) closeLightbox();
         else if (!document.getElementById("gallery-backdrop").hidden) closeGalleryModal();
