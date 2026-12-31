@@ -6,8 +6,13 @@ services:
     read_only: true
     env_file:
       - ./.env
+    environment:
+      - STATS_FILE=/data/login_count.json
+    tmpfs:
+      - /tmp:size=16m,mode=1777
     volumes:
       - ./auth_server.py:/app/auth_server.py:ro
+      - /opt/powermarket/data:/data:rw
     command: ["python3", "-u", "/app/auth_server.py"]
     healthcheck:
       test:

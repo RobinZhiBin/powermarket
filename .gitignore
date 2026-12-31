@@ -12,6 +12,11 @@ deploy/tls/
 *.pem
 *.key
 
+# Runtime persistence data
+data/
+deploy/data/
+login_count.json
+
 # OS & Python cache / runtime artifacts
 .DS_Store
 __pycache__/

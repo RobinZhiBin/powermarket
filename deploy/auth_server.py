@@ -19,12 +19,14 @@ from __future__ import annotations
 import argparse
 import base64
 import collections
+import datetime
 import getpass
 import hashlib
 import hmac
 import http.cookies
 import json
 import os
+import pathlib
 import secrets
 import sys
 import threading
@@ -37,6 +39,8 @@ from urllib.parse import urlsplit
 COOKIE_NAME = "pms_session"
 MAX_BODY_BYTES = 4096
 DEFAULT_PBKDF2_ITERS = 260_000
+DEFAULT_STATS_FILE = "/data/login_count.json"
+FALLBACK_STATS_FILE = "/tmp/pms_login_count.json"
 
 
 # ---------------------------------------------------------------------------
@@ -88,6 +92,97 @@ def parse_bool_env(name: str, default: bool) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# Persistent Login Counter (Thread-Safe + Atomic Write + Graceful Fallback)
+# ---------------------------------------------------------------------------
+
+class LoginCounterStore:
+    def __init__(self, primary_path: str, fallback_path: str = FALLBACK_STATS_FILE) -> None:
+        self._lock = threading.Lock()
+        self._fallback_path = pathlib.Path(fallback_path)
+        self._path = self._resolve_writable_path(pathlib.Path(primary_path))
+        self._count = self._load_count(self._path)
+
+    def _resolve_writable_path(self, candidate: pathlib.Path) -> pathlib.Path:
+        if self._can_write_path(candidate):
+            return candidate
+        sys.stderr.write(
+            f"[pms-auth] WARN: STATS_FILE path '{candidate}' is not writable; "
+            f"falling back to '{self._fallback_path}'\n"
+        )
+        sys.stderr.flush()
+        return self._fallback_path
+
+    @staticmethod
+    def _can_write_path(target: pathlib.Path) -> bool:
+        try:
+            parent = target.parent
+            parent.mkdir(parents=True, exist_ok=True)
+            probe = parent / f".pms_probe_{os.getpid()}_{threading.get_ident()}"
+            with open(probe, "wb") as f:
+                f.write(b"ok")
+            probe.unlink(missing_ok=True)
+            return True
+        except Exception:
+            return False
+
+    @staticmethod
+    def _load_count(path: pathlib.Path) -> int:
+        try:
+            if not path.exists():
+                return 0
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                val = int(data.get("loginCount", 0))
+                return max(0, val)
+        except Exception as exc:
+            sys.stderr.write(f"[pms-auth] WARN: Failed to read stats file '{path}': {exc}\n")
+            sys.stderr.flush()
+        return 0
+
+    def _atomic_write(self, path: pathlib.Path, count: int) -> None:
+        payload = {
+            "loginCount": count,
+            "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }
+        raw = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.parent / f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}"
+        with open(tmp, "wb") as f:
+            f.write(raw)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+
+    @property
+    def active_path(self) -> str:
+        return str(self._path)
+
+    def get_count(self) -> int:
+        with self._lock:
+            return self._count
+
+    def increment(self) -> int:
+        with self._lock:
+            self._count += 1
+            try:
+                self._atomic_write(self._path, self._count)
+            except Exception as exc:
+                sys.stderr.write(
+                    f"[pms-auth] WARN: Failed writing '{self._path}' ({exc}); "
+                    f"retrying fallback '{self._fallback_path}'\n"
+                )
+                sys.stderr.flush()
+                if self._path != self._fallback_path:
+                    self._path = self._fallback_path
+                    try:
+                        self._atomic_write(self._path, self._count)
+                    except Exception as exc2:
+                        sys.stderr.write(f"[pms-auth] WARN: Fallback write failed: {exc2}\n")
+                        sys.stderr.flush()
+            return self._count
+
+
+# ---------------------------------------------------------------------------
 # Auth Service State (Config + Session Signing + Sliding-Window Rate Limiter)
 # ---------------------------------------------------------------------------
 
@@ -120,6 +215,9 @@ class AuthConfig:
 
         self.rate_window_sec = max(30, int(os.environ.get("RATE_LIMIT_WINDOW_SEC", "300")))
         self.rate_max_failures = max(1, int(os.environ.get("RATE_LIMIT_MAX_FAILURES", "10")))
+
+        stats_file = os.environ.get("STATS_FILE", DEFAULT_STATS_FILE).strip() or DEFAULT_STATS_FILE
+        self.counter = LoginCounterStore(stats_file)
 
         self._lock = threading.Lock()
         self._failures: Dict[str, Deque[float]] = {}
@@ -297,6 +395,10 @@ def make_handler(cfg: AuthConfig):
                 self._send_json(200, {"status": "ok"})
                 return
 
+            if path == "/api/auth/stats":
+                self._send_json(200, {"loginCount": cfg.counter.get_count()})
+                return
+
             if path == "/api/auth/check":
                 payload = self._extract_session_payload()
                 if payload:
@@ -311,6 +413,7 @@ def make_handler(cfg: AuthConfig):
 
             if path == "/api/auth/session":
                 payload = self._extract_session_payload()
+                count = cfg.counter.get_count()
                 if payload:
                     self._send_json(
                         200,
@@ -318,10 +421,11 @@ def make_handler(cfg: AuthConfig):
                             "authenticated": True,
                             "account": payload["sub"],
                             "expiresAt": payload["exp"],
+                            "loginCount": count,
                         },
                     )
                 else:
-                    self._send_json(401, {"authenticated": False})
+                    self._send_json(401, {"authenticated": False, "loginCount": count})
                 return
 
             self._send_json(404, {"error": "not_found"})
@@ -394,6 +498,7 @@ def make_handler(cfg: AuthConfig):
                     return
 
                 cfg.clear_failures(client_ip)
+                new_count = cfg.counter.increment()
                 ttl = cfg.remember_ttl_sec if remember else cfg.session_ttl_sec
                 token = cfg.issue_token(cfg.username, ttl)
                 self._send_json(
@@ -402,6 +507,7 @@ def make_handler(cfg: AuthConfig):
                         "authenticated": True,
                         "account": cfg.username,
                         "expiresIn": ttl,
+                        "loginCount": new_count,
                     },
                     extra_headers={"Set-Cookie": cfg.build_set_cookie(token, ttl)},
                 )
@@ -461,7 +567,8 @@ def main() -> None:
     sys.stdout.write(
         f"[pms-auth] Listening on http://{cfg.host}:{cfg.port} "
         f"(user={cfg.username}, secure_cookie={cfg.cookie_secure}, "
-        f"ttl={cfg.session_ttl_sec // 3600}h/{cfg.remember_ttl_sec // 3600}h)\n"
+        f"ttl={cfg.session_ttl_sec // 3600}h/{cfg.remember_ttl_sec // 3600}h, "
+        f"stats={cfg.counter.active_path}, loginCount={cfg.counter.get_count()})\n"
     )
     sys.stdout.flush()
     try:

@@ -16,7 +16,34 @@
     ROLE: "pms_lab_role_v1",
     PROGRESS: "pms_lab_progress_v1",
     SIDEBAR: "pms_lab_sidebar_collapsed_v1",
+    OFFLINE_LOGIN_COUNT: "pms_offline_login_count",
   };
+
+  // True 7-segment chamfered hexagonal SVG geometry (viewBox 0 0 28 48)
+  const SEG7_PATHS = {
+    a: "M 5,3 L 23,3 L 20,7 L 8,7 Z",
+    b: "M 24.5,4.5 L 24.5,22.5 L 20.5,19.5 L 20.5,8.5 Z",
+    c: "M 24.5,25.5 L 24.5,43.5 L 20.5,39.5 L 20.5,28.5 Z",
+    d: "M 5,45 L 23,45 L 20,41 L 8,41 Z",
+    e: "M 3.5,25.5 L 3.5,43.5 L 7.5,39.5 L 7.5,28.5 Z",
+    f: "M 3.5,4.5 L 3.5,22.5 L 7.5,19.5 L 7.5,8.5 Z",
+    g: "M 5.5,24 L 8.5,21.5 L 19.5,21.5 L 22.5,24 L 19.5,26.5 L 8.5,26.5 Z",
+  };
+
+  const SEG7_MAP = {
+    "0": "abcdef",
+    "1": "bc",
+    "2": "abged",
+    "3": "abgcd",
+    "4": "fgbc",
+    "5": "afgcd",
+    "6": "afgecd",
+    "7": "abc",
+    "8": "abcdefg",
+    "9": "abcdfg",
+  };
+
+  const SEG7_KEYS = ["a", "b", "c", "d", "e", "f", "g"];
 
   const OFFLINE_DEMO_USER = "powermarket";
   const OFFLINE_DEMO_PASS = "PMS@2026";
@@ -68,6 +95,7 @@
   // Application Mutable State
   const state = {
     authMode: "detecting", // "server" | "offline"
+    loginCount: 0,
     session: null, // { account, role, authMode, remember, loginAt }
     route: "dashboard",
     pendingRoute: null,
@@ -120,6 +148,79 @@
       localStorage.setItem(STORAGE_KEYS.ROLE, clean);
     } catch (_) {}
     return clean;
+  }
+
+  function buildSeg7DigitSvg(char, isLeadingZero) {
+    const activeSet = SEG7_MAP[char] || "";
+    const litClass = isLeadingZero ? "seg7-seg-lead" : "seg7-seg-on";
+    let paths = "";
+    for (let i = 0; i < SEG7_KEYS.length; i++) {
+      const segKey = SEG7_KEYS[i];
+      const cls = activeSet.indexOf(segKey) >= 0 ? litClass : "seg7-seg-off";
+      paths += '<path class="' + cls + '" d="' + SEG7_PATHS[segKey] + '"/>';
+    }
+    return '<svg class="seg7-digit" viewBox="0 0 28 48" aria-hidden="true">' + paths + "</svg>";
+  }
+
+  function renderDigitalTubeCounter(rawCount) {
+    const n = Math.max(0, Math.floor(Number(rawCount) || 0));
+    state.loginCount = n;
+    const displayVal = Math.min(n, 999999);
+    const digits = String(displayVal).padStart(6, "0");
+    let firstSignificant = digits.search(/[1-9]/);
+    if (firstSignificant === -1) firstSignificant = 5; // show final "0" brightly for 000000
+
+    let html = "";
+    for (let i = 0; i < 6; i++) {
+      html += buildSeg7DigitSvg(digits[i], i < firstSignificant);
+    }
+
+    const targets = [
+      document.getElementById("login-seg7-counter"),
+      document.getElementById("sidebar-seg7-counter"),
+    ];
+    for (let j = 0; j < targets.length; j++) {
+      const el = targets[j];
+      if (!el) continue;
+      el.setAttribute("data-count", String(n));
+      el.setAttribute("aria-label", "累计登录 " + n + " 次");
+      el.innerHTML = html;
+    }
+  }
+
+  function getOfflineLoginCount() {
+    try {
+      const val = Number(localStorage.getItem(STORAGE_KEYS.OFFLINE_LOGIN_COUNT) || "0");
+      return Number.isFinite(val) && val >= 0 ? Math.floor(val) : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function incrementOfflineLoginCount() {
+    const next = getOfflineLoginCount() + 1;
+    try {
+      localStorage.setItem(STORAGE_KEYS.OFFLINE_LOGIN_COUNT, String(next));
+    } catch (_) {}
+    renderDigitalTubeCounter(next);
+    return next;
+  }
+
+  async function refreshServerLoginStats() {
+    try {
+      const resp = await fetch("/api/auth/stats", {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && typeof data.loginCount === "number") {
+          renderDigitalTubeCounter(data.loginCount);
+        }
+      }
+    } catch (_) {}
   }
 
   function syncCatalogDefaults() {
@@ -4148,6 +4249,9 @@
 
           if (resp.ok && data.authenticated) {
             pwdEl.value = "";
+            if (typeof data.loginCount === "number") {
+              renderDigitalTubeCounter(data.loginCount);
+            }
             const entered = await enterApp({
               account: data.account || username,
               role: loadSavedRole(),
@@ -4174,6 +4278,7 @@
             return;
           }
           pwdEl.value = "";
+          incrementOfflineLoginCount();
           const entered = await enterApp({
             account: username,
             role: loadSavedRole(),
@@ -4260,6 +4365,11 @@
       const pwdEl = document.getElementById("login-password");
       if (pwdEl) pwdEl.value = "";
       enterLogin();
+      if (state.authMode === "server") {
+        refreshServerLoginStats();
+      } else {
+        renderDigitalTubeCounter(getOfflineLoginCount());
+      }
       showToast("已安全退出登录");
     });
 
@@ -4420,6 +4530,7 @@
   async function bootstrap() {
     state.progress = loadProgress();
     state.pendingRoute = parseHashRoute();
+    renderDigitalTubeCounter(0);
     initEventListeners();
 
     // Restore sidebar collapsed state
@@ -4443,6 +4554,11 @@
           try {
             data = await resp.json();
           } catch (_) {}
+          if (typeof data.loginCount === "number") {
+            renderDigitalTubeCounter(data.loginCount);
+          } else {
+            refreshServerLoginStats();
+          }
           if (data && data.authenticated) {
             state.authMode = "server";
             await enterApp({
@@ -4461,6 +4577,15 @@
         }
         if (resp.status === 401) {
           // Strict server authentication enforced
+          let data401 = {};
+          try {
+            data401 = await resp.json();
+          } catch (_) {}
+          if (typeof data401.loginCount === "number") {
+            renderDigitalTubeCounter(data401.loginCount);
+          } else {
+            refreshServerLoginStats();
+          }
           state.authMode = "server";
           clearSession();
           enterLogin();
@@ -4487,6 +4612,7 @@
     }
 
     // Offline local mode (file:// or static local HTTP server)
+    renderDigitalTubeCounter(getOfflineLoginCount());
     const existing = loadSession();
     if (existing && existing.authMode === "offline" && existing.account === OFFLINE_DEMO_USER) {
       await enterApp(Object.assign({}, existing, { role: loadSavedRole() }));
