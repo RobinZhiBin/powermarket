@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>电力现货市场技术支持系统总体架构图（IT/OT 分区全景）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16.5px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.8px; font-weight: 500; fill: #575B5F; }
+  .zone-hd { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .subzone-hd { font-size: 10.5px; font-weight: 700; }
+  .node-hd { font-size: 10.5px; font-weight: 700; fill: #111111; }
+  .node-sub { font-size: 9px; font-weight: 400; fill: #575B5F; }
+  .chip { font-size: 8.8px; font-weight: 600; fill: #111111; }
+  .edge { font-size: 8.8px; font-weight: 600; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">电力现货市场技术支持系统总体架构图（IT / OT 安全分区全景）</text>
+  <g transform="translate(612, 26)">
+    <rect x="0" y="-7.5" width="10" height="8" rx="1.5" fill="#0F294A"/>
+    <text x="14" y="0" class="legend">OT 调度 I/II 区</text>
+    <rect x="94" y="-7.5" width="10" height="8" rx="1.5" fill="#C26D00"/>
+    <text x="108" y="0" class="legend">IT 交易 III 区</text>
+    <rect x="180" y="-7.5" width="10" height="8" rx="1.5" fill="#D9480F"/>
+    <text x="194" y="0" class="legend">物理隔离</text>
+    <rect x="246" y="-7.5" width="10" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="260" y="0" class="legend">主体 ETRM + AI</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LEFT HALF: 电网运营侧 (x: 24..566, y: 52..582) ==================== -->
+  <rect x="24" y="52" width="542" height="530" rx="6" fill="#FAFBFD" stroke="#B8CCE8" stroke-width="1.2"/>
+  <path d="M30,52 H560 Q566,52 566,58 V78 H24 V58 Q24,52 30,52 Z" fill="#0F294A"/>
+  <!-- Server / Control Icon -->
+  <g transform="translate(36, 57.5)" stroke="#FFFFFF" stroke-width="1.35" fill="none">
+    <rect x="1" y="1" width="14" height="5" rx="1"/>
+    <rect x="1" y="8" width="14" height="5" rx="1"/>
+    <circle cx="4" cy="3.5" r="0.8" fill="#FFFFFF"/>
+    <circle cx="4" cy="10.5" r="0.8" fill="#FFFFFF"/>
+  </g>
+  <text x="58" y="69" class="zone-hd">电网运营侧（电力调度控制中心 + 电力交易中心）</text>
+  <text x="554" y="68.5" text-anchor="end" font-size="9" fill="#C7D6EE">依据《电力监控系统安全防护规定》分区部署</text>
+
+  <!-- SUB-ZONE A: 安全 I/II 区 (x: 34..304, y: 88..572) -->
+  <rect x="34" y="88" width="270" height="484" rx="5" fill="#F4F7FB" stroke="#0F294A" stroke-width="1.3"/>
+  <text x="46" y="106" class="subzone-hd" fill="#0F294A">安全 II 区 · 非控制生产区（D5000 / 新一代调度）</text>
+
+  <!-- II区 Node 1: 电网模型与边界 -->
+  <rect x="46" y="116" width="246" height="48" rx="4" fill="#FFFFFF" stroke="#B8CCE8" stroke-width="1.1"/>
+  <text x="58" y="134" class="node-hd">边界数据准备与状态估计（SE）</text>
+  <text x="58" y="149" class="node-sub">实时拓扑断面 · 母线负荷预测 · 检修计划 · 备用需求</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="169" y1="164" x2="169" y2="180" stroke="#0F52BA" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+
+  <!-- II区 Node 2: 核心出清引擎 (Focal) -->
+  <rect x="46" y="182" width="246" height="106" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.8"/>
+  <rect x="46" y="182" width="246" height="22" rx="3" fill="#0F52BA"/>
+  <text x="169" y="196.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">现货出清核心引擎（SCUC → RUC → SCED）</text>
+
+  <rect x="54" y="211" width="72" height="40" rx="3" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1"/>
+  <text x="90" y="227" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F52BA">SCUC</text>
+  <text x="90" y="241" text-anchor="middle" font-size="8.5" fill="#575B5F">MILP 启停</text>
+
+  <line x1="126" y1="231" x2="137" y2="231" stroke="#0F52BA" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+
+  <rect x="139" y="211" width="58" height="40" rx="3" fill="#F4F7FB" stroke="#0F294A" stroke-width="1"/>
+  <text x="168" y="227" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F294A">RUC</text>
+  <text x="168" y="241" text-anchor="middle" font-size="8.5" fill="#575B5F">可靠校核</text>
+
+  <line x1="197" y1="231" x2="208" y2="231" stroke="#0F52BA" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+
+  <rect x="210" y="211" width="74" height="40" rx="3" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1"/>
+  <text x="247" y="227" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F52BA">SCED</text>
+  <text x="247" y="241" text-anchor="middle" font-size="8.5" fill="#575B5F">DC-OPF·LMP</text>
+
+  <text x="169" y="266" text-anchor="middle" font-size="8.8" fill="#575B5F">求解器：COPT / MindOpt / HiGHS / Gurobi</text>
+  <text x="169" y="280" text-anchor="middle" font-size="8.6" fill="#0F52BA" font-weight="600">第三方标准算例校验 · 双活高可用部署（394号文）</text>
+
+  <!-- Arrow 2->3 & Red Feedback Loop -->
+  <line x1="210" y1="288" x2="210" y2="306" stroke="#0F294A" stroke-width="1.3" marker-end="url(#arr-navy)"/>
+  <path d="M 110 308 L 110 290" fill="none" stroke="#D9480F" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
+  <text x="103" y="302" text-anchor="end" font-size="8.4" font-weight="600" fill="#D9480F">越限割回写</text>
+
+  <!-- II区 Node 3: AC N-1 Security Check -->
+  <rect x="46" y="308" width="246" height="50" rx="4" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.2"/>
+  <text x="58" y="326" class="node-hd" fill="#D9480F">AC 交流潮流基态 + N-1 静态安全校核</text>
+  <text x="58" y="341" class="node-sub">检验支路热稳、母线电压与预想故障开断；收敛后放行</text>
+  <text x="58" y="353" font-size="8.4" fill="#575B5F">输出：日前 96 点计划 + 实时 5/15 min 滚动指令 &amp; LMP</text>
+
+  <!-- II区 -> I区 Divider (y: 378) -->
+  <line x1="42" y1="378" x2="296" y2="378" stroke="#0F294A" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <!-- Arrow II区 -> I区 (offset cleanly left of label) -->
+  <line x1="108" y1="358" x2="108" y2="399" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <rect x="122" y="370" width="152" height="15" rx="2" fill="#F4F7FB"/>
+  <text x="198" y="381" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F294A">安全 II 区 → 安全 I 区控制下发</text>
+
+  <!-- SUB-ZONE A-bottom: 安全 I 区 (y: 401..562) -->
+  <rect x="44" y="401" width="250" height="161" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+  <text x="56" y="419" class="subzone-hd" fill="#0F294A">安全 I 区 · 实时控制区（EMS / SCADA / AGC）</text>
+
+  <!-- EMS/SCADA -->
+  <rect x="54" y="428" width="110" height="54" rx="3" fill="#F4F7FB" stroke="#B8CCE8" stroke-width="1"/>
+  <text x="109" y="446" text-anchor="middle" class="node-hd" font-size="10">EMS / SCADA</text>
+  <text x="109" y="460" text-anchor="middle" class="node-sub">毫秒-秒级遥测</text>
+  <text x="109" y="473" text-anchor="middle" class="node-sub">频率 / 潮流监控</text>
+
+  <!-- AGC -->
+  <rect x="174" y="428" width="110" height="54" rx="3" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.2"/>
+  <text x="229" y="446" text-anchor="middle" class="node-hd" font-size="10" fill="#0F52BA">AGC 自动控制</text>
+  <text x="229" y="460" text-anchor="middle" class="node-sub">接收实时 SCED</text>
+  <text x="229" y="473" text-anchor="middle" class="node-sub">秒级下发目标</text>
+
+  <!-- Link SCADA <-> AGC -->
+  <line x1="164" y1="455" x2="173" y2="455" stroke="#0F294A" stroke-width="1.1"/>
+
+  <!-- Physical Field Strip -->
+  <line x1="109" y1="482" x2="109" y2="504" stroke="#575B5F" stroke-width="1.1" marker-end="url(#arr-navy)"/>
+  <line x1="229" y1="482" x2="229" y2="504" stroke="#0F52BA" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+  <rect x="54" y="506" width="230" height="46" rx="3" fill="#0F294A"/>
+  <!-- Pylon mini icon -->
+  <g transform="translate(62, 517)" stroke="#FFFFFF" stroke-width="1.3" fill="none">
+    <path d="M9,1 L4,19 M9,1 L14,19"/>
+    <line x1="2" y1="7" x2="16" y2="7"/>
+    <line x1="4" y1="13" x2="14" y2="13"/>
+  </g>
+  <text x="85" y="525" font-size="10" font-weight="700" fill="#FFFFFF">物理电网与厂站 DCS / RTU</text>
+  <text x="85" y="540" font-size="8.2" fill="#DCE6F2">火电·风光场站·独立储能·变电站（50 Hz 平衡）</text>
+
+  <!-- ==================== PHYSICAL ISOLATION FIREWALL (x: 312..346, y: 88..572) ==================== -->
+  <rect x="313" y="88" width="32" height="484" rx="4" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <!-- Shield Icon -->
+  <g transform="translate(320, 98)" stroke="#D9480F" stroke-width="1.5" fill="#FFFFFF" stroke-linejoin="round">
+    <path d="M9,1 L17,4.5 V10 C17,15 13.5,18.5 9,20 C4.5,18.5 1,15 1,10 V4.5 Z"/>
+    <path d="M6,10 L8.5,12.5 L12.5,7.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Vertical Chinese text neatly stacked (clear of arrows at y=268 and y=334) -->
+  <g font-size="9.2" font-weight="700" fill="#D9480F" text-anchor="middle">
+    <text x="329" y="135">横</text>
+    <text x="329" y="146.5">向</text>
+    <text x="329" y="158">正</text>
+    <text x="329" y="169.5">反</text>
+    <text x="329" y="181">向</text>
+    <text x="329" y="192.5">物</text>
+    <text x="329" y="204">理</text>
+    <text x="329" y="215.5">隔</text>
+    <text x="329" y="227">离</text>
+    <text x="329" y="238.5">装</text>
+    <text x="329" y="250">置</text>
+  </g>
+  <!-- Bottom vertical sub-label -->
+  <g font-size="8.4" font-weight="600" fill="#D9480F" text-anchor="middle">
+    <text x="329" y="425">单</text>
+    <text x="329" y="437">向</text>
+    <text x="329" y="449">光</text>
+    <text x="329" y="461">闸</text>
+    <text x="329" y="473">纵</text>
+    <text x="329" y="485">向</text>
+    <text x="329" y="497">加</text>
+    <text x="329" y="509">密</text>
+  </g>
+
+  <!-- Cross-Isolation Arrows (Cleanly anchored directly into Core Engine and AC Check / Publishing!) -->
+  <!-- Forward Isolation: III (现货申报采集 y=256..318) -> II (现货出清核心引擎 y=182..288) at y=274 -->
+  <path d="M 364 274 L 294 274" fill="none" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <rect x="307" y="260" width="44" height="12" rx="2" fill="#FFFFFF"/>
+  <text x="329" y="269" text-anchor="middle" font-size="8" font-weight="700" fill="#C26D00">正向隔离</text>
+
+  <!-- Reverse Isolation: II (AC安全校核放行 y=308..358) -> III (日清月结与出清发布) at y=342 -->
+  <path d="M 294 342 L 362 342" fill="none" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="307" y="346" width="44" height="12" rx="2" fill="#FFFFFF"/>
+  <text x="329" y="355" text-anchor="middle" font-size="8" font-weight="700" fill="#0F52BA">反向隔离</text>
+
+  <!-- SUB-ZONE B: 安全 III 区 (x: 354..556, y: 88..572) -->
+  <rect x="354" y="88" width="202" height="484" rx="5" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.3"/>
+  <text x="364" y="106" class="subzone-hd" fill="#C26D00">安全 III 区 · 电力交易平台</text>
+
+  <!-- III区 Node 1 -->
+  <rect x="364" y="116" width="182" height="58" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1.1"/>
+  <text x="374" y="133" class="node-hd">市场注册与信息披露</text>
+  <text x="374" y="148" class="node-sub">• 一地注册、全国共享（跨区）</text>
+  <text x="374" y="162" class="node-sub">• 事前边界与事后量价公开</text>
+
+  <!-- III区 Node 2 -->
+  <rect x="364" y="186" width="182" height="58" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1.1"/>
+  <text x="374" y="203" class="node-hd">中长期撮合与合同管理</text>
+  <text x="374" y="218" class="node-sub">• 年/月/D-2 连续开市撮合</text>
+  <text x="374" y="232" class="node-sub">• 带曲线分解 · 绿电 PPA 管理</text>
+
+  <!-- III区 Node 3 -->
+  <rect x="364" y="256" width="182" height="62" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.3"/>
+  <text x="374" y="273" class="node-hd" fill="#C26D00">现货申报采集与出清发布</text>
+  <text x="374" y="288" class="node-sub">• 三部制量价申报 &amp; 限价校验</text>
+  <text x="374" y="302" class="node-sub">• 接收 II 区出清结果与 LMP 发布</text>
+
+  <!-- III区 Node 4 -->
+  <rect x="364" y="330" width="182" height="86" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.3"/>
+  <text x="374" y="348" class="node-hd" fill="#C26D00">日清月结与资金清分中心</text>
+  <text x="374" y="363" class="node-sub">• D+1 日清分 / M+1 结算依据</text>
+  <text x="374" y="377" class="node-sub">• 三部制 / CfD 差价自动核对</text>
+  <text x="374" y="391" class="node-sub">• 136号文机制差价 · 阻塞独立记账</text>
+  <text x="374" y="405" class="node-sub">• 市场力事后监测与超额回收</text>
+
+  <!-- Internal vertical connector III区 -->
+  <line x1="455" y1="318" x2="455" y2="328" stroke="#C26D00" stroke-width="1.2" marker-end="url(#arr-amber)"/>
+
+  <!-- III区 Node 5: TMR / 用采计量中心 -->
+  <rect x="364" y="446" width="182" height="116" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.3"/>
+  <rect x="364" y="446" width="182" height="22" rx="3" fill="#0F294A"/>
+  <text x="455" y="460.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">TMR / 用采 15min 计量中心</text>
+  <text x="374" y="485" class="node-sub">• 关口电能表 96 点分时采集</text>
+  <text x="374" y="500" class="node-sub">• 厂站上网 + 用户用电实测数据</text>
+  <text x="374" y="515" class="node-sub">• 线损率与不平衡电量核校</text>
+  <text x="374" y="530" class="node-sub">• D+1 按日推送交易中心清分</text>
+  <text x="374" y="548" font-size="8.8" font-weight="600" fill="#0F294A">计量数据是结算账单唯一法定依据</text>
+
+  <!-- Metering Upward Arrow to Settlement -->
+  <line x1="455" y1="446" x2="455" y2="418" stroke="#0F294A" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <text x="462" y="435" font-size="8.5" font-weight="600" fill="#0F294A">D+1 推送计量</text>
+
+  <!-- ==================== CENTER CORRIDOR: 市场交互接口 (x: 566..614) ==================== -->
+  <line x1="590" y1="62" x2="590" y2="574" stroke="#B8C0C8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Arrow: Grid -> ETRM (Public disclosure + LMP + Settlement) at y=148 -->
+  <path d="M 556 148 L 620 148" fill="none" stroke="#0F52BA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="590" y="138" text-anchor="middle" class="edge halo" fill="#0F52BA">披露 / LMP</text>
+
+  <!-- Arrow: ETRM -> Grid (Bids & Contracts) at y=288 -->
+  <path d="M 622 288 L 558 288" fill="none" stroke="#0D7A5F" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <text x="590" y="278" text-anchor="middle" class="edge halo" fill="#0D7A5F">申报 / 合约</text>
+
+  <!-- Arrow: Grid Settlement -> ETRM Post-trade Review at y=504 (routed cleanly in center corridor x=590) -->
+  <path d="M 546 392 L 580 392 L 580 504 L 620 504" fill="none" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <rect x="556" y="440" width="54" height="15" rx="2.5" fill="#FFFFFF"/>
+  <text x="583" y="450.5" text-anchor="middle" class="edge" fill="#C26D00">日清/月结单</text>
+
+  <!-- ==================== RIGHT HALF: 市场主体智能交易中台 ETRM + AI (x: 614..936, y: 52..582) ==================== -->
+  <rect x="614" y="52" width="322" height="530" rx="6" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.3"/>
+  <path d="M620,52 H930 Q936,52 936,58 V78 H614 V58 Q614,52 620,52 Z" fill="#0D7A5F"/>
+  <!-- AI Chip Icon -->
+  <g transform="translate(626, 57.5)" stroke="#FFFFFF" stroke-width="1.3" fill="none">
+    <rect x="3" y="3" width="9" height="9" rx="1"/>
+    <line x1="6" y1="0" x2="6" y2="3"/>
+    <line x1="9" y1="0" x2="9" y2="3"/>
+    <line x1="6" y1="12" x2="6" y2="15"/>
+    <line x1="9" y1="12" x2="9" y2="15"/>
+    <line x1="0" y1="6" x2="3" y2="6"/>
+    <line x1="0" y1="9" x2="3" y2="9"/>
+    <line x1="12" y1="6" x2="15" y2="6"/>
+    <line x1="12" y1="9" x2="15" y2="9"/>
+  </g>
+  <text x="647" y="69" class="zone-hd">市场主体智能交易中台（ETRM + AI）</text>
+
+  <!-- Right-side closed-loop feedback corridor (x=924) -->
+  <path d="M 906 520 L 924 520 L 924 148 L 908 148" fill="none" stroke="#0D7A5F" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-green)"/>
+  <g font-size="8.4" font-weight="700" fill="#0D7A5F" text-anchor="middle">
+    <rect x="916" y="294" width="16" height="86" fill="#F2FAF7"/>
+    <text x="924" y="307">复</text>
+    <text x="924" y="319">盘</text>
+    <text x="924" y="331">反</text>
+    <text x="924" y="343">馈</text>
+    <text x="924" y="355">闭</text>
+    <text x="924" y="367">环</text>
+  </g>
+
+  <!-- LAYER 1: 多源数据底座 (y: 92..196) -->
+  <rect x="624" y="92" width="282" height="104" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.2"/>
+  <text x="634" y="109" class="subzone-hd" fill="#0F294A">① 多源数据底座（时序库 + 特征仓）</text>
+  <!-- 2x2 data tiles -->
+  <rect x="634" y="118" width="126" height="31" rx="3" fill="#F4F7FB" stroke="#D5E0F0" stroke-width="1"/>
+  <text x="697" y="132" text-anchor="middle" class="chip" fill="#0F294A">NWP 气象大模型</text>
+  <text x="697" y="144" text-anchor="middle" font-size="8.2" fill="#575B5F">风速 · 辐照度 · 集合预报</text>
+
+  <rect x="768" y="118" width="128" height="31" rx="3" fill="#F4F7FB" stroke="#D5E0F0" stroke-width="1"/>
+  <text x="832" y="132" text-anchor="middle" class="chip" fill="#0F294A">场站 SCADA 实时</text>
+  <text x="832" y="144" text-anchor="middle" font-size="8.2" fill="#575B5F">机组状态 · 储能 SOC</text>
+
+  <rect x="634" y="156" width="126" height="31" rx="3" fill="#FFF9F0" stroke="#ECD7B8" stroke-width="1"/>
+  <text x="697" y="170" text-anchor="middle" class="chip" fill="#C26D00">交易中心公开披露</text>
+  <text x="697" y="182" text-anchor="middle" font-size="8.2" fill="#575B5F">负荷预测 · 检修 · 联络线</text>
+
+  <rect x="768" y="156" width="128" height="31" rx="3" fill="#FFF9F0" stroke="#ECD7B8" stroke-width="1"/>
+  <text x="832" y="170" text-anchor="middle" class="chip" fill="#C26D00">历史节点价 LMP</text>
+  <text x="832" y="182" text-anchor="middle" font-size="8.2" fill="#575B5F">阻塞特征 · 价差分布</text>
+
+  <!-- Arrow L1->L2 -->
+  <line x1="765" y1="196" x2="765" y2="213" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <!-- LAYER 2: AI 预测引擎 (y: 215..318) -->
+  <rect x="624" y="215" width="282" height="103" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.4"/>
+  <text x="634" y="232" class="subzone-hd" fill="#0F52BA">② AI 预测引擎（概率 + 物理机理融合）</text>
+
+  <rect x="634" y="241" width="126" height="67" rx="3" fill="#F4F7FB" stroke="#C7D6EE" stroke-width="1"/>
+  <text x="697" y="257" text-anchor="middle" class="chip" fill="#0F52BA">风光功率概率预测</text>
+  <text x="697" y="272" text-anchor="middle" font-size="8.4" fill="#575B5F">分位数 / 场景树生成</text>
+  <text x="697" y="285" text-anchor="middle" font-size="8.4" fill="#575B5F">刻画非对称偏差风险</text>
+  <text x="697" y="298" text-anchor="middle" font-size="8.4" fill="#575B5F">突破点预测 MAE 局限</text>
+
+  <rect x="768" y="241" width="128" height="67" rx="3" fill="#F4F7FB" stroke="#C7D6EE" stroke-width="1"/>
+  <text x="832" y="257" text-anchor="middle" class="chip" fill="#0F52BA">物理+残差电价预测</text>
+  <text x="832" y="272" text-anchor="middle" font-size="8.4" fill="#575B5F">净负荷爬坡 · 断面阻塞</text>
+  <text x="832" y="285" text-anchor="middle" font-size="8.4" fill="#575B5F">日前/实时价差概率分布</text>
+  <text x="832" y="298" text-anchor="middle" font-size="8.4" fill="#575B5F">尖峰与负电价预警</text>
+
+  <!-- Arrow L2->L3 -->
+  <line x1="765" y1="318" x2="765" y2="335" stroke="#0D7A5F" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <!-- LAYER 3: 决策优化引擎 (y: 337..448) -->
+  <rect x="624" y="337" width="282" height="111" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.5"/>
+  <text x="634" y="354" class="subzone-hd" fill="#0D7A5F">③ 运筹与交易决策优化引擎</text>
+
+  <rect x="634" y="363" width="84" height="75" rx="3" fill="#F2FAF7" stroke="#B9E0D2" stroke-width="1"/>
+  <text x="676" y="379" text-anchor="middle" class="chip" fill="#0D7A5F">报童 / 随机规划</text>
+  <text x="676" y="394" text-anchor="middle" font-size="8.2" fill="#575B5F">新能源量价</text>
+  <text x="676" y="407" text-anchor="middle" font-size="8.2" fill="#575B5F">负相关最优</text>
+  <text x="676" y="420" text-anchor="middle" font-size="8.2" fill="#575B5F">分段报价</text>
+
+  <rect x="723" y="363" width="84" height="75" rx="3" fill="#F2FAF7" stroke="#B9E0D2" stroke-width="1"/>
+  <text x="765" y="379" text-anchor="middle" class="chip" fill="#0D7A5F">MPC 储能套利</text>
+  <text x="765" y="394" text-anchor="middle" font-size="8.2" fill="#575B5F">能量+调频</text>
+  <text x="765" y="407" text-anchor="middle" font-size="8.2" fill="#575B5F">+114号文</text>
+  <text x="765" y="420" text-anchor="middle" font-size="8.2" fill="#575B5F">容量协同</text>
+
+  <rect x="812" y="363" width="84" height="75" rx="3" fill="#F2FAF7" stroke="#B9E0D2" stroke-width="1"/>
+  <text x="854" y="379" text-anchor="middle" class="chip" fill="#0D7A5F">VPP 聚合优化</text>
+  <text x="854" y="394" text-anchor="middle" font-size="8.2" fill="#575B5F">多分布式资源</text>
+  <text x="854" y="407" text-anchor="middle" font-size="8.2" fill="#575B5F">联合削峰</text>
+  <text x="854" y="420" text-anchor="middle" font-size="8.2" fill="#575B5F">带曲线锁仓</text>
+
+  <!-- Arrow L3->L4 -->
+  <line x1="765" y1="448" x2="765" y2="465" stroke="#C26D00" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+
+  <!-- LAYER 4: 自动申报与复盘闭环 (y: 467..568) -->
+  <rect x="624" y="467" width="282" height="101" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.4"/>
+  <text x="634" y="484" class="subzone-hd" fill="#C26D00">④ 自动申报辅助与盈亏归因复盘闭环</text>
+
+  <rect x="634" y="494" width="126" height="63" rx="3" fill="#FFF9F0" stroke="#EBD2AE" stroke-width="1"/>
+  <text x="697" y="510" text-anchor="middle" class="chip" fill="#C26D00">申报辅助与风控</text>
+  <text x="697" y="525" text-anchor="middle" font-size="8.3" fill="#575B5F">规则合规自动校核</text>
+  <text x="697" y="538" text-anchor="middle" font-size="8.3" fill="#575B5F">偏差回收红线预警</text>
+  <text x="697" y="551" text-anchor="middle" font-size="8.3" fill="#575B5F">一键生成报单文件</text>
+
+  <rect x="768" y="494" width="128" height="63" rx="3" fill="#FFF9F0" stroke="#EBD2AE" stroke-width="1"/>
+  <text x="832" y="510" text-anchor="middle" class="chip" fill="#C26D00">AI 盈亏归因复盘</text>
+  <text x="832" y="525" text-anchor="middle" font-size="8.3" fill="#575B5F">LLM 结算单智能解读</text>
+  <text x="832" y="538" text-anchor="middle" font-size="8.3" fill="#575B5F">CfD vs 偏差收益拆解</text>
+  <text x="832" y="551" text-anchor="middle" font-size="8.3" fill="#575B5F">驱动模型参数持续迭代</text>
+</svg>
+</body>
+</html>

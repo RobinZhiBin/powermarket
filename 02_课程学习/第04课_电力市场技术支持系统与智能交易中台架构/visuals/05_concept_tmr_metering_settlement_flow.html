@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>15 分钟关口计量（TMR）—缺数修复—日清月结（D+1→M+1）全链路数据流结构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.0px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .sub { font-size: 8.6px; font-weight: 600; fill: #575B5F; }
+  .stage-hd { font-size: 9.2px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .card-hd { font-size: 8.9px; font-weight: 700; fill: #111111; }
+  .body { font-size: 7.7px; font-weight: 400; fill: #464B50; }
+  .body-dk { font-size: 7.8px; font-weight: 700; fill: #111111; }
+  .tier-hd { font-size: 8.0px; font-weight: 700; }
+  .tier-sub { font-size: 7.3px; font-weight: 400; fill: #464B50; }
+  .edge { font-size: 8.0px; font-weight: 700; }
+  .pillar-hd { font-size: 8.7px; font-weight: 700; fill: #0F294A; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <text x="24" y="27" class="title">15 分钟关口计量（TMR）—缺数修复—日清月结（D+1→M+1）全链路数据流结构图</text>
+  <text x="936" y="26" class="sub" text-anchor="end">发改能源规〔2025〕976 号（2025.10.1 施行）· 1217 号文 · 山东附件 3 · 山西 V15.0</text>
+  <line x1="24" y1="39" x2="936" y2="39" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TOP 5-STAGE STATUTORY TIMELINE RIBBON (y=48..76) ==================== -->
+  <!-- 5 columns: w=172, gap=13 => x: 24, 209, 394, 579, 764 (ends at 936) -->
+  <rect x="24" y="48" width="172" height="28" rx="4" fill="#0F294A"/>
+  <text x="110" y="66" class="stage-hd">Stage 1 · D 日关口采集</text>
+
+  <rect x="209" y="48" width="172" height="28" rx="4" fill="#0F52BA"/>
+  <text x="295" y="66" class="stage-hd">Stage 2 · D+1 缺数修复</text>
+
+  <rect x="394" y="48" width="172" height="28" rx="4" fill="#0D7A5F"/>
+  <text x="480" y="66" class="stage-hd">Stage 3 · D+1→D+4 日清</text>
+
+  <rect x="579" y="48" width="172" height="28" rx="4" fill="#C26D00"/>
+  <text x="665" y="66" class="stage-hd">Stage 4 · M+1 正式月结</text>
+
+  <rect x="764" y="48" width="172" height="28" rx="4" fill="#D9480F"/>
+  <text x="850" y="66" class="stage-hd">Stage 5 · 跨月幂等退补</text>
+
+  <!-- Small chevrons between timeline headers -->
+  <path d="M199,62 H207" stroke="#0F294A" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <path d="M384,62 H392" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <path d="M569,62 H577" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M754,62 H762" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================== STAGE 1 COLUMN (x=24..196, y=84..456) ==================== -->
+  <rect x="24" y="84" width="172" height="372" rx="5" fill="#F6F8FA" stroke="#C2CEDB" stroke-width="1.1"/>
+
+  <g transform="translate(32, 94)">
+    <rect width="156" height="82" rx="4" fill="#FFFFFF" stroke="#C2CEDB" stroke-width="1"/>
+    <circle cx="14" cy="16" r="5" fill="none" stroke="#0F294A" stroke-width="1.3"/>
+    <path d="M14,16 L17,13" stroke="#0F294A" stroke-width="1.3"/>
+    <text x="24" y="19" class="card-hd" fill="#0F294A">0.2S / 0.5S 主副表配置</text>
+    <text x="8" y="36" class="body">• <tspan class="body-dk">DL/T 448-2016</tspan> 规程配置</text>
+    <text x="8" y="50" class="body">• 发电与重要用户装设同型号、</text>
+    <text x="8" y="62" class="body">  同规格、同精度<tspan class="body-dk">主副双表</tspan></text>
+    <text x="8" y="75" class="body">• 无法装表处依法核定变线损</text>
+  </g>
+
+  <g transform="translate(32, 185)">
+    <rect width="156" height="76" rx="4" fill="#FFFFFF" stroke="#C2CEDB" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F294A">北斗 / GPS 标准对时</text>
+    <text x="8" y="35" class="body">• 现场采集终端自动标准对时</text>
+    <text x="8" y="49" class="body">• 消除跨站时钟漂移导致的</text>
+    <text x="8" y="63" class="body">  15 分钟电量跨时段错位</text>
+  </g>
+
+  <g transform="translate(32, 270)">
+    <rect width="156" height="84" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+    <rect width="156" height="3" rx="1" fill="#0F294A"/>
+    <text x="8" y="20" class="card-hd" fill="#0F294A">15 分钟整点冻结采集</text>
+    <text x="8" y="36" class="body">• 遵循 <tspan class="body-dk">DL/T 645-2007</tspan> 规约</text>
+    <text x="8" y="50" class="body">• 最小冻结间隔 <tspan class="body-dk">≤15 min (96 点)</tspan></text>
+    <text x="8" y="64" class="body">• TMR 采集主站汇总上送</text>
+    <text x="8" y="77" class="body">• 原始计量数据<tspan class="body-dk">留存 ≥10 年</tspan></text>
+  </g>
+
+  <g transform="translate(32, 363)">
+    <rect width="156" height="83" rx="4" fill="#FFFFFF" stroke="#C2CEDB" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F294A">复检权责与数据推送</text>
+    <text x="8" y="35" class="body">• 20 号令第 24 条：复检不达标</text>
+    <text x="8" y="48" class="body">  费归产权方，达标归申请方</text>
+    <text x="8" y="63" class="body">• <tspan class="body-dk">D+1 凌晨</tspan>向安全 III 区交易</text>
+    <text x="8" y="76" class="body">  平台推送 96 点分时电量</text>
+  </g>
+
+  <!-- Inter-stage arrow 1 -> 2 -->
+  <line x1="196" y1="268" x2="207" y2="268" stroke="#0F294A" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <!-- ==================== STAGE 2 COLUMN (x=209..381, y=84..456) ==================== -->
+  <rect x="209" y="84" width="172" height="372" rx="5" fill="#F4F7FC" stroke="#B6D1F7" stroke-width="1.1"/>
+
+  <!-- Auto check box -->
+  <g transform="translate(217, 94)">
+    <rect width="156" height="44" rx="4" fill="#0F52BA"/>
+    <text x="78" y="18" font-size="8.4px" font-weight="700" fill="#FFFFFF" text-anchor="middle">TMR 自动质检（1217 第 78 条）</text>
+    <text x="78" y="33" font-size="7.3px" fill="#DCE9FC" text-anchor="middle">完整性 · 突变量 · 表底守恒校核</text>
+  </g>
+
+  <text x="295" y="152" font-size="7.6px" font-weight="700" fill="#0F52BA" text-anchor="middle">▼ 缺数/异常触发 5 级修复优先级 ▼</text>
+
+  <!-- Tier 1 -->
+  <g transform="translate(217, 159)">
+    <rect width="156" height="48" rx="3.5" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+    <text x="8" y="15" class="tier-hd" fill="#0F294A">Tier 1 · 主副表自动切换</text>
+    <text x="8" y="29" class="tier-sub">启用同关口同精度 0.2S 副表热替换</text>
+    <text x="8" y="41" class="tier-sub" fill="#0D7A5F" font-weight="700">实测误差 +0.23 元（逼近真值）</text>
+  </g>
+
+  <!-- Tier 2 -->
+  <g transform="translate(217, 213)">
+    <rect width="156" height="46" rx="3.5" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="8" y="15" class="tier-hd" fill="#0F52BA">Tier 2 · 短断点算术平均</text>
+    <text x="8" y="29" class="tier-sub">单点（山东）/ ≤2 点（山西）缺失</text>
+    <text x="8" y="41" class="tier-sub">取异常前后正常点算术平均拟合</text>
+  </g>
+
+  <!-- Tier 3 (Focal Highlight: Shandong App 3) -->
+  <g transform="translate(217, 265)">
+    <rect width="156" height="68" rx="3.5" fill="#EFF8F5" stroke="#0D7A5F" stroke-width="1.4"/>
+    <text x="8" y="14" class="tier-hd" fill="#0D7A5F">Tier 3 · 山东附件 3 历史占比拟合</text>
+    <text x="8" y="27" class="tier-sub">表底总量守恒 + 历史同期占比分配</text>
+    <text x="8" y="39" class="tier-sub">（工作日/双休日/节假日 · 山西近 7 日）</text>
+    <text x="8" y="51" class="tier-sub">新能源可按 SCADA 出力曲线分解</text>
+    <text x="8" y="62.5" font-size="7.4px" font-weight="700" fill="#0D7A5F">较等值均分误差 −99.1% (+36.92 元)</text>
+  </g>
+
+  <!-- Tier 4 -->
+  <g transform="translate(217, 339)">
+    <rect width="156" height="46" rx="3.5" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="15" class="tier-hd" fill="#C26D00">Tier 4 · 超长故障 (&gt;3 天)</text>
+    <text x="8" y="29" class="tier-sub">示值追溯 · 恢复首点“划零”计入</text>
+    <text x="8" y="41" class="tier-sub">月度调平电量 · 换表/暂停凭证平推</text>
+  </g>
+
+  <!-- Tier 5 -->
+  <g transform="translate(217, 391)">
+    <rect width="156" height="55" rx="3.5" fill="#FFF7F5" stroke="#E8B4A2" stroke-width="1.1"/>
+    <text x="8" y="15" class="tier-hd" fill="#D9480F">Tier 5 · 人工审核 + 审计留痕</text>
+    <text x="8" y="29" class="tier-sub">未通过自动校核强制转人工复核</text>
+    <text x="8" y="42" class="tier-sub">全链路操作人/依据/版本不可篡改</text>
+  </g>
+
+  <!-- Inter-stage arrow 2 -> 3 -->
+  <line x1="381" y1="268" x2="392" y2="268" stroke="#0F52BA" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== STAGE 3 COLUMN (x=394..566, y=84..456) ==================== -->
+  <rect x="394" y="84" width="172" height="372" rx="5" fill="#F3FAF7" stroke="#B9E0D2" stroke-width="1.1"/>
+
+  <g transform="translate(402, 94)">
+    <rect width="156" height="90" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">多源清分输入汇聚（D+1）</text>
+    <text x="8" y="34" class="body">① 96 点合格关口计量电量</text>
+    <text x="8" y="48" class="body">② 中长期分时分解合约量价</text>
+    <text x="8" y="62" class="body">③ II 区正向隔离推送的 96 点</text>
+    <text x="8" y="74" class="body">   日前/实时 LMP 与中标曲线</text>
+    <text x="8" y="85" class="body">④ 辅助服务调用与偏差责任</text>
+  </g>
+
+  <g transform="translate(402, 193)">
+    <rect width="156" height="84" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.3"/>
+    <rect width="156" height="3" rx="1" fill="#0D7A5F"/>
+    <text x="8" y="20" class="card-hd" fill="#0D7A5F">交易平台 96 点日清分引擎</text>
+    <text x="8" y="37" class="body">• 三部制 / 全实时双 CfD 精确清分</text>
+    <text x="8" y="51" class="body">• 逐 15 分钟计算合约差价、日前</text>
+    <text x="8" y="63" class="body">  偏差、实时偏差与节点阻塞盈余</text>
+    <text x="8" y="77" class="body">• <tspan class="body-dk">规则版本化热插拔</tspan>（支持平滑演进）</text>
+  </g>
+
+  <g transform="translate(402, 286)">
+    <rect width="156" height="74" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F294A">D+3 19:30 日清临时公示</text>
+    <text x="8" y="35" class="body">• 交易机构发布运行日临时日清</text>
+    <text x="8" y="49" class="body">  结算单（山东 14.4.2 实操标尺）</text>
+    <text x="8" y="64" class="body">• 市场主体侧 ETRM 自动对账抓取</text>
+  </g>
+
+  <g transform="translate(402, 369)">
+    <rect width="156" height="77" rx="4" fill="#FFF9F0" stroke="#F0D09A" stroke-width="1.1"/>
+    <text x="8" y="18" class="card-hd" fill="#C26D00">D+4 17:30 异议反馈红线</text>
+    <text x="8" y="35" class="body">• 经营主体须在 <tspan class="body-dk">22 小时窗口内</tspan></text>
+    <text x="8" y="48" class="body">  提出计量/曲线/考核异议</text>
+    <text x="8" y="63" class="body">• 逾期视同确认，转入月末汇总</text>
+  </g>
+
+  <!-- Inter-stage arrow 3 -> 4 -->
+  <line x1="566" y1="268" x2="577" y2="268" stroke="#0D7A5F" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- ==================== STAGE 4 COLUMN (x=579..751, y=84..456) ==================== -->
+  <rect x="579" y="84" width="172" height="372" rx="5" fill="#FFFBF4" stroke="#F0D09A" stroke-width="1.1"/>
+
+  <g transform="translate(587, 94)">
+    <rect width="156" height="82" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#C26D00">M+1 月 1–4 日月度汇算</text>
+    <text x="8" y="35" class="body">• <tspan class="body-dk">1 日前</tspan>：发布上月偏差/考核/阻塞</text>
+    <text x="8" y="48" class="body">  分摊标准，推送全月日清电量</text>
+    <text x="8" y="62" class="body">• <tspan class="body-dk">3 日前</tspan>：更新全月日清汇总</text>
+    <text x="8" y="75" class="body">• <tspan class="body-dk">4 日 12:00 前</tspan>：主体核对确认</text>
+  </g>
+
+  <g transform="translate(587, 185)">
+    <rect width="156" height="74" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#C26D00">第 5 工作日 · 核对版依据</text>
+    <text x="8" y="35" class="body">• 出具月度结算依据（核对版）</text>
+    <text x="8" y="49" class="body">• 含 136 号文同类均价机制差价</text>
+    <text x="8" y="64" class="body">• 留存 <tspan class="body-dk">1 个工作日</tspan> 最终异议复核</text>
+  </g>
+
+  <g transform="translate(587, 268)">
+    <rect width="156" height="86" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.3"/>
+    <rect width="156" height="3" rx="1" fill="#C26D00"/>
+    <text x="8" y="20" class="card-hd" fill="#C26D00">第 8 工作日 · 正式结算依据</text>
+    <text x="8" y="36" class="body">• 交易机构签发法定正式依据：</text>
+    <text x="8" y="49" class="body">  电能量 + 136 机制差价 + 辅助服务</text>
+    <text x="8" y="62" class="body">  + 阻塞盈余返还 + 偏差考核分摊</text>
+    <text x="8" y="77" class="body">• 独立分项透明记账，严禁黑箱池</text>
+  </g>
+
+  <g transform="translate(587, 363)">
+    <rect width="156" height="83" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F294A">电网 3 工作日出账收付</text>
+    <text x="8" y="35" class="body">• 叠加输配电价、线损与基金附加</text>
+    <text x="8" y="49" class="body">• 发行正式月度电费账单与发票</text>
+    <text x="8" y="64" class="body">• 全额资金清算 + <tspan class="body-dk">履约保函兜底</tspan></text>
+    <text x="8" y="76" class="body">  （1217 号文第 103 条违约保障）</text>
+  </g>
+
+  <!-- Inter-stage arrow 4 -> 5 -->
+  <line x1="751" y1="268" x2="762" y2="268" stroke="#C26D00" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================== STAGE 5 COLUMN (x=764..936, y=84..456) ==================== -->
+  <rect x="764" y="84" width="172" height="372" rx="5" fill="#FDF7F5" stroke="#E8B4A2" stroke-width="1.1"/>
+
+  <g transform="translate(772, 94)">
+    <rect width="156" height="82" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#D9480F">差错发现与补推窗口</text>
+    <text x="8" y="35" class="body">• <tspan class="body-dk">山东 14.11.4</tspan>：发现基础数据错误</text>
+    <text x="8" y="48" class="body">  须于<tspan class="body-dk">每月 20 日前</tspan>补推纠错</text>
+    <text x="8" y="63" class="body">• 低于清算阈值可按年统一清算</text>
+    <text x="8" y="76" class="body">  （1217 号文第 102 条）</text>
+  </g>
+
+  <g transform="translate(772, 185)">
+    <rect width="156" height="92" rx="4" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.3"/>
+    <rect width="156" height="3" rx="1" fill="#D9480F"/>
+    <text x="8" y="20" class="card-hd" fill="#D9480F">山西 6 个月法定追溯闭环</text>
+    <text x="8" y="36" class="body">• 月账单发布后设<tspan class="body-dk">最长 6 个月追溯</tspan></text>
+    <text x="8" y="50" class="body">• 发电差错 &lt;0.05% 不重算用户价</text>
+    <text x="8" y="63" class="body">• 若致用户均价变 <tspan class="body-dk">&gt;0.01 元/kWh</tspan></text>
+    <text x="8" y="75" class="body">  可依规申请调整结算点均价</text>
+    <text x="8" y="87" class="body">• 可溯按时点价，不可溯按月均价</text>
+  </g>
+
+  <g transform="translate(772, 286)">
+    <rect width="156" height="80" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F294A">幂等双版本快照重算</text>
+    <text x="8" y="35" class="body">• 锁定历史规则与原始表底快照</text>
+    <text x="8" y="49" class="body">• 全量重算并与最近历史版本作差</text>
+    <text x="8" y="63" class="body">• 增量记入下月<tspan class="body-dk">“结算调整项目”</tspan></text>
+    <text x="8" y="75" class="body">• 支持 D+45 多次触发精确回放</text>
+  </g>
+
+  <g transform="translate(772, 375)">
+    <rect width="156" height="71" rx="4" fill="#0F294A"/>
+    <text x="78" y="21" font-size="8.6px" font-weight="700" fill="#FFFFFF" text-anchor="middle">分厘级透明调平清零</text>
+    <text x="10" y="38" font-size="7.5px" fill="#D0DCE8">• 阻塞盈余 / 考核返还 / 调平项</text>
+    <text x="10" y="51" font-size="7.5px" fill="#D0DCE8">  100% 独立科目逐笔审计清零</text>
+    <text x="10" y="64" font-size="7.5px" fill="#B9E0D2">• 财务审计残差严格 = 0.00 元</text>
+  </g>
+
+  <!-- ==================== IDEMPOTENT RETURN LOOP (y=456..500) ==================== -->
+  <path d="M850,456 V478 H295 V458" fill="none" stroke="#D9480F" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <line x1="480" y1="478" x2="480" y2="458" stroke="#D9480F" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="572" y="495" class="edge" fill="#D9480F" text-anchor="middle">跨月差错补推 / 计量复检纠错 → 双版本快照幂等全量重算 → 差额单列次月“结算调整项目”</text>
+
+  <!-- ==================== BOTTOM 4 ENGINEERING ARCHITECTURE PILLARS (y=508..582) ==================== -->
+  <!-- 4 pillars: w=219, gap=12 => x: 24, 255, 486, 717 (ends at 936) -->
+  <g transform="translate(24, 508)">
+    <rect width="219" height="74" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+    <rect width="219" height="3" rx="1" fill="#0F294A"/>
+    <text x="10" y="20" class="pillar-hd">① 规则版本化热插拔（Rule Engine）</text>
+    <text x="10" y="37" class="body">• 解耦计算公式与核心代码，按生效日期</text>
+    <text x="10" y="50" class="body">  动态挂载各省过渡期/年度修订结算公式</text>
+    <text x="10" y="63" class="body">• 历史版本永久归档支撑跨年重算</text>
+  </g>
+
+  <g transform="translate(255, 508)">
+    <rect width="219" height="74" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+    <rect width="219" height="3" rx="1" fill="#0F52BA"/>
+    <text x="10" y="20" class="pillar-hd" fill="#0F52BA">② 幂等重算与双版本快照审计</text>
+    <text x="10" y="37" class="body">• 同一结算月允许 D+45/M+3 多次纠偏</text>
+    <text x="10" y="50" class="body">• 仅输出 Δ(V_new − V_prev) 增量退补单</text>
+    <text x="10" y="63" class="body">• 任意时点可按输入快照 100% 重放复现</text>
+  </g>
+
+  <g transform="translate(486, 508)">
+    <rect width="219" height="74" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+    <rect width="219" height="3" rx="1" fill="#0D7A5F"/>
+    <text x="10" y="20" class="pillar-hd" fill="#0D7A5F">③ 96 点 × 数十万户高并发清分</text>
+    <text x="10" y="37" class="body">• 每日千万级分时记录批处理与列式计算</text>
+    <text x="10" y="50" class="body">• 批发+零售套餐解耦拆分，确保 D+3 前</text>
+    <text x="10" y="63" class="body">  稳定完成全网日清算与异常告警推送</text>
+  </g>
+
+  <g transform="translate(717, 508)">
+    <rect width="219" height="74" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+    <rect width="219" height="3" rx="1" fill="#C26D00"/>
+    <text x="10" y="20" class="pillar-hd" fill="#C26D00">④ 分厘级独立科目调平清零</text>
+    <text x="10" y="37" class="body">• 阻塞盈余、结构不平衡费、偏差考核费</text>
+    <text x="10" y="50" class="body">  与 136 机制差价全部独立建账分摊返还</text>
+    <text x="10" y="63" class="body">• 杜绝“资金黑箱池”，接受监管全量核查</text>
+  </g>
+</svg>
+</body>
+</html>

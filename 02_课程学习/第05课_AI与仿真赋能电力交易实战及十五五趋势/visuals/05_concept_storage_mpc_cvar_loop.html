@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>独立储能 MPC 滚动优化与 CVaR 尾部风险控制闭环系统图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px; height: 600px; overflow: hidden; background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 16px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.2px; font-weight: 500; fill: #575B5F; }
+  .zone-hd { font-size: 10.6px; font-weight: 700; fill: #FFFFFF; }
+  .card-hd { font-size: 10px; font-weight: 700; fill: #111111; }
+  .body { font-size: 8.6px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 8.8px; font-weight: 600; fill: #1F2328; }
+  .edge { font-size: 8.4px; font-weight: 700; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="29" class="title">独立储能 MPC 滚动优化与 CVaR 尾部风险控制闭环系统图</text>
+  <g transform="translate(662, 25)">
+    <rect x="0" y="-7" width="9" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="13" y="0" class="legend">随机 LP+CVaR 核</text>
+    <line x1="100" y1="-3" x2="116" y2="-3" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="3.5,2"/>
+    <text x="120" y="0" class="legend">反馈校正 / 熔断</text>
+    <rect x="204" y="-7" width="9" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="217" y="0" class="legend">情景树生成</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TOP CONTEXT STRIP: 三层价值叠加协同边界 (y: 50..96) ==================== -->
+  <rect x="24" y="50" width="912" height="46" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1.1"/>
+  <text x="36" y="76.5" font-size="9.6" font-weight="700" fill="#0F294A">外环价值叠加目标：</text>
+  <rect x="148" y="58" width="234" height="30" rx="3" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.1"/>
+  <text x="265" y="76.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0F52BA">① 现货能量套利（低谷/负价充电 → 晚峰放电）</text>
+
+  <rect x="392" y="58" width="256" height="30" rx="3" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.1"/>
+  <text x="520" y="76.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0D7A5F">② 411 号文辅助服务（调频/双向爬坡功率预留）</text>
+
+  <rect x="658" y="58" width="268" height="30" rx="3" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.1"/>
+  <text x="792" y="76.5" text-anchor="middle" font-size="9" font-weight="700" fill="#C26D00">③ 114 号文容量考核（高峰持续放电折算底薪）</text>
+
+  <!-- ==================== LEFT/CENTER CLOSED-LOOP ZONE (x: 24..648, y: 108..528) ==================== -->
+  <rect x="24" y="108" width="624" height="420" rx="6" fill="#F8FAFD" stroke="#0F294A" stroke-width="1.4"/>
+  <path d="M30,108 H642 Q648,108 648,114 V134 H24 V114 Q24,108 30,108 Z" fill="#0F294A"/>
+  <text x="336" y="125" text-anchor="middle" class="zone-hd">滚动时间窗闭环控制器（Receding-Horizon Stochastic MPC + CVaR · 15 min / 1 h 步进）</text>
+
+  <!-- STEP 1: Top-Left (x: 38..314, y: 146..238, w=276, h=92) -->
+  <g transform="translate(38, 146)">
+    <rect width="276" height="92" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.4"/>
+    <rect width="276" height="22" rx="3" fill="#0F294A"/>
+    <!-- Battery/Sensor icon -->
+    <g transform="translate(9, 5)" stroke="#FFFFFF" stroke-width="1.3" fill="none">
+      <rect x="1" y="2" width="12" height="8" rx="1"/>
+      <line x1="14" y1="4.5" x2="14" y2="7.5"/>
+      <rect x="3" y="4" width="5" height="4" fill="#9ED3BF" stroke="none"/>
+    </g>
+    <text x="29" y="14.5" font-size="9.4" font-weight="700" fill="#FFFFFF">① 时刻 t 实时状态与现货滚报感知</text>
+    <text x="11" y="38" class="body-dk">吸入 BMS 实时遥测与最新市场态势：</text>
+    <text x="11" y="53" class="body">• 当前荷电状态 SoC<tspan baseline-shift="sub" font-size="72%">t</tspan> / 健康度 SOH / 温控边界</text>
+    <text x="11" y="67" class="body">• 最新出清电价 P<tspan baseline-shift="sub" font-size="72%">t</tspan> · 滚动新能源与净负荷更新</text>
+    <text x="11" y="81" class="body">• 当日已用等效循环次数与辅助服务中标预留</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 (x: 314..360, y: 192) -->
+  <line x1="314" y1="192" x2="358" y2="192" stroke="#0D7A5F" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text x="336" y="184" text-anchor="middle" class="edge" fill="#0D7A5F">状态注入</text>
+
+  <!-- STEP 2: Top-Right (x: 360..634, y: 146..238, w=274, h=92) -->
+  <g transform="translate(360, 146)">
+    <rect width="274" height="92" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.4"/>
+    <rect width="274" height="22" rx="3" fill="#0D7A5F"/>
+    <!-- Scenario fan icon -->
+    <g transform="translate(9, 4)" stroke="#FFFFFF" stroke-width="1.3" fill="none">
+      <line x1="1" y1="7" x2="5" y2="7"/>
+      <line x1="5" y1="7" x2="13" y2="2"/>
+      <line x1="5" y1="7" x2="13" y2="7"/>
+      <line x1="5" y1="7" x2="13" y2="12"/>
+    </g>
+    <text x="29" y="14.5" font-size="9.4" font-weight="700" fill="#FFFFFF">② 未来 H = 24h 多情景价格树生成</text>
+    <text x="11" y="38" class="body-dk">摒弃单点确定性预测，显式刻画极端尾部：</text>
+    <text x="11" y="53" class="body">• 生成 S 条未来价格轨迹 {P̂<tspan baseline-shift="sup" font-size="72%">(s)</tspan><tspan baseline-shift="sub" font-size="72%">t:t+23</tspan>} 及权重 π<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+    <text x="11" y="67" class="body">• 涵盖正常鸭子曲线、午间厚云与晚峰大风暴跌</text>
+    <text x="11" y="81" class="body">• 避免 MPC 对单条点预测“过度自信”满仓踩雷</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 (x: 497, y: 238..264) -->
+  <line x1="497" y1="238" x2="497" y2="263" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="506" y="254" class="edge" fill="#0F52BA">输入 S 条情景树</text>
+
+  <!-- STEP 3: Center-Right Hero (x: 146..634, y: 265..387, w=488, h=122) -->
+  <g transform="translate(146, 265)">
+    <rect width="488" height="122" rx="5" fill="#FFFFFF" stroke="#0F52BA" stroke-width="2"/>
+    <rect width="488" height="25" rx="4" fill="#0F52BA"/>
+    <!-- Optimization gear/math icon -->
+    <g transform="translate(10, 5)" stroke="#FFFFFF" stroke-width="1.35" fill="none">
+      <rect x="1" y="1" width="12" height="12" rx="2"/>
+      <polyline points="3.5,9.5 6,5.5 8.5,8 10.5,4"/>
+    </g>
+    <text x="30" y="16.5" font-size="9.8" font-weight="700" fill="#FFFFFF">③ 两阶段随机线性规划 + Rockafellar–Uryasev CVaR 求解引擎（百毫秒级 LP）</text>
+
+    <!-- Inner Left Sub-block: Two-stage Objective -->
+    <rect x="10" y="33" width="234" height="82" rx="3" fill="#F0F6FF" stroke="#B8CCE8" stroke-width="1"/>
+    <text x="18" y="48" font-size="9" font-weight="700" fill="#0F52BA">风险厌恶目标函数与两阶段非预见结构</text>
+    <text x="18" y="64" font-size="8.9" font-weight="700" fill="#111111">max (1 − β)·∑ π<tspan baseline-shift="sub" font-size="72%">s</tspan> Π<tspan baseline-shift="sub" font-size="72%">s</tspan> + β·CVaR<tspan baseline-shift="sub" font-size="72%">α</tspan>(Π)</text>
+    <text x="18" y="80" class="body">• 第一阶段（Here-and-Now）：当前首步</text>
+    <text x="18" y="94" class="body">  u<tspan baseline-shift="sub" font-size="72%">t</tspan>* = (P<tspan baseline-shift="sup" font-size="72%">c</tspan><tspan baseline-shift="sub" font-size="72%">t</tspan>, P<tspan baseline-shift="sup" font-size="72%">d</tspan><tspan baseline-shift="sub" font-size="72%">t</tspan>) 在所有情景中强制共享</text>
+    <text x="18" y="108" class="body">• 第二阶段（Recourse）：t+1…23 按情景自适应</text>
+
+    <!-- Inner Right Sub-block: Physical & Economic Constraints -->
+    <rect x="252" y="33" width="226" height="82" rx="3" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+    <text x="260" y="48" font-size="9" font-weight="700" fill="#0F294A">全套电化学与套利物理约束</text>
+    <text x="260" y="63" class="body">• 能量守恒：E<tspan baseline-shift="sub" font-size="72%">τ+1</tspan> = E<tspan baseline-shift="sub" font-size="72%">τ</tspan> + η<tspan baseline-shift="sub" font-size="72%">c</tspan>P<tspan baseline-shift="sup" font-size="72%">c</tspan>Δt − P<tspan baseline-shift="sup" font-size="72%">d</tspan>Δt / η<tspan baseline-shift="sub" font-size="72%">d</tspan></text>
+    <text x="260" y="77" class="body">• 寿命折旧 c<tspan baseline-shift="sub" font-size="72%">deg</tspan>（80 元/MWh）+ 日循环上限</text>
+    <text x="260" y="91" class="body">• 盈亏门限：P<tspan baseline-shift="sub" font-size="72%">dis</tspan> − P<tspan baseline-shift="sub" font-size="72%">ch</tspan>/RTE &gt; c<tspan baseline-shift="sub" font-size="72%">deg</tspan></text>
+    <text x="260" y="105" class="body">• SoC 安全窗 [10%, 90%] + 日末中性归位</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 (x: 497, y: 387..413) -->
+  <line x1="497" y1="387" x2="497" y2="412" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="506" y="403" class="edge" fill="#C26D00">仅取首步 u<tspan baseline-shift="sub" font-size="72%">t</tspan>*，丢弃后续预案</text>
+
+  <!-- STEP 4: Bottom-Right (x: 360..634, y: 414..514, w=274, h=100) -->
+  <g transform="translate(360, 414)">
+    <rect width="274" height="100" rx="4" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.4"/>
+    <rect width="274" height="22" rx="3" fill="#C26D00"/>
+    <!-- Shield/Check icon -->
+    <g transform="translate(9, 4)" stroke="#FFFFFF" stroke-width="1.35" fill="none">
+      <path d="M7,1 L12.5,3.5 V7.5 C12.5,10.5 10,12.5 7,14 C4,12.5 1.5,10.5 1.5,7.5 V3.5 Z"/>
+      <polyline points="4.5,7.2 6.5,9.2 9.8,5.5"/>
+    </g>
+    <text x="29" y="14.5" font-size="9.4" font-weight="700" fill="#FFFFFF">④ 首步指令校验 + 硬熔断安全闸门</text>
+    <text x="11" y="38" class="body-dk">代码级硬边界拦截（AI 不可绕过）：</text>
+    <text x="11" y="53" class="body">• 功率/SoC 红线与电芯温控硬联锁校验</text>
+    <text x="11" y="67" class="body">• 申报限价合规与单日最大亏损自动熔断</text>
+    <rect x="10" y="74" width="254" height="19" rx="2.5" fill="#FBE3D8" stroke="#D9480F" stroke-width="0.9"/>
+    <text x="137" y="86.8" text-anchor="middle" font-size="8.3" font-weight="700" fill="#D9480F">安全 III 区 → 单向隔离 + 人工审批 → 站端 EMS</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 (x: 360..316, y: 464) -->
+  <line x1="360" y1="464" x2="316" y2="464" stroke="#D9480F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="338" y="456" text-anchor="middle" class="edge" fill="#D9480F">下发执行</text>
+
+  <!-- STEP 5: Bottom-Left (x: 38..314, y: 414..514, w=276, h=100) -->
+  <g transform="translate(38, 414)">
+    <rect width="276" height="100" rx="4" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.4"/>
+    <rect width="276" height="22" rx="3" fill="#D9480F"/>
+    <!-- Loop refresh icon -->
+    <g transform="translate(9, 4)" stroke="#FFFFFF" stroke-width="1.35" fill="none">
+      <path d="M12,7 A5,5 0 1,1 9.5,2.7"/>
+      <polyline points="9.5,1 9.8,3.8 7,3.8"/>
+    </g>
+    <text x="29" y="14.5" font-size="9.4" font-weight="700" fill="#FFFFFF">⑤ 物理执行与 15 min / 1 h 滚动反馈校正</text>
+    <text x="11" y="37" class="body-dk">站端 PCS 按首步指令完成充放电动作：</text>
+    <text x="11" y="51" class="body">• 观测本时段真实出清电价与实际充放电量</text>
+    <text x="11" y="64" class="body">• 采集下一时刻真实荷电状态 SoC<tspan baseline-shift="sub" font-size="72%">t+1</tspan></text>
+    <text x="11" y="79" class="body">• 时间窗前推一格（t → t+1），消除累计漂移</text>
+    <text x="11" y="93" font-size="8.2" font-weight="700" fill="#0F294A">→ 实测误差即时修正下一轮情景树权重</text>
+  </g>
+
+  <!-- DEDICATED LEFT RETURN FEEDBACK CORRIDOR: Step 5 -> Step 1 (x=88, y: 414..240) -->
+  <line x1="88" y1="414" x2="88" y2="240" stroke="#D9480F" stroke-width="2" stroke-dasharray="5,2.5" marker-end="url(#arr-red)"/>
+  <rect x="44" y="292" width="88" height="68" rx="4" fill="#FFF4EE" stroke="#D9480F" stroke-width="1"/>
+  <text x="88" y="308" text-anchor="middle" font-size="8.8" font-weight="700" fill="#D9480F">滚动闭环反馈</text>
+  <text x="88" y="323" text-anchor="middle" font-size="8.5" font-weight="700" fill="#111111">t → t + 1</text>
+  <text x="88" y="338" text-anchor="middle" font-size="8.1" fill="#4E5256">实测 SoC<tspan baseline-shift="sub" font-size="72%">t+1</tspan></text>
+  <text x="88" y="353" text-anchor="middle" font-size="8.1" fill="#4E5256">重算未来 24h</text>
+
+  <!-- ==================== RIGHT REFERENCE COLUMN (x: 664..936, y: 108..528) ==================== -->
+  <!-- Card R1: Rockafellar-Uryasev Math Core (y: 108..244, h=136) -->
+  <g transform="translate(664, 108)">
+    <rect width="272" height="136" rx="5" fill="#F0F6FF" stroke="#0F52BA" stroke-width="1.4"/>
+    <path d="M5,0 H267 Q272,0 272,5 V24 H0 V5 Q0,0 5,0 Z" fill="#0F52BA"/>
+    <text x="136" y="15.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">Rockafellar–Uryasev CVaR 线性化核</text>
+    <text x="12" y="42" font-size="9.2" font-weight="700" fill="#0F294A">CVaR<tspan baseline-shift="sub" font-size="72%">α</tspan> = ζ − [1/(1−α)] · ∑ π<tspan baseline-shift="sub" font-size="72%">s</tspan> η<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+    <text x="12" y="58" font-size="8.8" font-weight="600" fill="#0F52BA">s.t.  η<tspan baseline-shift="sub" font-size="72%">s</tspan> ≥ ζ − Π<tspan baseline-shift="sub" font-size="72%">s</tspan>,   η<tspan baseline-shift="sub" font-size="72%">s</tspan> ≥ 0   (∀s = 1…S)</text>
+    <line x1="12" y1="68" x2="260" y2="68" stroke="#C7D6EE" stroke-width="1"/>
+    <text x="12" y="83" class="body">• α = 0.80：盯住最差 20% 极端尾部情景</text>
+    <text x="12" y="97" class="body">• β = 0.45：平衡期望收益与尾部亏损厌恶</text>
+    <text x="12" y="111" class="body">• 辅助变量 ζ 在最优解自动收敛为 VaR<tspan baseline-shift="sub" font-size="72%">α</tspan></text>
+    <text x="12" y="125" font-size="8.5" font-weight="700" fill="#0F52BA">→ 全程保持 100% 纯线性规划（LP）求解！</text>
+  </g>
+
+  <!-- Card R2: Dataset #5C Verified Evidence (y: 256..390, h=134) -->
+  <g transform="translate(664, 256)">
+    <rect width="272" height="134" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.4"/>
+    <path d="M5,0 H267 Q272,0 272,5 V24 H0 V5 Q0,0 5,0 Z" fill="#0D7A5F"/>
+    <text x="136" y="15.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">实证增益（100 MW/200 MWh · 7 日基准 #5C）</text>
+
+    <!-- 3 mini metric rows -->
+    <rect x="10" y="32" width="252" height="28" rx="3" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="18" y="49.5" font-size="8.7" font-weight="600" fill="#1F2328">捕获效率</text>
+    <text x="254" y="49.5" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F52BA">TOU 46.5% → MPC 85.8% → <tspan fill="#0D7A5F">93.5%</tspan></text>
+
+    <rect x="10" y="65" width="252" height="28" rx="3" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="18" y="82.5" font-size="8.7" font-weight="600" fill="#1F2328">最差单日</text>
+    <text x="254" y="82.5" text-anchor="end" font-size="9.3" font-weight="700" fill="#D9480F">−16,193 → <tspan fill="#0D7A5F">−758.9 元 (−95.3%)</tspan></text>
+
+    <rect x="10" y="98" width="252" height="28" rx="3" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="18" y="115.5" font-size="8.7" font-weight="600" fill="#1F2328">电池寿命</text>
+    <text x="254" y="115.5" text-anchor="end" font-size="9.1" font-weight="700" fill="#0F294A">1.33 → 1.25 循环/天（降损耗 6%）</text>
+  </g>
+
+  <!-- Card R3: Production Safety & Operational Guardrails (y: 402..528, h=126) -->
+  <g transform="translate(664, 402)">
+    <rect width="272" height="126" rx="5" fill="#FFF4EE" stroke="#D9480F" stroke-width="1.4" stroke-dasharray="4,2"/>
+    <path d="M5,0 H267 Q272,0 272,5 V24 H0 V5 Q0,0 5,0 Z" fill="#D9480F"/>
+    <text x="136" y="15.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">生产部署合规边界与异常降级</text>
+    <text x="12" y="41" class="body-dk" fill="#D9480F">1. 物理分区铁律（27 号令 / 357 号文）</text>
+    <text x="12" y="54" class="body">   预测与随机 LP 驻留安全 III 区，严禁直连 I 区控制</text>
+    <text x="12" y="71" class="body-dk">2. 防深度负价“虚拟消耗”与退化校核</text>
+    <text x="12" y="84" class="body">   常规电价保证 P<tspan baseline-shift="sup" font-size="72%">c</tspan>·P<tspan baseline-shift="sup" font-size="72%">d</tspan>=0；超深负价叠加互斥约束</text>
+    <text x="12" y="101" class="body-dk">3. 极端告警与一键保守回退机制</text>
+    <text x="12" y="114" class="body">   情景方差越界自动弹人工复核，支持秒级切换保守策略</text>
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY BANNER (y: 540..584) ==================== -->
+  <rect x="24" y="540" width="912" height="44" rx="4" fill="#0F294A"/>
+  <text x="40" y="559" font-size="10" font-weight="700" fill="#FFFFFF">闭环控制核心哲学：风控即 Alpha —— 用“首步锁定 + 未来追索”抵御气象突变，杜绝高价锁仓踩雷</text>
+  <text x="40" y="575" font-size="8.8" font-weight="500" fill="#DCE8FA">在 D6/D7 平稳日仅支付 0.8%–1.0% 极微保费，即在 D5 大风暴跌陷阱日反赚 +17,519 元（全周净利 462,108.8 元 · 效率 93.5%）</text>
+</svg>
+</body>
+</html>

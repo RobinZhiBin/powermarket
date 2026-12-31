@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中国电力市场推行四层瓶颈因果约束与负向投资反馈闭环</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 760px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 1200px;
+    height: 760px;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .title { font-size: 21px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .layer-num { font-size: 11px; font-weight: 700; fill: #575B5F; }
+  .layer-name { font-size: 13px; font-weight: 700; fill: #111111; }
+  .layer-sub { font-size: 10.5px; fill: #575B5F; }
+  .node-title { font-size: 12.5px; font-weight: 700; fill: #111111; }
+  .node-title-blue { font-size: 12.5px; font-weight: 700; fill: #0F5CA8; }
+  .node-title-red { font-size: 12.5px; font-weight: 700; fill: #C2412D; }
+  .body { font-size: 10.8px; fill: #373B40; }
+  .body-sm { font-size: 10.2px; fill: #4E5358; }
+  .b-dark { font-weight: 700; fill: #111111; }
+  .b-blue { font-weight: 700; fill: #0F5CA8; }
+  .b-red { font-weight: 700; fill: #C2412D; }
+  .corridor-txt { font-size: 10px; font-weight: 600; fill: #575B5F; }
+  .fb-title { font-size: 13px; font-weight: 700; fill: #C2412D; }
+  .fb-body { font-size: 10.8px; fill: #373B40; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#6F7780"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2412D"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Ground -->
+  <rect x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+
+  <!-- Single Declarative Heading -->
+  <text x="48" y="45" class="title">四层瓶颈沿制度、机制、物理与主体逐级传导，并触发负向投资反馈闭环</text>
+  <line x1="48" y1="60" x2="1152" y2="60" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 1: INSTITUTIONAL DUAL-TRACK & INTER-PROVINCIAL BARRIERS          -->
+  <!-- y = 80 to 198                                                          -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="84" x2="48" y2="192" stroke="#111111" stroke-width="2.5"/>
+  <text x="60" y="100" class="layer-num">第一层</text>
+  <text x="60" y="120" class="layer-name">体制双轨与</text>
+  <text x="60" y="138" class="layer-name">省间壁垒</text>
+  <text x="60" y="158" class="layer-sub">制度根源</text>
+
+  <!-- 2 Open Modules (x = 172..546 and x = 572..946; each w = 374px) -->
+  <!-- Node 1A -->
+  <line x1="172" y1="84" x2="546" y2="84" stroke="#111111" stroke-width="2"/>
+  <line x1="172" y1="192" x2="546" y2="192" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="172" y="106" class="node-title">1A 省间保护与价格倒挂</text>
+  <text x="172" y="129" class="body">· 跨省跨区占比困守 <tspan class="b-red">22.0%至24.0%</tspan>，2026前10月省间增速</text>
+  <text x="180" y="147" class="body"><tspan class="b-red">+7.7%</tspan> 远滞后于省内 <tspan class="b-blue">+21.7%</tspan></text>
+  <text x="172" y="168" class="body">· 西北送端落地价约 <tspan class="b-dark">0.45元/kWh</tspan> 与受端承受价 <tspan class="b-dark">&lt;0.40元/kWh</tspan> 倒挂</text>
+
+  <!-- Node 1B -->
+  <line x1="572" y1="84" x2="946" y2="84" stroke="#111111" stroke-width="2"/>
+  <line x1="572" y1="192" x2="946" y2="192" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="572" y="106" class="node-title">1B 双轨制与交叉补贴拖累</text>
+  <text x="572" y="129" class="body">· 居民/工商业均价仅达全球50国均值 <tspan class="b-dark">32% / 39%</tspan></text>
+  <text x="572" y="149" class="body">· 2026前10月电网代购仍达 <tspan class="b-dark">6,866亿 kWh</tspan>（占市场化 <tspan class="b-dark">10.6%</tspan>）</text>
+  <text x="572" y="169" class="body">· 浙江2025年7月账单中，交叉补贴损益占系统运行费 <tspan class="b-red">24.2%</tspan></text>
+
+  <!-- Corridor 1 -> 2 (y = 192 to 240): Clean Orthogonal Bus Routing -->
+  <line x1="359" y1="192" x2="359" y2="216" stroke="#6F7780" stroke-width="1.3"/>
+  <line x1="759" y1="192" x2="759" y2="216" stroke="#6F7780" stroke-width="1.3"/>
+  <line x1="292" y1="216" x2="826" y2="216" stroke="#6F7780" stroke-width="1.3"/>
+  <line x1="292" y1="216" x2="292" y2="238" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="559" y1="216" x2="559" y2="238" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="826" y1="216" x2="826" y2="238" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <text x="559" y="209" text-anchor="middle" class="corridor-txt">计划电与保稳考核向交易规则传导</text>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 2: MARKET MECHANISM TRANSMISSION FRICTION                        -->
+  <!-- y = 240 to 362                                                         -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="242" x2="48" y2="358" stroke="#575B5F" stroke-width="2.5"/>
+  <text x="60" y="258" class="layer-num">第二层</text>
+  <text x="60" y="278" class="layer-name">市场机制</text>
+  <text x="60" y="296" class="layer-name">传导摩擦</text>
+  <text x="60" y="316" class="layer-sub">规则堵点</text>
+
+  <!-- 3 Equal Modules: x=172..412 (w=240), x=439..679 (w=240), x=706..946 (w=240) -->
+  <!-- Node 2A -->
+  <line x1="172" y1="242" x2="412" y2="242" stroke="#575B5F" stroke-width="2"/>
+  <line x1="172" y1="358" x2="412" y2="358" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="172" y="263" class="node-title">2A 高比例中长期挤压现货</text>
+  <text x="172" y="285" class="body">· 中长期占 <tspan class="b-dark">95.7%</tspan>（2025）与 <tspan class="b-dark">89.0%</tspan></text>
+  <text x="180" y="302" class="body">（2026前10月），现货仅 <tspan class="b-blue">11.0%</tspan></text>
+  <text x="172" y="323" class="body">· 曲线错配拉大期现价差，2024广东</text>
+  <text x="180" y="340" class="body">现货低于中长期 <tspan class="b-red">22.7%至24.1%</tspan></text>
+
+  <!-- Node 2B -->
+  <line x1="439" y1="242" x2="679" y2="242" stroke="#575B5F" stroke-width="2"/>
+  <line x1="439" y1="358" x2="679" y2="358" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="439" y="263" class="node-title">2B 系统费膨胀与缺FTR机制</text>
+  <text x="439" y="285" class="body">· 历史双轨不平衡资金转系统费：山东</text>
+  <text x="447" y="302" class="body">4天 <tspan class="b-dark">9,508.19万</tspan>、2004–06东北试点 <tspan class="b-dark">32亿</tspan></text>
+  <text x="439" y="323" class="body">· 缺金融输电权 FTR，阻塞盈余按</text>
+  <text x="447" y="340" class="body">电量平摊沦为“大锅饭”</text>
+
+  <!-- Node 2C -->
+  <line x1="706" y1="242" x2="946" y2="242" stroke="#575B5F" stroke-width="2"/>
+  <line x1="706" y1="358" x2="946" y2="358" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="706" y="263" class="node-title">2C 规则频变与反操纵两难</text>
+  <text x="706" y="285" class="body">· 山西规则迭代至 <tspan class="b-dark">V15.0</tspan>；四川</text>
+  <text x="714" y="302" class="body">2025年9月负价临时干预引发争议</text>
+  <text x="706" y="323" class="body">· 2025年12月能源局单次通报 <tspan class="b-red">5起</tspan></text>
+  <text x="714" y="340" class="body">央国企串谋与局部市场力违规案</text>
+
+  <!-- Corridor 2 -> 3 (y = 358 to 406) -->
+  <line x1="292" y1="358" x2="292" y2="404" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="559" y1="358" x2="559" y2="404" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="826" y1="358" x2="826" y2="404" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="292" y1="382" x2="826" y2="382" stroke="#6F7780" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="425" y="379" text-anchor="middle" class="corridor-txt halo">价格信号失真叠加物理基础设施硬约束</text>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 3: PHYSICAL GRID, STORAGE & DISTRIBUTED/VPP SHORTFALLS           -->
+  <!-- y = 406 to 532                                                         -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="408" x2="48" y2="530" stroke="#0F5CA8" stroke-width="2.5"/>
+  <text x="60" y="424" class="layer-num" style="fill:#0F5CA8">第三层</text>
+  <text x="60" y="444" class="layer-name" style="fill:#0F5CA8">物理电网与</text>
+  <text x="60" y="462" class="layer-name" style="fill:#0F5CA8">灵活性短板</text>
+  <text x="60" y="482" class="layer-sub">工程硬边界</text>
+
+  <!-- Node 3A -->
+  <line x1="172" y1="408" x2="412" y2="408" stroke="#0F5CA8" stroke-width="2"/>
+  <line x1="172" y1="530" x2="412" y2="530" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="172" y="429" class="node-title-blue">3A 源网剪刀差与通道滞后</text>
+  <text x="172" y="451" class="body">· 2025风光装机占 <tspan class="b-blue">47.3%</tspan> 仅发 <tspan class="b-red">21.7%</tspan></text>
+  <text x="180" y="468" class="body">电量，省内输电断面阻塞频发</text>
+  <text x="172" y="490" class="body">· 西北特高压外送能力 <tspan class="b-blue">8,671万 kW</tspan></text>
+  <text x="180" y="507" class="body">远滞后于 <tspan class="b-dark">3亿+ kW</tspan> 新能源装机</text>
+
+  <!-- Node 3B -->
+  <line x1="439" y1="408" x2="679" y2="408" stroke="#0F5CA8" stroke-width="2"/>
+  <line x1="439" y1="530" x2="679" y2="530" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="439" y="429" class="node-title-blue">3B 灵活性短时化与火电承压</text>
+  <text x="439" y="451" class="body">· 新型储能平均时长仅 <tspan class="b-red">2.58小时</tspan></text>
+  <text x="447" y="468" class="body">（1.36亿kW/3.51亿kWh），难顶晚峰</text>
+  <text x="439" y="490" class="body">· 全国电厂利用降至 <tspan class="b-dark">3,119h</tspan>（−312h），</text>
+  <text x="447" y="507" class="body">火电发电量十年首降 <tspan class="b-red">−0.7%</tspan></text>
+
+  <!-- Node 3C -->
+  <line x1="706" y1="408" x2="946" y2="408" stroke="#0F5CA8" stroke-width="2"/>
+  <line x1="706" y1="530" x2="946" y2="530" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="706" y="429" class="node-title-blue">3C 分布式四可欠账与VPP衰减</text>
+  <text x="706" y="451" class="body">· 存量分布式缺96点计量，山东2026</text>
+  <text x="714" y="468" class="body">规则仍留24点妥协条款</text>
+  <text x="706" y="490" class="body">· 山东VPP漏斗：聚合 <tspan class="b-dark">519.7万</tspan> → 测试</text>
+  <text x="714" y="507" class="body"><tspan class="b-dark">116.9万</tspan> → 实测削峰 <tspan class="b-red">25.75万kW（5.0%）</tspan></text>
+
+  <!-- Corridor 3 -> 4 (y = 530 to 578) -->
+  <line x1="292" y1="530" x2="292" y2="576" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="559" y1="530" x2="559" y2="576" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="826" y1="530" x2="826" y2="576" stroke="#6F7780" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <line x1="292" y1="554" x2="826" y2="554" stroke="#6F7780" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="425" y="551" text-anchor="middle" class="corridor-txt halo">供需时序错配集中爆发为价格剧烈波动</text>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 4: MARKET PARTICIPANT RISK & RETAIL INVERSION (TERMINAL PAIN)    -->
+  <!-- y = 578 to 724                                                         -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="580" x2="48" y2="718" stroke="#C2412D" stroke-width="2.8"/>
+  <text x="60" y="596" class="layer-num" style="fill:#C2412D">第四层</text>
+  <text x="60" y="616" class="layer-name" style="fill:#C2412D">主体风控与</text>
+  <text x="60" y="634" class="layer-name" style="fill:#C2412D">批零倒挂风险</text>
+  <text x="60" y="654" class="layer-sub" style="fill:#C2412D">终端阵痛</text>
+
+  <!-- Node 4A -->
+  <line x1="172" y1="580" x2="412" y2="580" stroke="#C2412D" stroke-width="2.2"/>
+  <line x1="172" y1="718" x2="412" y2="718" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="172" y="601" class="node-title-red">4A 新能源量价双杀与弃电反弹</text>
+  <text x="172" y="623" class="body">· 风/光利用率由2023年 <tspan class="b-dark">97.3%/98.0%</tspan></text>
+  <text x="180" y="640" class="body">降至2025年 <tspan class="b-red">94.3%/94.8%</tspan></text>
+  <text x="172" y="661" class="body">· 西藏风电利用率低至 <tspan class="b-red">68.6%</tspan></text>
+  <text x="172" y="682" class="body">· 山东负电价 <tspan class="b-red">&gt;1,500h</tspan>，光伏折价 <tspan class="b-red">−49.5%</tspan></text>
+
+  <!-- Node 4B -->
+  <line x1="439" y1="580" x2="679" y2="580" stroke="#C2412D" stroke-width="2.2"/>
+  <line x1="439" y1="718" x2="679" y2="718" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="439" y="601" class="node-title-red">4B 售电批零倒挂与强制洗牌</text>
+  <text x="439" y="623" class="body">· 累计注册 <tspan class="b-dark">5,288家</tspan> vs 实参 <tspan class="b-dark">3,743家</tspan></text>
+  <text x="439" y="644" class="body">· 广西2026Q1 <tspan class="b-red">146家</tspan> 批发售电主体</text>
+  <text x="447" y="661" class="body">户均亏近 <tspan class="b-red">442万元</tspan>（度电亏 &gt;2分）</text>
+  <text x="439" y="682" class="body">· <tspan class="b-dark">1741号文</tspan> 强推 <tspan class="b-dark">≥200万</tspan> 动态保函</text>
+  <text x="447" y="699" class="body">与逐日盯市，加速空壳出清</text>
+
+  <!-- Node 4C -->
+  <line x1="706" y1="580" x2="946" y2="580" stroke="#C2412D" stroke-width="2.2"/>
+  <line x1="706" y1="718" x2="946" y2="718" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="706" y="601" class="node-title-red">4C 金融工具与量化风控空白</text>
+  <text x="706" y="623" class="body">· 缺乏场内电力期货、期权与跨省</text>
+  <text x="714" y="640" class="body">基差对冲工具，主体裸奔敞口</text>
+  <text x="706" y="661" class="body">· 2025年绿证均价仅 <tspan class="b-red">5.57元/个</tspan>，</text>
+  <text x="714" y="678" class="body">难获欧盟 CBAM 直接物理认可</text>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT NEGATIVE INVESTMENT FEEDBACK LOOP (Layer 4 -> Layer 3 & Layer 2) -->
+  <!-- x = 972 to 1152                                                        -->
+  <!-- ====================================================================== -->
+  <!-- Main red return trunk leaving Layer 4 right edge, climbing up, branching left into Layer 3 and Layer 2 -->
+  <polyline points="946,650 982,650 982,300 950,300" fill="none" stroke="#C2412D" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <!-- Branch into Layer 3 -->
+  <line x1="982" y1="470" x2="950" y2="470" stroke="#C2412D" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <!-- Mid-trunk upward directional arrows -->
+  <line x1="982" y1="576" x2="982" y2="552" stroke="#C2412D" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <line x1="982" y1="402" x2="982" y2="378" stroke="#C2412D" stroke-width="2.4" marker-end="url(#arr-red)"/>
+
+  <!-- Feedback Loop Copy (Unboxed, crisp left alignment with red top rules) -->
+  <line x1="1002" y1="242" x2="1152" y2="242" stroke="#C2412D" stroke-width="2.4"/>
+  <text x="1002" y="264" class="fb-title">负向投资反馈闭环</text>
+  <text x="1002" y="286" class="fb-body"><tspan class="b-red">反馈路径一 · 回指第二层</tspan></text>
+  <text x="1002" y="306" class="fb-body">收益剧震与亏损外溢，</text>
+  <text x="1002" y="324" class="fb-body">倒逼高频改规则、加设限价</text>
+  <text x="1002" y="342" class="fb-body">护栏与行政临时干预</text>
+
+  <line x1="1002" y1="408" x2="1152" y2="408" stroke="#C2412D" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="1002" y="430" class="fb-body"><tspan class="b-red">反馈路径二 · 回指第三层</tspan></text>
+  <text x="1002" y="450" class="fb-body">价格剧烈波动叠加规则不稳，</text>
+  <text x="1002" y="468" class="fb-body">拉高项目融资折现率，</text>
+  <text x="1002" y="486" class="fb-body">直接抑制长时储能、煤电</text>
+  <text x="1002" y="504" class="fb-body">灵活改造与配网四可投资，</text>
+  <text x="1002" y="522" class="fb-body"><tspan class="b-red">反向固化物理电网短板</tspan></text>
+
+  <!-- Origin Trigger Note at Bottom Right -->
+  <line x1="1002" y1="580" x2="1152" y2="580" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="1002" y="602" class="fb-body"><tspan class="b-dark">闭环触发点</tspan></text>
+  <text x="1002" y="622" class="fb-body">电价现金流不可预期、</text>
+  <text x="1002" y="640" class="fb-body">缺少远期风险对冲工具，</text>
+  <text x="1002" y="658" class="fb-body">使高资本开支灵活性资产</text>
+  <text x="1002" y="676" class="fb-body">陷入投资观望</text>
+</svg>
+</body>
+</html>

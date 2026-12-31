@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic TLS certificate sync for PMS·LAB (powermarket-gateway)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=6h
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

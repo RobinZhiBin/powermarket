@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>工商业电价账单解构与夏季分时价差（国网浙江 2025 年 7 月）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Single concise declarative heading -->
+  <text x="40" y="42" font-size="19.5" font-weight="600" fill="#111111" letter-spacing="-0.2">0.6259 元/kWh 平段电价由五项构成，夏季尖谷价差达 1.0015 元/kWh</text>
+
+  <!-- ==================== LEFT TOP: HORIZONTAL WATERFALL ==================== -->
+  <text x="40" y="82" font-size="13.5" font-weight="600" fill="#111111">平段电度电价瀑布拆解（国网浙江 2025 年 7 月 1–10kV 两部制，元/kWh）</text>
+
+  <!-- Uniform X-axis: 0.00 to 0.65; x0=162, scale=540 px per 元/kWh -->
+  <!-- Ticks: 0.00(162), 0.20(270), 0.40(378), 0.60(486) -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="270" y1="100" x2="270" y2="342"/>
+    <line x1="378" y1="100" x2="378" y2="342"/>
+    <line x1="486" y1="100" x2="486" y2="342"/>
+  </g>
+  <line x1="162" y1="100" x2="162" y2="342" stroke="#111111" stroke-width="1"/>
+  <line x1="162" y1="342" x2="518" y2="342" stroke="#D8DCE0" stroke-width="1"/>
+  <g font-size="11" fill="#575B5F" text-anchor="middle">
+    <text x="162" y="358">0.00</text>
+    <text x="270" y="358">0.20</text>
+    <text x="378" y="358">0.40</text>
+    <text x="486" y="358">0.60</text>
+  </g>
+
+  <!-- Row 1: 代理购电价格 0.0000 -> 0.4242 (x=162..391.1, w=229.1) -->
+  <g>
+    <text x="152" y="120" font-size="12" font-weight="600" fill="#0F52BA" text-anchor="end">代理购电价格</text>
+    <text x="152" y="134" font-size="10" fill="#575B5F" text-anchor="end">市场竞争形成项</text>
+    <rect x="162" y="109" width="229.1" height="22" fill="#0F52BA"/>
+    <text x="399" y="120" font-size="12" font-weight="700" fill="#0F52BA" class="halo">0.4242（67.77%）</text>
+    <text x="399" y="135" font-size="10" fill="#575B5F" class="halo">当月平价 0.4018 + 偏差 0.0224</text>
+  </g>
+
+  <!-- Connector 1 -> 2 at x=391.1 -->
+  <line x1="391.1" y1="131" x2="391.1" y2="148" stroke="#9AA1A8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Row 2: 上网环节线损 0.4242 -> 0.4385 (x=391.1..398.8, w=7.7) -->
+  <g>
+    <text x="152" y="163" font-size="12" fill="#111111" text-anchor="end">上网环节线损</text>
+    <rect x="391.1" y="148" width="7.7" height="22" fill="#8C9298"/>
+    <text x="407" y="163" font-size="11.5" fill="#575B5F" class="halo">0.0143（2.28%）</text>
+  </g>
+
+  <!-- Connector 2 -> 3 at x=398.8 -->
+  <line x1="398.8" y1="170" x2="398.8" y2="186" stroke="#9AA1A8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Row 3: 电度输配电价 0.4385 -> 0.5645 (x=398.8..466.8, w=68.0) -->
+  <g>
+    <text x="152" y="198" font-size="12" fill="#111111" text-anchor="end">电度输配电价</text>
+    <text x="152" y="212" font-size="9.5" fill="#575B5F" text-anchor="end">另收基本电费 48/30 元/月</text>
+    <rect x="398.8" y="186" width="68.0" height="22" fill="#4E545A"/>
+    <text x="475" y="201" font-size="11.5" font-weight="600" fill="#111111" class="halo">0.1260（20.13%）</text>
+  </g>
+
+  <!-- Connector 3 -> 4 at x=466.8 -->
+  <line x1="466.8" y1="208" x2="466.8" y2="225" stroke="#9AA1A8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Row 4: 系统运行费用 0.5645 -> 0.5967 (x=466.8..484.2, w=17.4) -->
+  <g>
+    <text x="152" y="240" font-size="12" font-weight="600" fill="#D9480F" text-anchor="end">系统运行费用</text>
+    <rect x="466.8" y="225" width="17.4" height="22" fill="#D9480F"/>
+    <text x="492" y="240" font-size="11.5" font-weight="700" fill="#D9480F" class="halo">0.0322（5.14%）</text>
+  </g>
+
+  <!-- Connector 4 -> 5 at x=484.2 -->
+  <line x1="484.2" y1="247" x2="484.2" y2="263" stroke="#9AA1A8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Row 5: 政府性基金及附加 0.5967 -> 0.6259 (x=484.2..500.0, w=15.8) -->
+  <g>
+    <text x="152" y="278" font-size="12" fill="#111111" text-anchor="end">政府性基金及附加</text>
+    <rect x="484.2" y="263" width="15.8" height="22" fill="#9BA3AB"/>
+    <text x="508" y="278" font-size="11.5" fill="#575B5F" class="halo">0.0292（4.67%）</text>
+  </g>
+
+  <!-- Connector 5 -> Total at x=500.0 -->
+  <line x1="500.0" y1="285" x2="500.0" y2="309" stroke="#9AA1A8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Quiet separator before total -->
+  <line x1="40" y1="297" x2="606" y2="297" stroke="#E2E6EA" stroke-width="1"/>
+
+  <!-- Row 6: 平段电度合计 0.0000 -> 0.6259 (x=162..500.0, w=338.0) -->
+  <g>
+    <text x="152" y="324" font-size="12.5" font-weight="700" fill="#111111" text-anchor="end">平段电度合计</text>
+    <rect x="162" y="309" width="338.0" height="22" fill="#111111"/>
+    <text x="508" y="324" font-size="12.5" font-weight="700" fill="#111111" class="halo">0.6259 元/kWh</text>
+  </g>
+
+  <!-- ==================== LEFT BOTTOM: ZOOMED BREAKDOWN (SHARED 0–0.020 SCALE) ==================== -->
+  <line x1="40" y1="382" x2="606" y2="382" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="40" y="405" font-size="12.5" font-weight="600" fill="#111111">小额费用逐项细拆（统一比例尺：0 至 0.020 元/kWh）</text>
+
+  <!-- Sub-chart A: 系统运行费用 0.0322 (x0=138, 0.020=120px -> scale=6000 px per 元/kWh) -->
+  <text x="40" y="429" font-size="11.5" font-weight="600" fill="#D9480F">系统运行费用明细（合计 0.0322）</text>
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="198" y1="438" x2="198" y2="544"/>
+    <line x1="258" y1="438" x2="258" y2="544"/>
+  </g>
+  <line x1="138" y1="438" x2="138" y2="544" stroke="#111111" stroke-width="1"/>
+  <line x1="138" y1="544" x2="258" y2="544" stroke="#D8DCE0" stroke-width="1"/>
+  <g font-size="10" fill="#575B5F" text-anchor="middle">
+    <text x="138" y="558">0</text>
+    <text x="198" y="558">0.01</text>
+    <text x="258" y="558">0.02</text>
+  </g>
+
+  <g font-size="11">
+    <!-- 煤电容量电费 0.0118 -> 70.8px -->
+    <text x="130" y="454" fill="#111111" text-anchor="end">煤电容量电费</text>
+    <rect x="138" y="443" width="70.8" height="14" fill="#D9480F"/>
+    <text x="215" y="454" font-weight="600" fill="#D9480F" class="halo">0.0118</text>
+
+    <!-- 交叉补贴新增损益 0.0078 -> 46.8px -->
+    <text x="130" y="479" fill="#111111" text-anchor="end">交叉补贴损益</text>
+    <rect x="138" y="468" width="46.8" height="14" fill="#E37B4F"/>
+    <text x="191" y="479" fill="#575B5F" class="halo">0.0078</text>
+
+    <!-- 气电容量电费 0.0075 -> 45.0px -->
+    <text x="130" y="504" fill="#111111" text-anchor="end">气电容量电费</text>
+    <rect x="138" y="493" width="45.0" height="14" fill="#E37B4F"/>
+    <text x="189" y="504" fill="#575B5F" class="halo">0.0075</text>
+
+    <!-- 抽蓄相关费用 0.0051 -> 30.6px -->
+    <text x="130" y="529" fill="#111111" text-anchor="end">抽蓄相关费用</text>
+    <rect x="138" y="518" width="30.6" height="14" fill="#EDA07E"/>
+    <text x="175" y="529" fill="#575B5F" class="halo">0.0051</text>
+  </g>
+  <text x="40" y="579" font-size="10" fill="#575B5F">当月辅助服务与现货成本补偿折合为 0.0000 元/kWh</text>
+
+  <!-- Sub-chart B: 政府性基金 0.0292 (x0=440, 0.020=120px -> scale=6000 px per 元/kWh) -->
+  <text x="342" y="429" font-size="11.5" font-weight="600" fill="#575B5F">政府性基金明细（合计 0.0292）</text>
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="500" y1="438" x2="500" y2="544"/>
+    <line x1="560" y1="438" x2="560" y2="544"/>
+  </g>
+  <line x1="440" y1="438" x2="440" y2="544" stroke="#111111" stroke-width="1"/>
+  <line x1="440" y1="544" x2="560" y2="544" stroke="#D8DCE0" stroke-width="1"/>
+  <g font-size="10" fill="#575B5F" text-anchor="middle">
+    <text x="440" y="558">0</text>
+    <text x="500" y="558">0.01</text>
+    <text x="560" y="558">0.02</text>
+  </g>
+
+  <g font-size="11">
+    <!-- 可再生能源电价附加 0.0190 -> 114.0px -->
+    <text x="432" y="454" fill="#111111" text-anchor="end">可再生能源附加</text>
+    <rect x="440" y="443" width="114.0" height="14" fill="#575B5F"/>
+    <text x="562" y="454" font-weight="600" fill="#111111" class="halo">0.0190</text>
+
+    <!-- 水库移民后期扶持 0.0062 -> 37.2px -->
+    <text x="432" y="486" fill="#111111" text-anchor="end">水库移民扶持</text>
+    <rect x="440" y="475" width="37.2" height="14" fill="#8C9298"/>
+    <text x="485" y="486" fill="#575B5F" class="halo">0.0062</text>
+
+    <!-- 国家重大水利基金 0.0040 -> 24.0px -->
+    <text x="432" y="518" fill="#111111" text-anchor="end">重大水利基金</text>
+    <rect x="440" y="507" width="24.0" height="14" fill="#AEB4BA"/>
+    <text x="472" y="518" fill="#575B5F" class="halo">0.0040</text>
+  </g>
+  <text x="342" y="579" font-size="10" fill="#575B5F">重大水利基金精确标准为 0.00403875 元/kWh</text>
+
+  <!-- ==================== QUIET VERTICAL DIVIDER ==================== -->
+  <line x1="628" y1="74" x2="628" y2="580" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== RIGHT PANEL: SUMMER TIME-OF-USE COMPARISON ==================== -->
+  <text x="650" y="82" font-size="13.5" font-weight="600" fill="#111111">夏季分时电度电价对比（元/kWh）</text>
+
+  <!-- Uniform Y-axis: 0.0 to 1.4; y0=506, scale=260 px per 元/kWh -->
+  <!-- Ticks: 0.0(506), 0.4(402), 0.8(298), 1.2(194) -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="684" y1="194" x2="924" y2="194"/>
+    <line x1="684" y1="298" x2="924" y2="298"/>
+    <line x1="684" y1="402" x2="924" y2="402"/>
+  </g>
+  <line x1="684" y1="506" x2="924" y2="506" stroke="#111111" stroke-width="1"/>
+  <g font-size="11" fill="#575B5F" text-anchor="end">
+    <text x="676" y="198">1.2</text>
+    <text x="676" y="302">0.8</text>
+    <text x="676" y="406">0.4</text>
+    <text x="676" y="510">0.0</text>
+  </g>
+
+  <!-- 4 vertical bars (centers: 716, 774, 832, 890; width=34) -->
+  <!-- 1. 尖峰 1.2394 -> h=322.2, y=183.8 -->
+  <rect x="699" y="183.8" width="34" height="322.2" fill="#D9480F"/>
+  <text x="716" y="175" font-size="12" font-weight="700" fill="#D9480F" text-anchor="middle">1.2394</text>
+  <g text-anchor="middle">
+    <text x="716" y="525" font-size="12" font-weight="600" fill="#D9480F">尖峰</text>
+    <text x="716" y="541" font-size="9.5" fill="#575B5F">9–11 时</text>
+    <text x="716" y="554" font-size="9.5" fill="#575B5F">15–17 时</text>
+  </g>
+
+  <!-- 2. 高峰 1.0328 -> h=268.5, y=237.5 -->
+  <rect x="757" y="237.5" width="34" height="268.5" fill="#8C9298"/>
+  <text x="774" y="229" font-size="11.5" font-weight="600" fill="#575B5F" text-anchor="middle">1.0328</text>
+  <g text-anchor="middle">
+    <text x="774" y="525" font-size="12" fill="#111111">高峰</text>
+    <text x="774" y="541" font-size="9.5" fill="#575B5F">8–9 时</text>
+    <text x="774" y="554" font-size="9.5" fill="#575B5F">17–23 时</text>
+  </g>
+
+  <!-- 3. 平段 0.6259 -> h=162.7, y=343.3 -->
+  <rect x="815" y="343.3" width="34" height="162.7" fill="#111111"/>
+  <text x="832" y="335" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0.6259</text>
+  <g text-anchor="middle">
+    <text x="832" y="525" font-size="12" font-weight="600" fill="#111111">平段</text>
+    <text x="832" y="541" font-size="9.5" fill="#575B5F">13–15 时</text>
+    <text x="832" y="554" font-size="9.5" fill="#575B5F">23–24 时</text>
+  </g>
+
+  <!-- 4. 低谷 0.2379 -> h=61.9, y=444.1 -->
+  <rect x="873" y="444.1" width="34" height="61.9" fill="#0F52BA"/>
+  <text x="890" y="436" font-size="12" font-weight="700" fill="#0F52BA" text-anchor="middle">0.2379</text>
+  <g text-anchor="middle">
+    <text x="890" y="525" font-size="12" font-weight="600" fill="#0F52BA">低谷</text>
+    <text x="890" y="541" font-size="9.5" fill="#575B5F">0–8 时</text>
+    <text x="890" y="554" font-size="9.5" fill="#575B5F">11–13 时</text>
+  </g>
+
+  <!-- Spread dimension callout across open white space above 低谷 -->
+  <line x1="733" y1="183.8" x2="914" y2="183.8" stroke="#D9480F" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="890" y1="187" x2="890" y2="418" stroke="#D9480F" stroke-width="1.3"/>
+  <!-- Top & bottom crisp arrowheads -->
+  <polygon points="890,185 886.5,193 893.5,193" fill="#D9480F"/>
+  <polygon points="890,420 886.5,412 893.5,412" fill="#D9480F"/>
+
+  <!-- Clean white knockout over arrow line so text block reads cleanly with zero line bleed -->
+  <rect x="838" y="242" width="104" height="60" fill="#FFFFFF"/>
+  <g text-anchor="middle">
+    <text x="890" y="257" font-size="11" fill="#575B5F">尖谷价差</text>
+    <text x="890" y="276" font-size="13.5" font-weight="700" fill="#D9480F">1.0015 元/kWh</text>
+    <text x="890" y="294" font-size="11.5" font-weight="600" fill="#111111">峰谷比 5.21 倍</text>
+  </g>
+
+  <text x="650" y="579" font-size="10" fill="#575B5F">春节、五一、国庆 10–14 时另设深谷时段</text>
+</svg>
+</body>
+</html>

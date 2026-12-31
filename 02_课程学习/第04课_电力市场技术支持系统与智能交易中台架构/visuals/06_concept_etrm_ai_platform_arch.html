@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>市场主体侧智能电力交易中台（ETRM + AI）四层技术架构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.2px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 8.5px; font-weight: 500; fill: #4E5256; }
+  .lane-lbl { font-size: 9.0px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .bus-hd { font-size: 8.8px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .card-hd { font-size: 8.8px; font-weight: 700; fill: #111111; }
+  .body { font-size: 7.6px; font-weight: 400; fill: #464B50; }
+  .body-dk { font-size: 7.7px; font-weight: 700; fill: #111111; }
+  .edge { font-size: 7.6px; font-weight: 700; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.0px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <text x="20" y="27" class="title">市场主体侧智能电力交易中台（ETRM + AI）四层技术架构图</text>
+  <g transform="translate(556, 25)">
+    <rect x="0" y="-7" width="8.5" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="11" y="0" class="legend">L1 数据底座</text>
+    <rect x="82" y="-7" width="8.5" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="93" y="0" class="legend">L2 预测仿真</text>
+    <rect x="164" y="-7" width="8.5" height="7.5" rx="1.5" fill="#C26D00"/>
+    <text x="175" y="0" class="legend">L3 策略风控</text>
+    <rect x="246" y="-7" width="8.5" height="7.5" rx="1.5" fill="#D9480F"/>
+    <text x="257" y="0" class="legend">L4 执行复盘</text>
+  </g>
+  <line x1="20" y1="39" x2="940" y2="39" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LEFT VERTICAL BUS: EXTERNAL ECOSYSTEM (x=20..156, y=49..582) ==================== -->
+  <rect x="20" y="49" width="136" height="533" rx="5" fill="#F5F7FA" stroke="#C2CEDB" stroke-width="1.1"/>
+  <path d="M25,49 H151 Q156,49 156,54 V75 H20 V54 Q20,49 25,49 Z" fill="#0F294A"/>
+  <text x="88" y="66" class="bus-hd">外部生态接入总线</text>
+
+  <!-- Ext 1: Trading Submission Gateway (aligns with L4) -->
+  <g transform="translate(28, 84)">
+    <rect width="120" height="82" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1.1"/>
+    <text x="8" y="18" class="card-hd" fill="#D9480F">电力交易申报网关</text>
+    <text x="8" y="34" class="body">• 各省交易中心官方通道</text>
+    <text x="8" y="47" class="body">• 国密证书 + UKey 签发</text>
+    <text x="8" y="60" class="body">• D+1/D+3 结算单回传</text>
+    <text x="8" y="73" class="body-dk" fill="#D9480F">• 合规留痕 · 禁用外挂</text>
+  </g>
+  <line x1="176" y1="114" x2="158" y2="114" stroke="#D9480F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <line x1="156" y1="138" x2="174" y2="138" stroke="#0F294A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+
+  <!-- Ext 2: ERP / Retail CRM (aligns with L3) -->
+  <g transform="translate(28, 188)">
+    <rect width="120" height="82" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F294A">财务 ERP / 零售系统</text>
+    <text x="8" y="34" class="body">• 中长期年度/月度台账</text>
+    <text x="8" y="47" class="body">• 零售套餐封顶价合约</text>
+    <text x="8" y="60" class="body">• 银行授信与保函敞口</text>
+    <text x="8" y="73" class="body">• 财务总账闭环对账</text>
+  </g>
+  <line x1="156" y1="229" x2="174" y2="229" stroke="#C26D00" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Ext 3: NEA No.9 Disclosure API (aligns with L2) -->
+  <g transform="translate(28, 292)">
+    <rect width="120" height="82" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F52BA">交易中心披露 API</text>
+    <text x="8" y="34" class="body">• 国能发监管〔2024〕9号</text>
+    <text x="8" y="47" class="body">• 96 点负荷/风光总预测</text>
+    <text x="8" y="60" class="body">• 检修计划与断面限额</text>
+    <text x="8" y="73" class="body">• 历史 LMP 与阻塞披露</text>
+  </g>
+  <line x1="156" y1="333" x2="174" y2="333" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Ext 4: Field SCADA/AGC/BMS (aligns with L1 upper) -->
+  <g transform="translate(28, 396)">
+    <rect width="120" height="82" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">场站 SCADA / BMS</text>
+    <text x="8" y="34" class="body">• 企业侧正向隔离采集</text>
+    <text x="8" y="47" class="body">• 实时功率与限电标志</text>
+    <text x="8" y="60" class="body">• 储能 SOC/SOH/温控</text>
+    <text x="8" y="73" class="body">• 工商业户表与负荷基线</text>
+  </g>
+  <path d="M156,437 H165 V486 H174" fill="none" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Ext 5: Multi-Source NWP (aligns with L1 lower) -->
+  <g transform="translate(28, 492)">
+    <rect width="120" height="82" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">多源气象 NWP 网关</text>
+    <text x="8" y="34" class="body">• ECMWF HRES / ENS</text>
+    <text x="8" y="47" class="body">• GFS + 局地测风辐照</text>
+    <text x="8" y="60" class="body">• 国产盘古/风乌大模型</text>
+    <text x="8" y="73" class="body">• 凌晨延迟主备自动切换</text>
+  </g>
+  <line x1="156" y1="533" x2="174" y2="533" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- ==================== CENTER 4 STACKED ARCHITECTURE LAYERS (x=176..810, w=634) ==================== -->
+
+  <!-- LAYER 4 (TOP): COMPLIANCE EXECUTION & PNL ATTRIBUTION (y=49..169, h=120) -->
+  <rect x="176" y="49" width="634" height="120" rx="5" fill="#FDF7F5" stroke="#E8B4A2" stroke-width="1.2"/>
+  <path d="M181,49 H204 V169 H181 Q176,169 176,164 V54 Q176,49 181,49 Z" fill="#D9480F"/>
+  <g class="lane-lbl">
+    <text x="190" y="75">L4</text>
+    <text x="190" y="92">执</text>
+    <text x="190" y="108">行</text>
+    <text x="190" y="124">复</text>
+    <text x="190" y="140">盘</text>
+  </g>
+
+  <!-- L4 Card A: Compliance Gate (Focal Redline Box) -->
+  <g transform="translate(212, 57)">
+    <rect width="234" height="104" rx="4" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.4"/>
+    <rect width="234" height="3.5" rx="1" fill="#D9480F"/>
+    <!-- Shield-lock icon -->
+    <rect x="9" y="13" width="9" height="7" rx="1" fill="none" stroke="#D9480F" stroke-width="1.3"/>
+    <path d="M11,13 V10.5 A2.5,2.5 0 0,1 16,10.5 V13" fill="none" stroke="#D9480F" stroke-width="1.3"/>
+    <text x="23" y="19" class="card-hd" fill="#D9480F">多省申报适配器与合规执行门禁</text>
+    <text x="9" y="36" class="body">• 自动对齐各省申报模板与单调/限价预校验</text>
+    <text x="9" y="51" class="body-dk" fill="#0F294A">• 法定四步流：模型建议 → 交易员复核 →</text>
+    <text x="9" y="64" class="body-dk" fill="#0F294A">  风控核准 → 持证操作员 UKey 签名上传</text>
+    <rect x="8" y="73" width="218" height="23" rx="3" fill="#FDECE8"/>
+    <text x="117" y="87.5" font-size="7.6px" font-weight="700" fill="#D9480F" text-anchor="middle">合规红线：不可篡改审计链 · 严禁黑盒无人刷单!</text>
+  </g>
+
+  <!-- L4 Card B: Auto Reconciliation -->
+  <g transform="translate(456, 57)">
+    <rect width="166" height="104" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1"/>
+    <text x="9" y="19" class="card-hd" fill="#0F294A">D+1/D+3 自动对账解析</text>
+    <text x="9" y="36" class="body">• 96 点计量、中标量与 LMP</text>
+    <text x="9" y="49" class="body">  自动逐时段规则化比对</text>
+    <text x="9" y="64" class="body">• 缺数拟合/考核异常秒定位</text>
+    <text x="9" y="79" class="body-dk" fill="#C26D00">• 抢占 D+4 17:30 异议窗</text>
+    <text x="9" y="93" class="body">• 回执与账单全生命周期归档</text>
+  </g>
+
+  <!-- L4 Card C: 7-Component PnL Attribution -->
+  <g transform="translate(632, 57)">
+    <rect width="170" height="104" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.3"/>
+    <rect width="170" height="3.5" rx="1" fill="#0D7A5F"/>
+    <text x="9" y="19" class="card-hd" fill="#0D7A5F">7 项穿透式 PnL 归因引擎</text>
+    <text x="9" y="36" class="body">• ① 物理基准 + ② CfD 锁仓</text>
+    <text x="9" y="49" class="body">• ③a 日前基线 + ③b 预测误差</text>
+    <text x="9" y="62" class="body">• ③c 套利 Alpha + ④ 136/考核</text>
+    <text x="9" y="78" class="body-dk" fill="#0D7A5F">• 闭环残差严格 = 0.00 元</text>
+    <text x="9" y="93" class="body">• 误差指标自动回流 L2/L3 迭代</text>
+  </g>
+
+  <!-- Upward Arrows L3 -> L4 -->
+  <line x1="330" y1="188" x2="330" y2="171" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="560" y1="188" x2="560" y2="171" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="445" y="182" class="edge halo" fill="#C26D00" text-anchor="middle">最优多段报价曲线 + VaR 风控审批单</text>
+
+  <!-- LAYER 3: ETRM STRATEGY & RISK MANAGEMENT (y=188..308, h=120) -->
+  <rect x="176" y="188" width="634" height="120" rx="5" fill="#FFFBF4" stroke="#F0D09A" stroke-width="1.2"/>
+  <path d="M181,188 H204 V308 H181 Q176,308 176,303 V193 Q176,188 181,188 Z" fill="#C26D00"/>
+  <g class="lane-lbl">
+    <text x="190" y="214">L3</text>
+    <text x="190" y="231">策</text>
+    <text x="190" y="247">略</text>
+    <text x="190" y="263">风</text>
+    <text x="190" y="279">控</text>
+  </g>
+
+  <!-- 4 Cards in L3: x=212, w=140, gap=10 => 212, 362, 512, 662 (ends 802) -->
+  <g transform="translate(212, 196)">
+    <rect width="140" height="104" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="19" class="card-hd" fill="#C26D00">中长期多周期仓位管理</text>
+    <text x="8" y="36" class="body">• 年/月/周/多日带曲线锁仓</text>
+    <text x="8" y="50" class="body">• 午间负价高锁仓护盘配置</text>
+    <text x="8" y="64" class="body">• 节点基差敞口动态监控</text>
+    <text x="8" y="78" class="body">• 统筹 136 机制与绿电头寸</text>
+    <text x="8" y="93" class="body-dk" fill="#0F294A">目标：稳健现金流压舱石</text>
+  </g>
+
+  <g transform="translate(362, 196)">
+    <rect width="140" height="104" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.3"/>
+    <rect width="140" height="3" rx="1" fill="#C26D00"/>
+    <text x="8" y="19" class="card-hd" fill="#C26D00">D-1 多段量价随机优化</text>
+    <text x="8" y="36" class="body">• 报童模型 / 两阶段随机规划</text>
+    <text x="8" y="50" class="body">• HiGHS / COPT / Gurobi 求解</text>
+    <text x="8" y="64" class="body">• 严守单调非递减与省段数</text>
+    <text x="8" y="78" class="body">  （直调 ≤10 / 风光储 ≤5）</text>
+    <text x="8" y="93" class="body-dk" fill="#0D7A5F">输出：高胜率偏置 Alpha</text>
+  </g>
+
+  <g transform="translate(512, 196)">
+    <rect width="140" height="104" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1"/>
+    <text x="8" y="19" class="card-hd" fill="#C26D00">储能 / VPP 日内 MPC</text>
+    <text x="8" y="36" class="body">• 15 分钟滚动模型预测控制</text>
+    <text x="8" y="50" class="body">• 峰谷两充两放充放电协同</text>
+    <text x="8" y="64" class="body">• 能量套利 + 二次调频联合</text>
+    <text x="8" y="78" class="body">• 满足最小出力（储≥2 MW /</text>
+    <text x="8" y="91" class="body">  VPP≥0.2 MW）与 SOC 约束</text>
+  </g>
+
+  <g transform="translate(662, 196)">
+    <rect width="140" height="104" rx="4" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.2"/>
+    <rect width="140" height="3" rx="1" fill="#D9480F"/>
+    <text x="8" y="19" class="card-hd" fill="#D9480F">实时组合风控引擎</text>
+    <text x="8" y="36" class="body">• Position / <tspan class="body-dk">95% VaR · CVaR</tspan></text>
+    <text x="8" y="50" class="body">• 售电<tspan class="body-dk" fill="#D9480F">批零倒挂</tspan>爆仓预警</text>
+    <text x="8" y="64" class="body">• 超额获利回收红线拦截</text>
+    <text x="8" y="78" class="body">• 蒙特卡洛极端天气压力测试</text>
+    <text x="8" y="93" class="body-dk" fill="#D9480F">硬闸门：超限自动阻断申报</text>
+  </g>
+
+  <!-- Upward Arrows L2 -> L3 -->
+  <line x1="330" y1="327" x2="330" y2="310" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="560" y1="327" x2="560" y2="310" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="445" y="321" class="edge halo" fill="#0F52BA" text-anchor="middle">概率功率场景树 + 节点电价分布与价差置信度</text>
+
+  <!-- LAYER 2: FORECASTING & GRID-MARKET PHYSICS (y=327..445, h=118) -->
+  <rect x="176" y="327" width="634" height="118" rx="5" fill="#F4F7FC" stroke="#B6D1F7" stroke-width="1.2"/>
+  <path d="M181,327 H204 V445 H181 Q176,445 176,440 V332 Q176,327 181,327 Z" fill="#0F52BA"/>
+  <g class="lane-lbl">
+    <text x="190" y="352">L2</text>
+    <text x="190" y="369">预</text>
+    <text x="190" y="385">测</text>
+    <text x="190" y="401">仿</text>
+    <text x="190" y="417">真</text>
+  </g>
+
+  <g transform="translate(212, 335)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F52BA">风光功率概率预测</text>
+    <text x="8" y="35" class="body">• 输出 <tspan class="body-dk">P10 / P50 / P90</tspan> 分位</text>
+    <text x="8" y="49" class="body">• 多时空关联抽样场景树</text>
+    <text x="8" y="63" class="body">• Pinball Loss / CRPS 校准</text>
+    <text x="8" y="77" class="body">• 融合局地测风与实测订正</text>
+    <text x="8" y="92" class="body-dk" fill="#0F294A">突破纯点预测 MAE 局限</text>
+  </g>
+
+  <g transform="translate(362, 335)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F52BA">系统/母线/零售负荷预测</text>
+    <text x="8" y="35" class="body">• 全网统调负荷 96 点滚动</text>
+    <text x="8" y="49" class="body">• 数千工商业户表聚类画像</text>
+    <text x="8" y="63" class="body">• 排班/温湿/节假日弹性</text>
+    <text x="8" y="77" class="body">• VPP 聚合可调负荷基线</text>
+    <text x="8" y="92" class="body-dk" fill="#0F294A">支撑购售电偏差精准对冲</text>
+  </g>
+
+  <g transform="translate(512, 335)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0F52BA">基本面竞价空间推演</text>
+    <text x="8" y="35" class="body-dk" fill="#0F294A">净负荷 = 总负荷 − 风光</text>
+    <text x="8" y="47" class="body-dk" fill="#0F294A">        − 外来电 − 必开</text>
+    <text x="8" y="63" class="body">• 晚峰爬坡率与热备用率</text>
+    <text x="8" y="77" class="body">• 煤耗/水情/火电检修映射</text>
+    <text x="8" y="92" class="body">• 识别边际机组跃迁拐点</text>
+  </g>
+
+  <g transform="translate(662, 335)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.3"/>
+    <rect width="140" height="3" rx="1" fill="#0F52BA"/>
+    <text x="8" y="18" class="card-hd" fill="#0F52BA">DC-OPF 阻塞与电价代理</text>
+    <text x="8" y="35" class="body">• 220/500 kV 断面检修仿真</text>
+    <text x="8" y="49" class="body">• 快速 PTDF 阻塞代理模型</text>
+    <text x="8" y="63" class="body">• LightGBM / Transformer 融合</text>
+    <text x="8" y="77" class="body">• 预测 P_DA / P_RT 与负价</text>
+    <text x="8" y="92" class="body-dk" fill="#0F52BA">电网仿真专长 → 稀缺 Alpha</text>
+  </g>
+
+  <!-- Upward Arrows L1 -> L2 -->
+  <line x1="330" y1="464" x2="330" y2="447" stroke="#0D7A5F" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="560" y1="464" x2="560" y2="447" stroke="#0D7A5F" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="445" y="458" class="edge halo" fill="#0D7A5F" text-anchor="middle">统一时标清洗数据 + Point-in-Time 防穿越特征张量</text>
+
+  <!-- LAYER 1 (BOTTOM): DATA FOUNDATION & FEATURE STORE (y=464..582, h=118) -->
+  <rect x="176" y="464" width="634" height="118" rx="5" fill="#F3FAF7" stroke="#B9E0D2" stroke-width="1.2"/>
+  <path d="M181,464 H204 V582 H181 Q176,582 176,577 V469 Q176,464 181,464 Z" fill="#0D7A5F"/>
+  <g class="lane-lbl">
+    <text x="190" y="489">L1</text>
+    <text x="190" y="506">数</text>
+    <text x="190" y="522">据</text>
+    <text x="190" y="538">底</text>
+    <text x="190" y="554">座</text>
+  </g>
+
+  <g transform="translate(212, 472)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">时序库 + 湖仓一体</text>
+    <text x="8" y="35" class="body">• TDengine / TimescaleDB</text>
+    <text x="8" y="49" class="body">• 96 点 15 min 与秒级对齐</text>
+    <text x="8" y="63" class="body">• 气象网格与量测统一编码</text>
+    <text x="8" y="77" class="body">• 支撑多年回测高吞吐查询</text>
+    <text x="8" y="92" class="body-dk" fill="#0F294A">统一时间基准（防错位）</text>
+  </g>
+
+  <g transform="translate(362, 472)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.3"/>
+    <rect width="140" height="3" rx="1" fill="#0D7A5F"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">Point-in-Time 特征库</text>
+    <text x="8" y="35" class="body">• <tspan class="body-dk">时间版本化 Feature Store</tspan></text>
+    <text x="8" y="49" class="body">• 严格记录预测发布时间戳</text>
+    <text x="8" y="63" class="body">• 彻底杜绝回测<tspan class="body-dk" fill="#D9480F">未来函数泄漏</tspan></text>
+    <text x="8" y="77" class="body">• 训练/推理在线离线一致</text>
+    <text x="8" y="92" class="body-dk" fill="#0D7A5F">保障回测收益可真实复现</text>
+  </g>
+
+  <g transform="translate(512, 472)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">资产 / 合约 / 136 台账</text>
+    <text x="8" y="35" class="body">• 多省机组参数与检修状态</text>
+    <text x="8" y="49" class="body">• 存量/增量 136 机制比例</text>
+    <text x="8" y="63" class="body">• 中长期分时签约与分解</text>
+    <text x="8" y="77" class="body">• 零售客户分时套餐数据库</text>
+    <text x="8" y="92" class="body-dk" fill="#0F294A">唯一真理源（SSOT）</text>
+  </g>
+
+  <g transform="translate(662, 472)">
+    <rect width="140" height="102" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="8" y="18" class="card-hd" fill="#0D7A5F">数据质量探针与降级</text>
+    <text x="8" y="35" class="body">• 缺数 / 跳变 / 延迟实时监控</text>
+    <text x="8" y="49" class="body">• ECMWF 迟到无缝切 GFS</text>
+    <text x="8" y="63" class="body">• 交易披露延迟超阈即告警</text>
+    <text x="8" y="77" class="body">• 触发山东 Delta 预批走廊</text>
+    <text x="8" y="92" class="body-dk" fill="#C26D00">SLA 零断链第一道防线</text>
+  </g>
+
+  <!-- ==================== RIGHT VERTICAL BUS: DUAL-SPEED SLA & PNL FEEDBACK (x=828..940, y=49..582) ==================== -->
+  <rect x="828" y="49" width="112" height="533" rx="5" fill="#F5F7FA" stroke="#C2CEDB" stroke-width="1.1"/>
+  <path d="M833,49 H935 Q940,49 940,54 V75 H828 V54 Q828,49 833,49 Z" fill="#0F294A"/>
+  <text x="884" y="66" class="bus-hd">双速 SLA 与闭环</text>
+
+  <!-- Loop 1: D-1 Gate Closure -->
+  <g transform="translate(835, 84)">
+    <rect width="98" height="142" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+    <rect width="98" height="3" rx="1" fill="#0F294A"/>
+    <text x="49" y="19" class="card-hd" fill="#0F294A" text-anchor="middle">D-1 关闸冲刺</text>
+    <text x="7" y="37" class="body">• 山西：08:30→09:30</text>
+    <text x="7" y="49" class="body">  （60m 窗 · 全量 45m）</text>
+    <text x="7" y="65" class="body">• 广东：12:00→13:00</text>
+    <text x="7" y="77" class="body">  （午休档 A/B 角值班）</text>
+    <text x="7" y="93" class="body-dk" fill="#D9480F">• 山东：14:30→15:00</text>
+    <text x="7" y="106" class="body-dk" fill="#D9480F">  仅 30m → 增量 22m!</text>
+    <text x="7" y="124" class="body">• 延迟超阈切预批走廊</text>
+  </g>
+
+  <!-- Loop 2: 15-min Intraday Rolling -->
+  <g transform="translate(835, 238)">
+    <rect width="98" height="132" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.1"/>
+    <rect width="98" height="3" rx="1" fill="#0F52BA"/>
+    <text x="49" y="19" class="card-hd" fill="#0F52BA" text-anchor="middle">15 min 滚动闭环</text>
+    <text x="7" y="37" class="body">• 超短期功率 15m 刷新</text>
+    <text x="7" y="52" class="body">• 实时电价尖峰 / 负价</text>
+    <text x="7" y="64" class="body">  预警秒级触达值班台</text>
+    <text x="7" y="80" class="body">• 储能 / VPP 触发 MPC</text>
+    <text x="7" y="92" class="body">  充放电与调频实时纠偏</text>
+    <text x="7" y="110" class="body-dk" fill="#0F52BA">• 严控实时偏差考核</text>
+  </g>
+
+  <!-- Loop 3: PnL Closed-Loop Evolution -->
+  <g transform="translate(835, 382)">
+    <rect width="98" height="190" rx="4" fill="#FFF7F5" stroke="#D9480F" stroke-width="1.3"/>
+    <rect width="98" height="3" rx="1" fill="#D9480F"/>
+    <text x="49" y="20" class="card-hd" fill="#D9480F" text-anchor="middle">PnL 闭环进化</text>
+    <text x="7" y="38" class="body">• 每日 7 项精确对账：</text>
+    <text x="7" y="51" class="body-dk" fill="#0D7A5F">  纯交易 Alpha 量化</text>
+    <text x="7" y="68" class="body">• <tspan class="body-dk" fill="#D9480F">③b 预测误差</tspan>定向</text>
+    <text x="7" y="81" class="body">  反哺 L2 模型重训</text>
+    <text x="7" y="98" class="body">• <tspan class="body-dk" fill="#0D7A5F">③c 报价 Alpha</tspan>校准</text>
+    <text x="7" y="111" class="body">  L3 优化与风控参数</text>
+    <text x="7" y="130" class="body">• 覆盖四类核心主体：</text>
+    <text x="7" y="144" class="body-dk" fill="#0F294A">  发电 · 售电 · 储能</text>
+    <text x="7" y="157" class="body-dk" fill="#0F294A">  · 虚拟电厂 (VPP)</text>
+    <text x="7" y="176" class="body" fill="#575B5F">持续积累复利交易护城河</text>
+  </g>
+
+  <!-- Feedback Arrows connecting Center Layers <-> Right Bus -->
+  <!-- L4 PnL out right into Right Bus spine -->
+  <path d="M810,108 H820 V476 H833" fill="none" stroke="#D9480F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <!-- Return branches from Feedback spine LEFT into L3 and L2 -->
+  <line x1="820" y1="248" x2="812" y2="248" stroke="#D9480F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <line x1="820" y1="386" x2="812" y2="386" stroke="#D9480F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+</svg>
+</body>
+</html>

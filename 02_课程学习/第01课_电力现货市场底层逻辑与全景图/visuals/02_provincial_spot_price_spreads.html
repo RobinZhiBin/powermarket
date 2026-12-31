@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>典型省份现货出清均价区间与山东负电价演化实证（2023–2026）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 560px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 560px;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+  <rect width="960" height="560" fill="#FFFFFF"/>
+
+  <!-- Single concise declarative heading -->
+  <text x="40" y="42" font-size="19.5" font-weight="600" fill="#111111" letter-spacing="-0.2">现货出清均价普遍低于中长期，山东负电价常态化并拟下探至 −140 元/MWh</text>
+
+  <!-- ==================== LEFT PANEL: PROVINCIAL SPOT AVERAGE PRICES ==================== -->
+  <text x="40" y="84" font-size="13.5" font-weight="600" fill="#111111">正式运行省现货出清均价实证（元/MWh）</text>
+
+  <!-- Direct inline legend -->
+  <g font-size="11.5" fill="#575B5F">
+    <circle cx="332" cy="80" r="3.8" fill="#0F52BA"/>
+    <text x="342" y="84">日前均价</text>
+    <circle cx="406" cy="80" r="3.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+    <text x="416" y="84">实时均价</text>
+  </g>
+
+  <!-- Uniform X-axis: 200 to 500 元/MWh; x0=112, scale=1.18 px per 元/MWh (width=354, x1=466) -->
+  <!-- Ticks: 200(112), 250(171), 300(230), 350(289), 400(348), 450(407), 500(466) -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="112" y1="112" x2="112" y2="500"/>
+    <line x1="171" y1="112" x2="171" y2="500"/>
+    <line x1="230" y1="112" x2="230" y2="500"/>
+    <line x1="289" y1="112" x2="289" y2="500"/>
+    <line x1="348" y1="112" x2="348" y2="500"/>
+    <line x1="407" y1="112" x2="407" y2="500"/>
+    <line x1="466" y1="112" x2="466" y2="500"/>
+  </g>
+  <line x1="112" y1="500" x2="466" y2="500" stroke="#111111" stroke-width="1"/>
+  <g font-size="11" fill="#575B5F" text-anchor="middle">
+    <text x="112" y="518">200</text>
+    <text x="171" y="518">250</text>
+    <text x="230" y="518">300</text>
+    <text x="289" y="518">350</text>
+    <text x="348" y="518">400</text>
+    <text x="407" y="518">450</text>
+    <text x="466" y="518">500</text>
+  </g>
+
+  <!-- Tier 1 header: 2024 exact 4 provinces -->
+  <text x="40" y="122" font-size="11.5" font-weight="600" fill="#575B5F">2024 年 4 省官方均价</text>
+  <text x="486" y="122" font-size="11" fill="#575B5F" text-anchor="end">较中长期（日前 / 实时）</text>
+
+  <!-- Row 1: 广东 DA=347 (285.46), RT=341 (278.38) -->
+  <g>
+    <text x="102" y="160" font-size="12.5" font-weight="600" fill="#111111" text-anchor="end">广东</text>
+    <line x1="278.4" y1="156" x2="285.5" y2="156" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="278.4" cy="156" r="3.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="285.5" cy="156" r="3.6" fill="#0F52BA"/>
+    <text x="270" y="160" font-size="11.5" fill="#111111" text-anchor="end" class="halo">341</text>
+    <text x="294" y="160" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="start" class="halo">347</text>
+    <text x="486" y="160" font-size="11" fill="#575B5F" text-anchor="end" class="halo">−22.7% / −24.1%</text>
+  </g>
+
+  <!-- Row 2: 山东 DA=316 (248.88), RT=310 (241.80) -->
+  <g>
+    <text x="102" y="206" font-size="12.5" font-weight="600" fill="#111111" text-anchor="end">山东</text>
+    <line x1="241.8" y1="202" x2="248.9" y2="202" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="241.8" cy="202" r="3.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="248.9" cy="202" r="3.6" fill="#0F52BA"/>
+    <text x="234" y="206" font-size="11.5" fill="#111111" text-anchor="end" class="halo">310</text>
+    <text x="257" y="206" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="start" class="halo">316</text>
+    <text x="486" y="206" font-size="11" fill="#575B5F" text-anchor="end" class="halo">−14.3% / −16.1%</text>
+  </g>
+
+  <!-- Row 3: 山西 DA=314 (246.52), RT=324 (258.32) -->
+  <g>
+    <text x="102" y="252" font-size="12.5" font-weight="600" fill="#111111" text-anchor="end">山西</text>
+    <line x1="246.5" y1="248" x2="258.3" y2="248" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="246.5" cy="248" r="3.6" fill="#0F52BA"/>
+    <circle cx="258.3" cy="248" r="3.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+    <text x="238" y="252" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="end" class="halo">314</text>
+    <text x="267" y="252" font-size="11.5" fill="#111111" text-anchor="start" class="halo">324</text>
+    <text x="486" y="252" font-size="11" fill="#575B5F" text-anchor="end" class="halo">+1.1% / +4.2%</text>
+  </g>
+
+  <!-- Row 4: 甘肃 DA=249 (169.82), RT=269 (193.42) -->
+  <g>
+    <text x="102" y="298" font-size="12.5" font-weight="600" fill="#111111" text-anchor="end">甘肃</text>
+    <line x1="169.8" y1="294" x2="193.4" y2="294" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="169.8" cy="294" r="3.6" fill="#0F52BA"/>
+    <circle cx="193.4" cy="294" r="3.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+    <text x="161" y="298" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="end" class="halo">249</text>
+    <text x="202" y="298" font-size="11.5" fill="#111111" text-anchor="start" class="halo">269</text>
+    <text x="486" y="298" font-size="11" fill="#575B5F" text-anchor="end" class="halo">−9.8% / −2.6%</text>
+  </g>
+
+  <!-- Quiet horizontal separator between 2024 & 2025 -->
+  <line x1="40" y1="328" x2="486" y2="328" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Tier 2 header: 2025 ranges -->
+  <text x="40" y="352" font-size="11.5" font-weight="600" fill="#575B5F">2025 年 7 省现货均价区间 vs 全国中长期</text>
+
+  <!-- Row 5: 2025 日前区间 229 (146.22) to 331 (266.58) -->
+  <g>
+    <text x="102" y="390" font-size="12" font-weight="600" fill="#0F52BA" text-anchor="end">现货日前</text>
+    <rect x="146.2" y="381" width="120.4" height="10" rx="1" fill="#0F52BA"/>
+    <text x="140" y="390" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="end" class="halo">229</text>
+    <text x="274" y="390" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="start" class="halo">331</text>
+    <text x="486" y="390" font-size="10.5" fill="#575B5F" text-anchor="end" class="halo">甘肃最低 · 浙江最高</text>
+  </g>
+
+  <!-- Row 6: 2025 实时区间 234 (152.12) to 346 (284.28) -->
+  <g>
+    <text x="102" y="432" font-size="12" font-weight="600" fill="#111111" text-anchor="end">现货实时</text>
+    <rect x="152.1" y="423" width="132.2" height="10" rx="1" fill="#111111"/>
+    <text x="146" y="432" font-size="11.5" font-weight="600" fill="#111111" text-anchor="end" class="halo">234</text>
+    <text x="292" y="432" font-size="11.5" font-weight="600" fill="#111111" text-anchor="start" class="halo">346</text>
+    <text x="486" y="432" font-size="10.5" fill="#575B5F" text-anchor="end" class="halo">甘肃最低 · 浙江最高</text>
+  </g>
+
+  <!-- Row 7: 2025 全国省内中长期 230 (147.40) to 478 (440.04) -->
+  <g>
+    <text x="102" y="474" font-size="12" fill="#575B5F" text-anchor="end">全国中长期</text>
+    <rect x="147.4" y="465" width="292.6" height="10" rx="1" fill="#BCC3CA"/>
+    <text x="141" y="474" font-size="11.5" fill="#575B5F" text-anchor="end" class="halo">230</text>
+    <text x="448" y="474" font-size="11.5" font-weight="600" fill="#575B5F" text-anchor="start" class="halo">478</text>
+  </g>
+
+  <!-- Subtle note for 2025 formal provinces -->
+  <text x="40" y="542" font-size="10.5" fill="#575B5F">2025 年 7 个正式运行省：山西、广东、山东、甘肃、蒙西、湖北、浙江</text>
+
+  <!-- ==================== QUIET VERTICAL DIVIDER ==================== -->
+  <line x1="504" y1="74" x2="504" y2="542" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== RIGHT PANEL TOP: SHANDONG NEGATIVE PRICE HOURS ==================== -->
+  <text x="526" y="84" font-size="13.5" font-weight="600" fill="#111111">山东负电价累计时长演化（小时）</text>
+
+  <!-- Uniform X-axis: 0 to 1500 h; x0=614, scale=0.13 px/h (0=614, 500=679, 1000=744, 1500=809) -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="679" y1="108" x2="679" y2="262"/>
+    <line x1="744" y1="108" x2="744" y2="262"/>
+    <line x1="809" y1="108" x2="809" y2="262"/>
+  </g>
+  <line x1="614" y1="108" x2="614" y2="262" stroke="#111111" stroke-width="1"/>
+  <line x1="614" y1="262" x2="826" y2="262" stroke="#D8DCE0" stroke-width="1"/>
+  <g font-size="10.5" fill="#575B5F" text-anchor="middle">
+    <text x="614" y="278">0</text>
+    <text x="679" y="278">500</text>
+    <text x="744" y="278">1,000</text>
+    <text x="809" y="278">1,500</text>
+  </g>
+
+  <!-- Bar 1: 2023 五一破冰 = 22h (width=2.9px -> render 3.5px) -->
+  <text x="604" y="133" font-size="12" fill="#111111" text-anchor="end">2023 五一</text>
+  <rect x="614" y="120" width="3.5" height="18" fill="#D9480F"/>
+  <text x="626" y="133" font-size="12" font-weight="600" fill="#D9480F" class="halo">22 h <tspan font-size="11" font-weight="400" fill="#575B5F">连续负电价纪录 · 5 日累计 46 次</tspan></text>
+
+  <!-- Bar 2: 2025 全年 >1500h (width=195px, x=614..809) -->
+  <text x="604" y="185" font-size="12" font-weight="600" fill="#111111" text-anchor="end">2025 全年</text>
+  <rect x="614" y="172" width="195" height="18" fill="#D9480F"/>
+  <!-- Small right chevron indicating ">1500" -->
+  <polygon points="809,172 817,181 809,190" fill="#D9480F"/>
+  <text x="824" y="180" font-size="12.5" font-weight="700" fill="#D9480F" class="halo">&gt;1,500 h</text>
+  <text x="824" y="195" font-size="10.5" fill="#575B5F" class="halo">触底占全年 13%</text>
+
+  <!-- Bar 3: 2026 前 8 月 ~1200h (width=156px, x=614..770) -->
+  <text x="604" y="235" font-size="12" fill="#111111" text-anchor="end">2026 前 8 月</text>
+  <rect x="614" y="222" width="156" height="18" fill="#EA8C62"/>
+  <text x="779" y="230" font-size="12" font-weight="600" fill="#D9480F" class="halo">近 1,200 h</text>
+  <text x="779" y="245" font-size="10.5" fill="#575B5F" class="halo">触底 14% · 风光占 50.2%</text>
+
+  <!-- Quiet horizontal divider inside right panel -->
+  <line x1="526" y1="298" x2="924" y2="298" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== RIGHT PANEL BOTTOM: SHANDONG NEGATIVE PRICE FLOOR LADDER ==================== -->
+  <text x="526" y="324" font-size="13.5" font-weight="600" fill="#111111">山东负电价下限下探（元/MWh）</text>
+
+  <!-- Inline legend -->
+  <g font-size="11" fill="#575B5F">
+    <circle cx="770" cy="320" r="4" fill="#111111"/>
+    <text x="779" y="324">申报下限</text>
+    <rect x="836" y="315" width="12" height="9" fill="#D9480F"/>
+    <text x="853" y="324">出清/实测下限</text>
+  </g>
+
+  <!-- Uniform negative X-axis: -160 to 0; xZero=918, scale=1.40 px per 元/MWh -->
+  <!-- Ticks: -160(694), -120(750), -80(806), -40(862), 0(918) -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="694" y1="346" x2="694" y2="500"/>
+    <line x1="750" y1="346" x2="750" y2="500"/>
+    <line x1="806" y1="346" x2="806" y2="500"/>
+    <line x1="862" y1="346" x2="862" y2="500"/>
+  </g>
+  <line x1="918" y1="346" x2="918" y2="500" stroke="#111111" stroke-width="1.2"/>
+  <line x1="694" y1="500" x2="918" y2="500" stroke="#D8DCE0" stroke-width="1"/>
+  <g font-size="10.5" fill="#575B5F" text-anchor="middle">
+    <text x="694" y="518">−160</text>
+    <text x="750" y="518">−120</text>
+    <text x="806" y="518">−80</text>
+    <text x="862" y="518">−40</text>
+    <text x="918" y="518" font-weight="600" fill="#111111">0</text>
+  </g>
+
+  <!-- Floor Row 1: 2023.05 实测最低 -85 (x = 918 - 85*1.4 = 799.0, width=119) -->
+  <g>
+    <text x="646" y="374" font-size="12" fill="#111111" text-anchor="end">2023.05 实测最低</text>
+    <text x="646" y="389" font-size="10.5" fill="#575B5F" text-anchor="end">5 月 1 日均价 −13.02</text>
+    <rect x="799" y="366" width="119" height="16" fill="#8C9298"/>
+    <text x="791" y="378" font-size="12" font-weight="600" fill="#575B5F" text-anchor="end" class="halo">−85</text>
+  </g>
+
+  <!-- Floor Row 2: 2025 现行下限 申报 -80 (806), 出清 -100 (778, width=140) -->
+  <g>
+    <text x="646" y="424" font-size="12" fill="#111111" text-anchor="end">2025 现行下限</text>
+    <text x="646" y="439" font-size="10.5" fill="#575B5F" text-anchor="end">现行现货规则边界</text>
+    <rect x="778" y="416" width="140" height="16" fill="#EA8C62"/>
+    <circle cx="806" cy="424" r="4.5" fill="#111111" stroke="#FFFFFF" stroke-width="1.4"/>
+    <text x="806" y="410" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle" class="halo">−80</text>
+    <text x="770" y="428" font-size="12" font-weight="600" fill="#D9480F" text-anchor="end" class="halo">−100</text>
+  </g>
+
+  <!-- Floor Row 3: 2026.09 拟调下限 申报 -120 (750), 出清 -140 (722, width=196) -->
+  <g>
+    <text x="646" y="474" font-size="12" font-weight="600" fill="#D9480F" text-anchor="end">2026.09 拟调下限</text>
+    <text x="646" y="489" font-size="10.5" fill="#575B5F" text-anchor="end">省发改委征求意见稿</text>
+    <rect x="722" y="466" width="196" height="16" fill="#D9480F"/>
+    <circle cx="750" cy="474" r="4.5" fill="#111111" stroke="#FFFFFF" stroke-width="1.4"/>
+    <text x="750" y="460" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle" class="halo">−120</text>
+    <text x="714" y="478" font-size="12.5" font-weight="700" fill="#D9480F" text-anchor="end" class="halo">−140</text>
+  </g>
+
+  <!-- Ceiling note -->
+  <text x="526" y="542" font-size="10.5" fill="#575B5F">山东现货价格上限维持不变：申报 1,300 元/MWh、出清 1,500 元/MWh</text>
+</svg>
+</body>
+</html>

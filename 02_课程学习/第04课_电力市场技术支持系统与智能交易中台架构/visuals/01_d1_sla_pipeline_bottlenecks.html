@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>省级现货出清计算 SLA 瓶颈与三省 D-1 关闸冲刺临界诊断</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.8px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .sub { font-size: 9.1px; font-weight: 400; fill: #575B5F; }
+  .sec { font-size: 11px; font-weight: 700; fill: #0F294A; }
+  .lbl { font-size: 9.5px; font-weight: 700; fill: #111111; }
+  .lbl-sub { font-size: 8.1px; font-weight: 500; fill: #575B5F; }
+  .bar-in { font-size: 8.6px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .bar-in-sm { font-size: 7.9px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .annot { font-size: 8.2px; font-weight: 600; fill: #33383E; }
+  .tick { font-size: 8.2px; font-weight: 500; fill: #666C72; }
+  .redline { font-size: 8.4px; font-weight: 700; fill: #D9480F; }
+  .slack { font-size: 8.5px; font-weight: 700; fill: #0D7A5F; }
+  .legend { font-size: 8.3px; font-weight: 500; fill: #4E5256; }
+  .note { font-size: 8.1px; font-weight: 500; fill: #575B5F; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-g-r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-g-l" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M8,1 L1,4 L8,7 Z" fill="#0D7A5F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <text x="24" y="27" class="title">省级现货出清计算 SLA 瓶颈与三省 D-1 关闸冲刺临界诊断</text>
+  <text x="24" y="43" class="sub">运营侧典型省级出清 SLA 预算模型（GB/T 45905.2）与市场主体侧山西 / 广东 / 山东 D-1 边界披露至申报关闸倒排验证</text>
+  <line x1="24" y1="52" x2="936" y2="52" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TOP PANEL: OPERATING-SIDE SLA ==================== -->
+  <text x="24" y="70" class="sec">① 运营侧：D-1 日前单轮与 D 日实时滚动出清 SLA 耗时分解（Dataset #4A-1）</text>
+  <text x="936" y="70" class="annot" fill="#0F52BA" text-anchor="end">跨省标杆（南方“天权”）：&gt;7,000 节点 · 120–450 万变量 · &lt;30 min（较主流提速 14%）</text>
+
+  <!-- TRACK A: D-1 Day-Ahead (Scale: x0=176, 24px/min => 30m = 896) -->
+  <text x="24" y="118" class="lbl">D-1 日前单轮出清</text>
+  <text x="24" y="132" class="slack">22.5 / 30.0 min · 余 +7.5m</text>
+
+  <!-- Vertical light gridlines for Track A -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="176" y1="98" x2="176" y2="152"/>
+    <line x1="296" y1="98" x2="296" y2="152"/>
+    <line x1="416" y1="98" x2="416" y2="152"/>
+    <line x1="536" y1="98" x2="536" y2="152"/>
+    <line x1="656" y1="98" x2="656" y2="152"/>
+    <line x1="776" y1="98" x2="776" y2="152"/>
+  </g>
+
+  <!-- Safety slack fill (22.5m..30.0m => 716..896) -->
+  <rect x="716" y="106" width="180" height="32" fill="#EFF8F5" stroke="#B9E0D2" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="724" y1="122" x2="888" y2="122" stroke="#0D7A5F" stroke-width="1.2" marker-start="url(#arr-g-l)" marker-end="url(#arr-g-r)"/>
+  <text x="806" y="119" class="slack halo" text-anchor="middle">安全余量 +7.5 min</text>
+
+  <!-- 6 Stacked Segments: 2.0(48) + 3.0(72) + 10.5(252) + 2.5(60) + 3.5(84) + 1.0(24) = 540px (176..716) -->
+  <rect x="176" y="106" width="48" height="32" fill="#5C6F82"/>
+  <rect x="224" y="106" width="72" height="32" fill="#3A6A9B"/>
+  <rect x="296" y="106" width="252" height="32" fill="#0F52BA"/>
+  <rect x="548" y="106" width="60" height="32" fill="#2B7A9E"/>
+  <rect x="608" y="106" width="84" height="32" fill="#C26D00"/>
+  <rect x="692" y="106" width="24" height="32" fill="#0D7A5F"/>
+  <!-- Crisp 1px white separators -->
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="224" y1="106" x2="224" y2="138"/>
+    <line x1="296" y1="106" x2="296" y2="138"/>
+    <line x1="548" y1="106" x2="548" y2="138"/>
+    <line x1="608" y1="106" x2="608" y2="138"/>
+    <line x1="692" y1="106" x2="692" y2="138"/>
+  </g>
+
+  <!-- Inside bar labels -->
+  <text x="200" y="125" class="bar-in-sm">2.0m</text>
+  <text x="260" y="125" class="bar-in">3.0m</text>
+  <text x="422" y="125" class="bar-in" style="font-size:9.3px;">③ SCUC MILP 求解  10.5 min (46.7%)</text>
+  <text x="578" y="125" class="bar-in">2.5m</text>
+  <text x="650" y="125" class="bar-in">3.5m</text>
+  <text x="704" y="125" class="bar-in-sm">1.0</text>
+
+  <!-- Top & bottom callouts for Track A (alternating to prevent any overlap) -->
+  <line x1="200" y1="98" x2="200" y2="106" stroke="#5C6F82" stroke-width="1"/>
+  <text x="200" y="94" class="annot" text-anchor="middle">① 反向验签 8.9%</text>
+
+  <line x1="422" y1="98" x2="422" y2="106" stroke="#0F52BA" stroke-width="1"/>
+  <text x="422" y="94" class="annot" fill="#0F52BA" text-anchor="middle">核心瓶颈 · MIP Gap ≤ 0.1% · 96 时段</text>
+
+  <line x1="650" y1="98" x2="650" y2="106" stroke="#C26D00" stroke-width="1"/>
+  <text x="650" y="94" class="annot" fill="#C26D00" text-anchor="middle">⑤ AC+N-1 割平面 15.6%</text>
+
+  <line x1="260" y1="138" x2="260" y2="145" stroke="#3A6A9B" stroke-width="1"/>
+  <text x="260" y="155" class="annot" text-anchor="middle">② CIM/E+SE 13.3%</text>
+
+  <line x1="578" y1="138" x2="578" y2="145" stroke="#2B7A9E" stroke-width="1"/>
+  <text x="578" y="155" class="annot" text-anchor="middle">④ RUC+SCED 11.1%</text>
+
+  <line x1="704" y1="138" x2="704" y2="145" stroke="#0D7A5F" stroke-width="1"/>
+  <text x="704" y="155" class="annot" fill="#0D7A5F" text-anchor="middle">⑥ 正向发布 4.4%</text>
+
+  <!-- SLA Hard Redline 30.0 min -->
+  <line x1="896" y1="88" x2="896" y2="162" stroke="#D9480F" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="896" y="84" class="redline" text-anchor="end">硬红线 30.0 min</text>
+
+  <!-- Track A X-Axis -->
+  <line x1="176" y1="164" x2="912" y2="164" stroke="#CBD2D9" stroke-width="1"/>
+  <g class="tick" text-anchor="middle">
+    <text x="176" y="175">0</text>
+    <text x="296" y="175">5</text>
+    <text x="416" y="175">10</text>
+    <text x="536" y="175">15</text>
+    <text x="656" y="175">20</text>
+    <text x="776" y="175">25</text>
+    <text x="896" y="175" fill="#D9480F" font-weight="700">30 min</text>
+  </g>
+
+  <!-- TRACK B: D-Day Real-Time (Scale: x0=176, 6px/s => 120s = 896) -->
+  <text x="24" y="218" class="lbl">D 日实时滚动出清</text>
+  <text x="24" y="232" class="slack">58 / 120 s · 余 +62 s</text>
+
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="176" y1="198" x2="176" y2="250"/>
+    <line x1="296" y1="198" x2="296" y2="250"/>
+    <line x1="416" y1="198" x2="416" y2="250"/>
+    <line x1="536" y1="198" x2="536" y2="250"/>
+    <line x1="656" y1="198" x2="656" y2="250"/>
+    <line x1="776" y1="198" x2="776" y2="250"/>
+  </g>
+
+  <!-- Safety slack fill (58s..120s => 524..896) -->
+  <rect x="524" y="206" width="372" height="30" fill="#EFF8F5" stroke="#B9E0D2" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="534" y1="221" x2="886" y2="221" stroke="#0D7A5F" stroke-width="1.2" marker-start="url(#arr-g-l)" marker-end="url(#arr-g-r)"/>
+  <text x="710" y="218" class="slack halo" text-anchor="middle">安全余量 +62 s（支撑 5/15 min 高频滚动 · 对标 PJM 1m SE + 5m RT SCED）</text>
+
+  <!-- 5 Stacked Segments: 12s(72) + 8s(48) + 18s(108) + 14s(84) + 6s(36) = 348px (176..524) -->
+  <rect x="176" y="206" width="72" height="30" fill="#3A6A9B"/>
+  <rect x="248" y="206" width="48" height="30" fill="#5C6F82"/>
+  <rect x="296" y="206" width="108" height="30" fill="#0F52BA"/>
+  <rect x="404" y="206" width="84" height="30" fill="#C26D00"/>
+  <rect x="488" y="206" width="36" height="30" fill="#0D7A5F"/>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="248" y1="206" x2="248" y2="236"/>
+    <line x1="296" y1="206" x2="296" y2="236"/>
+    <line x1="404" y1="206" x2="404" y2="236"/>
+    <line x1="488" y1="206" x2="488" y2="236"/>
+  </g>
+
+  <text x="212" y="224" class="bar-in">12 s</text>
+  <text x="272" y="224" class="bar-in-sm">8 s</text>
+  <text x="350" y="224" class="bar-in">18 s (31.0%)</text>
+  <text x="446" y="224" class="bar-in">14 s</text>
+  <text x="506" y="224" class="bar-in-sm">6 s</text>
+
+  <!-- Alternating labels for Track B -->
+  <line x1="212" y1="199" x2="212" y2="206" stroke="#3A6A9B" stroke-width="1"/>
+  <text x="212" y="195" class="annot" text-anchor="middle">① SCADA/SE 20.7%</text>
+
+  <line x1="350" y1="199" x2="350" y2="206" stroke="#0F52BA" stroke-width="1"/>
+  <text x="350" y="195" class="annot" fill="#0F52BA" text-anchor="middle">③ RT SCED+LPC 31.0%</text>
+
+  <line x1="506" y1="199" x2="506" y2="206" stroke="#0D7A5F" stroke-width="1"/>
+  <text x="530" y="195" class="annot" fill="#0D7A5F" text-anchor="middle">⑤ 下发 AGC+发布 10.3%</text>
+
+  <line x1="272" y1="236" x2="272" y2="242" stroke="#5C6F82" stroke-width="1"/>
+  <text x="272" y="252" class="annot" text-anchor="middle">② 超短期边界 13.8%</text>
+
+  <line x1="446" y1="236" x2="446" y2="242" stroke="#C26D00" stroke-width="1"/>
+  <text x="446" y="252" class="annot" fill="#C26D00" text-anchor="middle">④ 实时 AC+N-1 24.1%</text>
+
+  <!-- SLA Hard Redline 120 s -->
+  <line x1="896" y1="192" x2="896" y2="260" stroke="#D9480F" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="896" y="189" class="redline" text-anchor="end">硬红线 120 s</text>
+
+  <!-- Track B X-Axis -->
+  <line x1="176" y1="260" x2="912" y2="260" stroke="#CBD2D9" stroke-width="1"/>
+  <g class="tick" text-anchor="middle">
+    <text x="176" y="271">0</text>
+    <text x="296" y="271">20</text>
+    <text x="416" y="271">40</text>
+    <text x="536" y="271">60</text>
+    <text x="656" y="271">80</text>
+    <text x="776" y="271">100</text>
+    <text x="896" y="271" fill="#D9480F" font-weight="700">120 s</text>
+  </g>
+
+  <!-- SECTION DIVIDER -->
+  <line x1="24" y1="284" x2="936" y2="284" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== BOTTOM LEFT: 3-PROVINCE D-1 GANTT ==================== -->
+  <text x="24" y="303" class="sec">② 市场主体侧：三省 D-1 边界披露 → 关闸倒排甘特（Dataset #4A-2）</text>
+
+  <!-- Step Legend -->
+  <g transform="translate(24, 321)">
+    <rect x="0" y="-7.5" width="9" height="8" rx="1.5" fill="#5C6F82"/>
+    <text x="12" y="0" class="legend">抓数/差抓</text>
+    <rect x="64" y="-7.5" width="9" height="8" rx="1.5" fill="#3A6A9B"/>
+    <text x="76" y="0" class="legend">预测/增修</text>
+    <rect x="128" y="-7.5" width="9" height="8" rx="1.5" fill="#0F52BA"/>
+    <text x="140" y="0" class="legend">报价优化</text>
+    <rect x="188" y="-7.5" width="9" height="8" rx="1.5" fill="#C26D00"/>
+    <text x="200" y="0" class="legend">人工审批</text>
+    <rect x="248" y="-7.5" width="9" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="260" y="0" class="legend">UKey 上传</text>
+    <line x1="316" y1="-3.5" x2="332" y2="-3.5" stroke="#D9480F" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="336" y="0" class="redline" style="font-size:8.2px;">关闸红线</text>
+  </g>
+
+  <!-- Gantt Grid: x0=164, 6.6px/min => 30m=362, 45m=461, 60m=560 -->
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="164" y1="334" x2="164" y2="538"/>
+    <line x1="230" y1="334" x2="230" y2="538"/>
+    <line x1="296" y1="334" x2="296" y2="538"/>
+    <line x1="362" y1="334" x2="362" y2="538"/>
+    <line x1="428" y1="334" x2="428" y2="538"/>
+    <line x1="494" y1="334" x2="494" y2="538"/>
+    <line x1="560" y1="334" x2="560" y2="538"/>
+  </g>
+
+  <!-- Row 1: Shanxi (08:30-09:30, 60m, Standard 45m: 5+10+10+12+8) -->
+  <text x="24" y="357" class="lbl">山西（V15.0）</text>
+  <text x="24" y="371" class="lbl-sub">08:30→09:30 · 60m 窗</text>
+  <text x="24" y="383" class="lbl-sub">标准全量 45m</text>
+
+  <rect x="461" y="346" width="99" height="28" fill="#EFF8F5" stroke="#B9E0D2" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="510.5" y="363" class="slack" text-anchor="middle">+15 min</text>
+
+  <rect x="164" y="346" width="33" height="28" fill="#5C6F82"/>
+  <rect x="197" y="346" width="66" height="28" fill="#3A6A9B"/>
+  <rect x="263" y="346" width="66" height="28" fill="#0F52BA"/>
+  <rect x="329" y="346" width="79.2" height="28" fill="#C26D00"/>
+  <rect x="408.2" y="346" width="52.8" height="28" fill="#0D7A5F"/>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="197" y1="346" x2="197" y2="374"/>
+    <line x1="263" y1="346" x2="263" y2="374"/>
+    <line x1="329" y1="346" x2="329" y2="374"/>
+    <line x1="408.2" y1="346" x2="408.2" y2="374"/>
+  </g>
+  <text x="180.5" y="363" class="bar-in-sm">5</text>
+  <text x="230" y="363" class="bar-in">10m</text>
+  <text x="296" y="363" class="bar-in">10m</text>
+  <text x="368.6" y="363" class="bar-in">审批 12m</text>
+  <text x="434.6" y="363" class="bar-in-sm">8m</text>
+  <line x1="560" y1="340" x2="560" y2="380" stroke="#D9480F" stroke-width="2"/>
+  <text x="560" y="337" class="redline" text-anchor="end">09:30 关闸</text>
+
+  <!-- Row 2: Guangdong (12:00-13:00, 60m, Standard 45m) -->
+  <text x="24" y="416" class="lbl">广东（2022/2025）</text>
+  <text x="24" y="430" class="lbl-sub">12:00→13:00 · 60m 窗</text>
+  <text x="24" y="442" class="lbl-sub">午休档全量 45m</text>
+
+  <rect x="461" y="405" width="99" height="28" fill="#EFF8F5" stroke="#B9E0D2" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="510.5" y="422" class="slack" text-anchor="middle">+15 min</text>
+
+  <rect x="164" y="405" width="33" height="28" fill="#5C6F82"/>
+  <rect x="197" y="405" width="66" height="28" fill="#3A6A9B"/>
+  <rect x="263" y="405" width="66" height="28" fill="#0F52BA"/>
+  <rect x="329" y="405" width="79.2" height="28" fill="#C26D00"/>
+  <rect x="408.2" y="405" width="52.8" height="28" fill="#0D7A5F"/>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="197" y1="405" x2="197" y2="433"/>
+    <line x1="263" y1="405" x2="263" y2="433"/>
+    <line x1="329" y1="405" x2="329" y2="433"/>
+    <line x1="408.2" y1="405" x2="408.2" y2="433"/>
+  </g>
+  <text x="180.5" y="422" class="bar-in-sm">5</text>
+  <text x="230" y="422" class="bar-in">10m</text>
+  <text x="296" y="422" class="bar-in">10m</text>
+  <text x="368.6" y="422" class="bar-in">12m 午休</text>
+  <text x="434.6" y="422" class="bar-in-sm">8m</text>
+  <line x1="560" y1="399" x2="560" y2="439" stroke="#D9480F" stroke-width="2"/>
+  <text x="560" y="396" class="redline" text-anchor="end">13:00 关闸</text>
+
+  <!-- Row 3: Shandong (14:30-15:00, ONLY 30m, Delta 22m: 3+5+5+6+3) -->
+  <text x="24" y="476" class="lbl" fill="#D9480F">山东（2026 修订版）</text>
+  <text x="24" y="490" class="redline" style="font-size:8.2px;">14:30→15:00 · 仅 30m!</text>
+  <text x="24" y="503" class="lbl-sub" fill="#0F52BA" font-weight="600">必须增量预热 22m</text>
+
+  <rect x="309.2" y="465" width="52.8" height="28" fill="#EFF8F5" stroke="#B9E0D2" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="335.6" y="482" class="slack" text-anchor="middle">+8m</text>
+
+  <rect x="164" y="465" width="19.8" height="28" fill="#5C6F82"/>
+  <rect x="183.8" y="465" width="33" height="28" fill="#3A6A9B"/>
+  <rect x="216.8" y="465" width="33" height="28" fill="#0F52BA"/>
+  <rect x="249.8" y="465" width="39.6" height="28" fill="#C26D00"/>
+  <rect x="289.4" y="465" width="19.8" height="28" fill="#0D7A5F"/>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="183.8" y1="465" x2="183.8" y2="493"/>
+    <line x1="216.8" y1="465" x2="216.8" y2="493"/>
+    <line x1="249.8" y1="465" x2="249.8" y2="493"/>
+    <line x1="289.4" y1="465" x2="289.4" y2="493"/>
+  </g>
+  <text x="173.9" y="482" class="bar-in-sm">3</text>
+  <text x="200.3" y="482" class="bar-in-sm">5</text>
+  <text x="233.3" y="482" class="bar-in-sm">5</text>
+  <text x="269.6" y="482" class="bar-in-sm">6</text>
+  <text x="299.3" y="482" class="bar-in-sm">3</text>
+
+  <!-- Cold-start failure bar ghost for Shandong -->
+  <rect x="164" y="499" width="198" height="17" fill="#F4F5F7" stroke="#CBD2D9" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="362" y="499" width="99" height="17" fill="#FDECE8" stroke="#D9480F" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="263" y="510.5" class="note" text-anchor="middle">若 14:30 冷启动标准全量流 45 min</text>
+  <text x="411.5" y="510.5" class="redline" text-anchor="middle">违约 −15m!</text>
+
+  <!-- Shandong Hard Gate Wall at 30m (x=362) -->
+  <line x1="362" y1="456" x2="362" y2="526" stroke="#D9480F" stroke-width="2.2"/>
+  <text x="368" y="460" class="redline">15:00 关闸 (30m 硬限)</text>
+
+  <!-- Gantt X-axis -->
+  <line x1="164" y1="538" x2="568" y2="538" stroke="#CBD2D9" stroke-width="1"/>
+  <g class="tick" text-anchor="middle">
+    <text x="164" y="550">T+0</text>
+    <text x="230" y="550">10</text>
+    <text x="296" y="550">20</text>
+    <text x="362" y="550" fill="#D9480F" font-weight="700">30</text>
+    <text x="428" y="550">40</text>
+    <text x="494" y="550">50</text>
+    <text x="560" y="550" fill="#D9480F" font-weight="700">60 min</text>
+  </g>
+  <text x="24" y="576" class="note">架构要求：山东须于 13:30 预演多场景策略走廊并预签阈值，14:30 仅做增量热更新（Delta Refresh）；广东须配午休 A/B 角值班。</text>
+
+  <!-- VERTICAL SUB-DIVIDER -->
+  <line x1="590" y1="296" x2="590" y2="554" stroke="#E6E9ED" stroke-width="1"/>
+
+  <!-- ==================== BOTTOM RIGHT: FAULT-INJECTION SLA MARGIN ==================== -->
+  <text x="606" y="303" class="sec">③ 故障注入 SLA 余量对比（min）</text>
+
+  <!-- Legend -->
+  <g transform="translate(606, 321)">
+    <rect x="0" y="-7.5" width="9" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="12" y="0" class="legend">安全余量</text>
+    <polygon points="74,-7.5 79,-3.5 74,0.5 69,-3.5" fill="#C26D00"/>
+    <text x="83" y="0" class="legend">0m 贴线警报</text>
+    <rect x="150" y="-7.5" width="9" height="8" rx="1.5" fill="#D9480F"/>
+    <text x="162" y="0" class="legend">超时违约</text>
+  </g>
+
+  <!-- Diverging Axis: x=712..922 (w=210px, scale -15..+20 => 6.0px/min, Zero line x=802) -->
+  <!-- Light background danger zone left of zero -->
+  <rect x="712" y="334" width="90" height="204" fill="#FFF7F5"/>
+  <g stroke="#ECEFF2" stroke-width="1">
+    <line x1="712" y1="334" x2="712" y2="538"/>
+    <line x1="742" y1="334" x2="742" y2="538"/>
+    <line x1="772" y1="334" x2="772" y2="538"/>
+    <line x1="832" y1="334" x2="832" y2="538"/>
+    <line x1="862" y1="334" x2="862" y2="538"/>
+    <line x1="892" y1="334" x2="892" y2="538"/>
+    <line x1="922" y1="334" x2="922" y2="538"/>
+  </g>
+  <!-- Zero redline -->
+  <line x1="802" y1="334" x2="802" y2="538" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Group 1: Shanxi (y: 342..390) -->
+  <text x="606" y="352" class="lbl" style="font-size:9px;">山西（60m）</text>
+  <text x="706" y="352" class="lbl-sub" text-anchor="end">正常工况</text>
+  <rect x="802" y="343" width="90" height="11" rx="1.5" fill="#0D7A5F"/>
+  <text x="896" y="352" class="slack" style="font-size:8.2px;">+15m</text>
+
+  <text x="706" y="368" class="lbl-sub" text-anchor="end">披露迟 15m</text>
+  <polygon points="802,359 807,364.5 802,370 797,364.5" fill="#C26D00"/>
+  <text x="811" y="368" class="annot" fill="#C26D00">0m 贴线</text>
+
+  <text x="706" y="384" class="lbl-sub" text-anchor="end">审批迟 20m</text>
+  <rect x="772" y="375" width="30" height="11" rx="1.5" fill="#D9480F"/>
+  <text x="768" y="384" class="redline" style="font-size:8.2px;" text-anchor="end">−5m</text>
+
+  <line x1="606" y1="395" x2="926" y2="395" stroke="#ECEFF2" stroke-width="1"/>
+
+  <!-- Group 2: Guangdong (y: 404..452) -->
+  <text x="606" y="414" class="lbl" style="font-size:9px;">广东（60m）</text>
+  <text x="706" y="414" class="lbl-sub" text-anchor="end">正常工况</text>
+  <rect x="802" y="405" width="90" height="11" rx="1.5" fill="#0D7A5F"/>
+  <text x="896" y="414" class="slack" style="font-size:8.2px;">+15m</text>
+
+  <text x="706" y="430" class="lbl-sub" text-anchor="end">披露迟 15m</text>
+  <polygon points="802,421 807,426.5 802,432 797,426.5" fill="#C26D00"/>
+  <text x="811" y="430" class="annot" fill="#C26D00">0m 贴线</text>
+
+  <text x="706" y="446" class="lbl-sub" text-anchor="end">审批迟 20m</text>
+  <rect x="772" y="437" width="30" height="11" rx="1.5" fill="#D9480F"/>
+  <text x="768" y="446" class="redline" style="font-size:8.2px;" text-anchor="end">−5m</text>
+
+  <line x1="606" y1="457" x2="926" y2="457" stroke="#ECEFF2" stroke-width="1"/>
+
+  <!-- Group 3: Shandong (y: 466..514) -->
+  <text x="606" y="476" class="lbl" fill="#D9480F" style="font-size:9px;">山东（30m）</text>
+  <text x="706" y="476" class="lbl-sub" text-anchor="end">预热正常</text>
+  <rect x="802" y="467" width="48" height="11" rx="1.5" fill="#0D7A5F"/>
+  <text x="854" y="476" class="slack" style="font-size:8.2px;">+8m</text>
+
+  <text x="706" y="492" class="lbl-sub" text-anchor="end">披露迟 15m</text>
+  <rect x="760" y="483" width="42" height="11" rx="1.5" fill="#D9480F"/>
+  <text x="756" y="492" class="redline" style="font-size:8.2px;" text-anchor="end">−7m</text>
+
+  <text x="706" y="508" class="lbl-sub" text-anchor="end">审批迟 20m</text>
+  <rect x="730" y="499" width="72" height="11" rx="1.5" fill="#D9480F"/>
+  <text x="766" y="507.5" fill="#FFFFFF" font-size="7.9px" font-weight="700" text-anchor="middle">−12m</text>
+
+  <!-- Right X-axis -->
+  <line x1="712" y1="538" x2="926" y2="538" stroke="#CBD2D9" stroke-width="1"/>
+  <g class="tick" text-anchor="middle">
+    <text x="712" y="550">−15</text>
+    <text x="742" y="550">−10</text>
+    <text x="772" y="550">−5</text>
+    <text x="802" y="550" fill="#D9480F" font-weight="700">0</text>
+    <text x="832" y="550">+5</text>
+    <text x="862" y="550">+10</text>
+    <text x="892" y="550">+15</text>
+    <text x="922" y="550">+20</text>
+  </g>
+  <text x="606" y="576" class="redline" style="font-size:8.1px;">关闸未获回执 → 缺省/地板价出清（当日策略 Alpha 归零）</text>
+</svg>
+</body>
+</html>

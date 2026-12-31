@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>现货出清核心引擎（SCUC → RUC → SCED → AC N-1）闭环系统架构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16.5px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.6px; font-weight: 500; fill: #575B5F; }
+  .zone-hd { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+  .card-hd { font-size: 10.5px; font-weight: 700; fill: #111111; }
+  .stage-tag { font-size: 8.6px; font-weight: 700; }
+  .body { font-size: 8.9px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 9px; font-weight: 600; fill: #1F2328; }
+  .edge { font-size: 8.6px; font-weight: 600; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">现货出清核心引擎（SCUC → RUC → SCED → AC N-1）闭环系统架构图</text>
+  <g transform="translate(652, 26)">
+    <rect x="0" y="-7.5" width="10" height="8" rx="1.5" fill="#0F52BA"/>
+    <text x="14" y="0" class="legend">核心优化求解</text>
+    <line x1="94" y1="-3.5" x2="112" y2="-3.5" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="4,2"/>
+    <text x="117" y="0" class="legend">AC 越限割回写</text>
+    <rect x="200" y="-7.5" width="10" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="214" y="0" class="legend">定价与补偿</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LEFT COLUMN: 4 INPUT STREAMS (x: 24..228, y: 54..524) ==================== -->
+  <rect x="24" y="54" width="204" height="470" rx="5" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1.2"/>
+  <path d="M29,54 H223 Q228,54 228,59 V80 H24 V59 Q24,54 29,54 Z" fill="#0F294A"/>
+  <text x="126" y="71" text-anchor="middle" class="zone-hd">四大出清边界输入</text>
+
+  <!-- Input 1 -->
+  <g transform="translate(34, 92)">
+    <rect width="184" height="94" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.2"/>
+    <rect width="4" height="94" rx="2" fill="#0D7A5F"/>
+    <!-- Sun/Wave icon -->
+    <g transform="translate(13, 11)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <circle cx="8" cy="8" r="3.5"/>
+      <line x1="8" y1="1.5" x2="8" y2="3"/>
+      <line x1="8" y1="13" x2="8" y2="14.5"/>
+      <line x1="1.5" y1="8" x2="3" y2="8"/>
+      <line x1="13" y1="8" x2="14.5" y2="8"/>
+    </g>
+    <text x="34" y="22" class="card-hd" fill="#0D7A5F">① 负荷与新能源预测</text>
+    <text x="13" y="40" class="body-dk">母线 96 点负荷预测曲线</text>
+    <text x="13" y="54" class="body">• 风光场站次日功率预测</text>
+    <text x="13" y="68" class="body">• 系统正/负旋转备用需求</text>
+    <text x="13" y="82" class="body">• 一次调频与新能源置信备用</text>
+  </g>
+
+  <!-- Input 2 -->
+  <g transform="translate(34, 198)">
+    <rect width="184" height="98" rx="4" fill="#FFFFFF" stroke="#C7D6EE" stroke-width="1.2"/>
+    <rect width="4" height="98" rx="2" fill="#0F52BA"/>
+    <!-- Gear/Bid icon -->
+    <g transform="translate(13, 11)" stroke="#0F52BA" stroke-width="1.35" fill="none">
+      <polyline points="2,14 2,2 14,2"/>
+      <polyline points="4,12 7,9 10,9 13,4"/>
+    </g>
+    <text x="34" y="22" class="card-hd" fill="#0F52BA">② 机组参数与三部制报价</text>
+    <text x="13" y="40" class="body-dk">多段线性能量报价 c<tspan baseline-shift="sub" font-size="72%">g,m</tspan></text>
+    <text x="13" y="54" class="body">• 冷/温/热启动费 + 空载费</text>
+    <text x="13" y="68" class="body">• 出力上下限 P<tspan baseline-shift="sub" font-size="72%">min</tspan> / P<tspan baseline-shift="sub" font-size="72%">max</tspan></text>
+    <text x="13" y="82" class="body">• 爬坡速率 · 最小启停时间</text>
+  </g>
+
+  <!-- Input 3 -->
+  <g transform="translate(34, 308)">
+    <rect width="184" height="96" rx="4" fill="#FFFFFF" stroke="#B8CCE8" stroke-width="1.2"/>
+    <rect width="4" height="96" rx="2" fill="#0F294A"/>
+    <!-- Pylon icon -->
+    <g transform="translate(13, 10)" stroke="#0F294A" stroke-width="1.3" fill="none">
+      <path d="M8,1 L4,16 M8,1 L12,16"/>
+      <line x1="2" y1="6" x2="14" y2="6"/>
+      <line x1="4" y1="11" x2="12" y2="11"/>
+    </g>
+    <text x="34" y="22" class="card-hd" fill="#0F294A">③ 电网拓扑与断面限额</text>
+    <text x="13" y="40" class="body-dk">状态估计 SE 全网电气模型</text>
+    <text x="13" y="54" class="body">• 直流潮流 PTDF 灵敏度矩阵</text>
+    <text x="13" y="68" class="body">• 输电支路/关键断面热稳 F<tspan baseline-shift="sup" font-size="72%">max</tspan></text>
+    <text x="13" y="82" class="body">• 预想故障集（N-1 开断清单）</text>
+  </g>
+
+  <!-- Input 4 -->
+  <g transform="translate(34, 416)">
+    <rect width="184" height="96" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1.2"/>
+    <rect width="4" height="96" rx="2" fill="#C26D00"/>
+    <!-- Link/Calendar icon -->
+    <g transform="translate(13, 11)" stroke="#C26D00" stroke-width="1.35" fill="none">
+      <rect x="2" y="3" width="12" height="11" rx="1.5"/>
+      <line x1="2" y1="7" x2="14" y2="7"/>
+      <line x1="5" y1="1" x2="5" y2="4"/>
+      <line x1="11" y1="1" x2="11" y2="4"/>
+    </g>
+    <text x="34" y="22" class="card-hd" fill="#C26D00">④ 检修与外来电边界</text>
+    <text x="13" y="40" class="body-dk">设备停电检修与联络线计划</text>
+    <text x="13" y="54" class="body">• 省间特高压送受电曲线</text>
+    <text x="13" y="68" class="body">• 安全必开 / 供热固定出力</text>
+    <text x="13" y="82" class="body">• 水电/抽蓄/储能初始状态</text>
+  </g>
+
+  <!-- Orthogonal Collector Bus from 4 Inputs -> Stage 1 SCUC (corridor x=244) -->
+  <g stroke="#0F294A" stroke-width="1.35" fill="none">
+    <line x1="218" y1="139" x2="244" y2="139"/>
+    <line x1="218" y1="247" x2="244" y2="247"/>
+    <line x1="218" y1="356" x2="244" y2="356"/>
+    <line x1="218" y1="464" x2="244" y2="464"/>
+    <line x1="244" y1="139" x2="244" y2="464"/>
+    <circle cx="244" cy="200" r="3" fill="#0F294A"/>
+    <path d="M 244 200 L 278 200" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  </g>
+
+  <!-- ==================== CENTER CORE ZONE: 安全 II 区优化引擎 (x: 264..714, y: 54..524) ==================== -->
+  <rect x="264" y="54" width="450" height="470" rx="6" fill="#F4F7FB" stroke="#0F294A" stroke-width="1.5"/>
+  <path d="M270,54 H708 Q714,54 714,60 V80 H264 V60 Q264,54 270,54 Z" fill="#0F52BA"/>
+  <text x="489" y="71" text-anchor="middle" class="zone-hd">安全 II 区 · 集中式优化出清与安全校核闭环（D5000 / 新一代调度）</text>
+
+  <!-- STAGE 1: SCUC (MILP) (x: 280..412, y: 98..300) -->
+  <g transform="translate(280, 98)">
+    <rect width="132" height="202" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.8"/>
+    <rect width="132" height="34" rx="3" fill="#0F52BA"/>
+    <text x="66" y="15" text-anchor="middle" font-size="9" font-weight="600" fill="#DCE8FA">STAGE 1 · 混合整数规划</text>
+    <text x="66" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">SCUC（MILP）</text>
+
+    <text x="10" y="51" class="body-dk" fill="#0F52BA">安全约束机组组合</text>
+    <text x="10" y="66" class="body">• 目标：全天总成本最小</text>
+    <text x="10" y="80" class="body">  (能量 + 空载 + 启停费)</text>
+    <text x="10" y="96" class="body">• 决策变量：0-1 启停</text>
+    <text x="10" y="110" class="body">  u<tspan baseline-shift="sub" font-size="72%">g,t</tspan>, v<tspan baseline-shift="sub" font-size="72%">g,t</tspan>, w<tspan baseline-shift="sub" font-size="72%">g,t</tspan> ∈ {0,1}</text>
+    <text x="10" y="126" class="body">• 耦合约束：最小启停时长</text>
+    <text x="10" y="140" class="body">  爬坡 · 旋转备用 · PTDF</text>
+
+    <rect x="8" y="156" width="116" height="36" rx="3" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1"/>
+    <text x="66" y="171" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F52BA">核心输出</text>
+    <text x="66" y="185" text-anchor="middle" font-size="9.6" font-weight="700" fill="#111111">最优开机组合 u*<tspan baseline-shift="sub" font-size="72%">g,t</tspan></text>
+  </g>
+
+  <!-- Arrow Stage 1 -> Stage 2 -->
+  <line x1="412" y1="199" x2="434" y2="199" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="423" y="191" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F52BA">u*</text>
+
+  <!-- STAGE 2: RUC 校核 (x: 436..544, y: 98..300) -->
+  <g transform="translate(436, 98)">
+    <rect width="108" height="202" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.4"/>
+    <rect width="108" height="34" rx="3" fill="#0F294A"/>
+    <text x="54" y="15" text-anchor="middle" font-size="8.8" font-weight="600" fill="#C7D6EE">STAGE 2 · 兜底校核</text>
+    <text x="54" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">RUC 校核</text>
+
+    <text x="9" y="51" class="body-dk" fill="#0F294A">可靠性机组组合</text>
+    <text x="9" y="67" class="body">• 用调度最新预测</text>
+    <text x="9" y="81" class="body">  复核发用平衡</text>
+    <text x="9" y="97" class="body">• 识别高峰充裕度</text>
+    <text x="9" y="111" class="body">  与局部安全缺口</text>
+    <text x="9" y="127" class="body">• 必要时增开保供</text>
+    <text x="9" y="141" class="body">  或必开机组</text>
+
+    <rect x="8" y="156" width="92" height="36" rx="3" fill="#F4F7FB" stroke="#0F294A" stroke-width="1"/>
+    <text x="54" y="171" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F294A">冻结整数变量</text>
+    <text x="54" y="185" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">物理开机计划</text>
+  </g>
+
+  <!-- Arrow Stage 2 -> Stage 3 -->
+  <line x1="544" y1="199" x2="566" y2="199" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="555" y="191" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F52BA">固定</text>
+
+  <!-- STAGE 3: SCED (LP / DC-OPF) (x: 568..700, y: 98..300) -->
+  <g transform="translate(568, 98)">
+    <rect width="132" height="202" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.8"/>
+    <rect width="132" height="34" rx="3" fill="#0F52BA"/>
+    <text x="66" y="15" text-anchor="middle" font-size="9" font-weight="600" fill="#DCE8FA">STAGE 3 · 连续线性规划</text>
+    <text x="66" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">SCED（LP）</text>
+
+    <text x="10" y="51" class="body-dk" fill="#0F52BA">安全约束经济调度</text>
+    <text x="10" y="66" class="body">• 冻结启停 u* 后坍缩为</text>
+    <text x="10" y="80" class="body">  多时段 DC-OPF 线性规划</text>
+    <text x="10" y="96" class="body">• 最小化多段能量报价成本</text>
+    <text x="10" y="110" class="body">• 满足平衡/爬坡/PTDF限额</text>
+    <text x="10" y="126" class="body">• 实时市场每 5–15 min</text>
+    <text x="10" y="140" class="body">  跳过 SCUC 直接滚动求解</text>
+
+    <rect x="8" y="156" width="116" height="36" rx="3" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1"/>
+    <text x="66" y="171" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F52BA">Dispatch Run 输出</text>
+    <text x="66" y="185" text-anchor="middle" font-size="9.6" font-weight="700" fill="#111111">物理出力 P*<tspan baseline-shift="sub" font-size="72%">g,t</tspan></text>
+  </g>
+
+  <!-- Arrow Stage 3 -> Stage 4 AC N-1 -->
+  <line x1="634" y1="300" x2="634" y2="338" stroke="#0F294A" stroke-width="1.7" marker-end="url(#arr-navy)"/>
+  <text x="642" y="324" class="edge" fill="#0F294A">送入交流校核</text>
+
+  <!-- STAGE 4: AC N-1 安全校核闭环 (x: 348..700, y: 340..452) -->
+  <g transform="translate(348, 340)">
+    <rect width="352" height="112" rx="4" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.6"/>
+    <rect width="352" height="26" rx="3" fill="#D9480F"/>
+    <!-- Shield check icon -->
+    <g transform="translate(10, 5)" stroke="#FFFFFF" stroke-width="1.4" fill="none">
+      <path d="M7,1 L13,3.5 V8 C13,11.5 10.5,14 7,15.5 C3.5,14 1,11.5 1,8 V3.5 Z"/>
+      <polyline points="4.5,8 6.5,10 10,6" stroke-linecap="round"/>
+    </g>
+    <text x="30" y="17" font-size="10.2" font-weight="700" fill="#FFFFFF">STAGE 4 · AC 交流潮流基态 + N-1 静态安全校核（割平面迭代）</text>
+
+    <text x="12" y="45" class="body-dk">将 DC-OPF 计划代入全网交流潮流，校验三大物理底线：</text>
+    <text x="12" y="61" class="body">① 交流支路热稳与断面潮流是否越限　　② 母线电压与无功是否越限</text>
+    <text x="12" y="76" class="body">③ 任意单设备 N-1 故障开断后，全网是否仍维持安全稳定运行</text>
+
+    <rect x="12" y="86" width="176" height="20" rx="3" fill="#FBE3D8"/>
+    <text x="100" y="99.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#D9480F">✗ 若存在越限：生成 PTDF 割约束回写</text>
+
+    <rect x="196" y="86" width="144" height="20" rx="3" fill="#D5F1E6"/>
+    <text x="268" y="99.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7A5F">✓ 全部收敛：放行进入定价运行</text>
+  </g>
+
+  <!-- RED DASHED FEEDBACK LOOP from Stage 4 back to SCUC & SCED -->
+  <path d="M 348 396 L 306 396 L 306 302" fill="none" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <!-- Branch to SCED too -->
+  <path d="M 306 322 L 594 322 L 594 302" fill="none" stroke="#D9480F" stroke-width="1.35" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <circle cx="306" cy="322" r="2.8" fill="#D9480F"/>
+  <text x="456" y="317" text-anchor="middle" font-size="8.6" font-weight="700" fill="#D9480F" class="halo">越限割约束 / 安全必开约束动态回写，直至 AC 收敛</text>
+
+  <!-- Solver Engine Footer inside Core Zone (y: 468..512) -->
+  <rect x="280" y="468" width="420" height="44" rx="4" fill="#FFFFFF" stroke="#B8CCE8" stroke-width="1.1"/>
+  <text x="292" y="485" font-size="9.5" font-weight="700" fill="#0F294A">底层数学优化求解器：COPT / MindOpt / HiGHS / Gurobi / CPLEX</text>
+  <text x="292" y="501" class="body">省/区域级 96 点 SCUC 含数万 0-1 变量与百万级 PTDF 约束，须在 10–20 min 内收敛至 ~0.1% Gap</text>
+
+  <!-- CONVERGED EXIT ARROW from Stage 4 -> Pricing Run (Right Column) -->
+  <path d="M 700 412 L 728 412 L 728 164 L 742 164" fill="none" stroke="#0D7A5F" stroke-width="2" marker-end="url(#arr-green)"/>
+  <rect x="717" y="262" width="22" height="60" rx="3" fill="#FFFFFF"/>
+  <g font-size="8.4" font-weight="700" fill="#0D7A5F" text-anchor="middle">
+    <text x="728" y="276">收</text>
+    <text x="728" y="289">敛</text>
+    <text x="728" y="302">放</text>
+    <text x="728" y="315">行</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: PRICING RUN & OUTPUTS (x: 744..936, y: 54..524) ==================== -->
+  <rect x="744" y="54" width="192" height="470" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.4"/>
+  <path d="M749,54 H931 Q936,54 936,59 V80 H744 V59 Q744,54 749,54 Z" fill="#0D7A5F"/>
+  <text x="840" y="71" text-anchor="middle" class="zone-hd">定价运行与市场输出</text>
+
+  <!-- STAGE 5: Pricing Run -->
+  <g transform="translate(754, 94)">
+    <rect width="172" height="142" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/>
+    <rect width="172" height="24" rx="3" fill="#0D7A5F"/>
+    <text x="86" y="15.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">STAGE 5 · Pricing Run</text>
+    <text x="10" y="42" class="body-dk" fill="#0D7A5F">调度与定价分离机制</text>
+    <text x="10" y="57" class="body">1. 锁死不可定价机组出力：</text>
+    <text x="10" y="71" class="body">   开停机滑坡 · 达爬坡限</text>
+    <text x="10" y="85" class="body">   安全必开 P<tspan baseline-shift="sub" font-size="72%">min</tspan> · 固定出力</text>
+    <text x="10" y="101" class="body">2. 重跑纯净线性规划 LP</text>
+    <text x="10" y="116" class="body">3. 提取无扭曲拉格朗日对偶</text>
+    <text x="10" y="131" font-size="8.8" font-weight="700" fill="#0F294A">   系统能量 λ 与阻塞乘子 μ<tspan baseline-shift="sub" font-size="72%">l</tspan></text>
+  </g>
+
+  <!-- Split Arrows from Pricing Run to LMP & Uplift -->
+  <line x1="840" y1="236" x2="840" y2="262" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Output 1: LMP -->
+  <g transform="translate(754, 264)">
+    <rect width="172" height="110" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.5"/>
+    <rect width="172" height="22" rx="3" fill="#0F52BA"/>
+    <text x="86" y="14.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">输出 ① · 节点边际电价 LMP</text>
+    <text x="10" y="39" class="body-dk">LMP<tspan baseline-shift="sub" font-size="72%">i</tspan> = λ − ∑ μ<tspan baseline-shift="sub" font-size="72%">l</tspan>·PTDF<tspan baseline-shift="sub" font-size="72%">l,i</tspan></text>
+    <text x="10" y="55" class="body">• 96 / 288 点分时分节点价格</text>
+    <text x="10" y="69" class="body">• 发电按物理节点 LMP 结算</text>
+    <text x="10" y="83" class="body">• 经反向隔离发布至安全 III 区</text>
+    <text x="10" y="99" font-size="8.5" font-weight="700" fill="#0F52BA">同步下发 I 区 AGC 物理执行</text>
+  </g>
+
+  <line x1="840" y1="374" x2="840" y2="394" stroke="#C26D00" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+
+  <!-- Output 2: Uplift -->
+  <g transform="translate(754, 396)">
+    <rect width="172" height="116" rx="4" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.4"/>
+    <rect width="172" height="22" rx="3" fill="#C26D00"/>
+    <text x="86" y="14.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">输出 ② · 运行成本补偿 Uplift</text>
+    <text x="10" y="39" class="body-dk" fill="#C26D00">弥补 MILP 离散非凸性缺口</text>
+    <text x="10" y="55" class="body">• 边际机组 LMP 收不回启停费</text>
+    <text x="10" y="69" class="body">• P<tspan baseline-shift="sub" font-size="72%">min</tspan> 价外在运亏损需兜底</text>
+    <text x="10" y="84" class="body">• Make-Whole 成本补偿公式：</text>
+    <text x="10" y="99" font-size="8.4" font-weight="700" fill="#111111">max(0, 启动+空载+电能−收入)</text>
+  </g>
+
+  <!-- ==================== BOTTOM STRIP: 日前 vs 实时运行节奏区分 (y: 538..584) ==================== -->
+  <rect x="24" y="538" width="912" height="46" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1.1"/>
+  <rect x="34" y="546" width="430" height="30" rx="3" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1"/>
+  <text x="44" y="564.5" font-size="9.3" font-weight="600" fill="#0F52BA">D-1 日前市场：<tspan fill="#111111" font-weight="500">完整执行 SCUC → RUC → SCED → AC N-1 → Pricing（96 点全天出清）</tspan></text>
+
+  <rect x="476" y="546" width="450" height="30" rx="3" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1"/>
+  <text x="486" y="564.5" font-size="9.3" font-weight="600" fill="#0D7A5F">D 日实时市场：<tspan fill="#111111" font-weight="500">锁定在运机组组合，每 5–15 min 滚动执行 SCED + 定价 → 下发 AGC</tspan></text>
+</svg>
+</body>
+</html>

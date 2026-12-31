@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中长期与现货照付不议 + 偏差结算四场景收益拆解与 CfD 避险矩阵</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .t-title   { font-size: 16.5px; font-weight: 600; fill: #111111; letter-spacing: -0.2px; }
+  .t-formula { font-size: 10.5px; font-weight: 400; fill: #575B5F; }
+  .t-legend  { font-size: 10px; font-weight: 400; fill: #575B5F; }
+  .t-scn     { font-size: 12px; font-weight: 600; fill: #111111; }
+  .t-param   { font-size: 9.5px; font-weight: 400; fill: #575B5F; }
+  .t-axis    { font-size: 9.5px; font-weight: 400; fill: #575B5F; }
+  .t-val     { font-size: 10px; font-weight: 600; fill: #111111; }
+  .t-val-b   { font-size: 10px; font-weight: 600; fill: #0F52BA; }
+  .t-val-g   { font-size: 10px; font-weight: 600; fill: #0D7A5F; }
+  .t-val-r   { font-size: 10px; font-weight: 600; fill: #D9480F; }
+  .t-tot     { font-size: 11px; font-weight: 700; fill: #111111; }
+  .t-tot-r   { font-size: 11px; font-weight: 700; fill: #D9480F; }
+  .t-tot-g   { font-size: 11px; font-weight: 700; fill: #0D7A5F; }
+  .t-bar-x   { font-size: 9px; font-weight: 500; fill: #575B5F; }
+  .t-sec     { font-size: 11px; font-weight: 600; fill: #111111; }
+  .t-kpi     { font-size: 13.5px; font-weight: 700; fill: #111111; }
+  .t-kpi-u   { font-size: 9.5px; font-weight: 400; fill: #575B5F; }
+  .t-note    { font-size: 9.5px; font-weight: 400; fill: #575B5F; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 960 600" width="960" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Declarative heading -->
+  <text x="24" y="31" class="t-title">中长期与现货“照付不议 + 偏差结算”四场景收益拆解与 CfD 避险矩阵</text>
+
+  <!-- Inline legend (top-right, unboxed) -->
+  <g transform="translate(592, 27)">
+    <rect x="0" y="-8" width="9.5" height="8.5" fill="#0F52BA" rx="1"/>
+    <text x="13" y="0" class="t-legend">中长期锁定</text>
+    <rect x="74" y="-8" width="9.5" height="8.5" fill="#0D7A5F" rx="1"/>
+    <text x="87" y="0" class="t-legend">日前偏差</text>
+    <rect x="138" y="-8" width="9.5" height="8.5" fill="#D9480F" rx="1"/>
+    <text x="151" y="0" class="t-legend">实时买回</text>
+    <rect x="202" y="-8" width="9.5" height="8.5" fill="#111111" rx="1"/>
+    <text x="215" y="0" class="t-legend">实收总收入</text>
+  </g>
+
+  <!-- Formula equivalence strip (100 MW generator, 1-hour interval, P_ref = P_DA) -->
+  <text x="24" y="51" class="t-formula">
+    100 MW 机组单小时算例（P<tspan baseline-shift="sub" font-size="72%">ref</tspan> = P<tspan baseline-shift="sub" font-size="72%">DA</tspan>）：三部制 R = Q<tspan baseline-shift="sub" font-size="72%">C</tspan>·P<tspan baseline-shift="sub" font-size="72%">C</tspan> + (Q<tspan baseline-shift="sub" font-size="72%">DA</tspan> − Q<tspan baseline-shift="sub" font-size="72%">C</tspan>)·P<tspan baseline-shift="sub" font-size="72%">DA</tspan> + (Q<tspan baseline-shift="sub" font-size="72%">RT</tspan> − Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>)·P<tspan baseline-shift="sub" font-size="72%">RT</tspan>  ≡  CfD 归因 Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>·P<tspan baseline-shift="sub" font-size="72%">DA</tspan> + Q<tspan baseline-shift="sub" font-size="72%">C</tspan>·(P<tspan baseline-shift="sub" font-size="72%">C</tspan> − P<tspan baseline-shift="sub" font-size="72%">DA</tspan>) + (Q<tspan baseline-shift="sub" font-size="72%">RT</tspan> − Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>)·(P<tspan baseline-shift="sub" font-size="72%">RT</tspan> − P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)
+  </text>
+
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Column structure:
+       Y-axis label col: 24..72
+       4 equal scenario columns across 76..936 (width 215 each):
+       Col 1: 76..291  (cx = 183.5)
+       Col 2: 291..506 (cx = 398.5)
+       Col 3: 506..721 (cx = 613.5)
+       Col 4: 721..936 (cx = 828.5)
+  -->
+  <line x1="291" y1="68" x2="291" y2="584" stroke="#E4E8EC" stroke-width="1"/>
+  <line x1="506" y1="68" x2="506" y2="584" stroke="#E4E8EC" stroke-width="1"/>
+  <line x1="721" y1="68" x2="721" y2="584" stroke="#E4E8EC" stroke-width="1"/>
+
+  <!-- =========================================================================
+       SHARED UNIFORM Y-AXIS FOR ALL 4 WATERFALL CHARTS
+       Domain: 0 to 40,000 元 -> y(40,000) = 152, y(0) = 352  (50 px per 10,000 元, 0.005 px/元)
+       ========================================================================= -->
+  <g>
+    <text x="68" y="135" text-anchor="end" class="t-axis" style="font-weight:600;fill:#111111">收入（元）</text>
+
+    <line x1="76" y1="152" x2="936" y2="152" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="68" y="155" text-anchor="end" class="t-axis">40,000</text>
+
+    <line x1="76" y1="202" x2="936" y2="202" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="68" y="205" text-anchor="end" class="t-axis">30,000</text>
+
+    <line x1="76" y1="252" x2="936" y2="252" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="68" y="255" text-anchor="end" class="t-axis">20,000</text>
+
+    <line x1="76" y1="302" x2="936" y2="302" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="68" y="305" text-anchor="end" class="t-axis">10,000</text>
+
+    <line x1="76" y1="352" x2="936" y2="352" stroke="#111111" stroke-width="1"/>
+    <text x="68" y="355" text-anchor="end" class="t-axis" style="fill:#111111;font-weight:600">0</text>
+  </g>
+
+  <!-- Horizontal divider between Waterfall and Lower CfD Matrix -->
+  <line x1="24" y1="386" x2="936" y2="386" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Left row labels for Lower CfD Matrix -->
+  <g>
+    <text x="24" y="410" class="t-sec">度电均价</text>
+    <text x="24" y="423" class="t-axis">元/MWh</text>
+
+    <line x1="24" y1="454" x2="936" y2="454" stroke="#ECEFF2" stroke-width="1"/>
+
+    <text x="24" y="476" class="t-sec">CfD 归因</text>
+    <text x="24" y="489" class="t-axis">等价双杠杆</text>
+    <text x="24" y="501" class="t-axis">校验闭合</text>
+  </g>
+
+  <!-- =========================================================================
+       SCENARIO 1: 80% LOCK-IN VS SPOT CRASH (Col 1: x = 76..291)
+       Q_C=80@400 (+32,000), Q_DA=90@120 (+1,200), Q_RT=90@100 (0) -> R=33,200 (368.89 元/MWh)
+       4 bar slots in col (width 30 each, centers: 112, 160, 208, 256):
+       y(+32,000) = 192; y(+33,200) = 186
+       ========================================================================= -->
+  <g id="scn-1">
+    <text x="90" y="84" class="t-scn">① 80% 锁仓遇现货暴跌</text>
+    <text x="90" y="99" class="t-param">合约 80@400 · 日前 90@120 · 实时 90@100</text>
+    <text x="90" y="113" class="t-param" style="fill:#0F52BA;font-weight:500">高比例分时锁仓 · 完美对冲暴跌</text>
+
+    <!-- Bar 1: 中长期 +32,000 (y=192..352, h=160) -->
+    <rect x="97" y="192" width="30" height="160" fill="#0F52BA" rx="1"/>
+    <text x="112" y="186" text-anchor="middle" class="t-val-b">+32,000</text>
+    <line x1="127" y1="192" x2="145" y2="192" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 2: 日前偏差 +1,200 (y=186..192, h=6) -->
+    <rect x="145" y="186" width="30" height="6" fill="#0D7A5F" rx="0.5"/>
+    <text x="160" y="180" text-anchor="middle" class="t-val-g">+1,200</text>
+    <line x1="175" y1="186" x2="193" y2="186" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 3: 实时偏差 0 (marker at y=186) -->
+    <line x1="193" y1="186" x2="223" y2="186" stroke="#575B5F" stroke-width="1.5"/>
+    <text x="208" y="179" text-anchor="middle" class="t-axis">0</text>
+    <line x1="223" y1="186" x2="241" y2="186" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 4: 实收总收入 33,200 (y=186..352, h=166) -->
+    <rect x="241" y="186" width="30" height="166" fill="#111111" rx="1"/>
+    <text x="256" y="179" text-anchor="middle" class="t-tot">33,200</text>
+
+    <!-- X-axis bar labels -->
+    <text x="112" y="368" text-anchor="middle" class="t-bar-x">中长期</text>
+    <text x="160" y="368" text-anchor="middle" class="t-bar-x">日前偏</text>
+    <text x="208" y="368" text-anchor="middle" class="t-bar-x">实时偏</text>
+    <text x="256" y="368" text-anchor="middle" class="t-bar-x" style="fill:#111111;font-weight:600">实收</text>
+
+    <!-- Lower KPI: Avg price 368.89 元/MWh (scale 0..500 -> max bar width 180px -> 132.8px) -->
+    <text x="90" y="414" class="t-kpi" style="fill:#0F52BA">368.89 <tspan class="t-kpi-u">元/MWh</tspan></text>
+    <rect x="90" y="424" width="180" height="6" fill="#ECEFF2" rx="1"/>
+    <rect x="90" y="424" width="133" height="6" fill="#0F52BA" rx="1"/>
+    <text x="90" y="444" class="t-note">现货跌至 100–120 元，稳守盈利线</text>
+
+    <!-- Lower CfD 2-Lever Attribution (aligned baseline at x=184, ±25,000 track 99..269) -->
+    <g transform="translate(0, 476)">
+      <text x="90" y="0" class="t-note">实发按日前 Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>·P<tspan baseline-shift="sub" font-size="72%">DA</tspan></text>
+      <text x="276" y="0" text-anchor="end" class="t-val">+10,800 元</text>
+
+      <text x="90" y="24" class="t-note">杠杆 1 · 中长期 CfD</text>
+      <text x="276" y="24" text-anchor="end" class="t-val-g">+22,400 元</text>
+      <rect x="99" y="32.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <rect x="184" y="32.5" width="76" height="5" fill="#0D7A5F" rx="0.5"/>
+      <line x1="184" y1="30.5" x2="184" y2="39.5" stroke="#111111" stroke-width="1"/>
+
+      <text x="90" y="54" class="t-note">杠杆 2 · 偏差×价差</text>
+      <text x="276" y="54" text-anchor="end" class="t-axis">0 元</text>
+      <rect x="99" y="62.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <line x1="184" y1="60.5" x2="184" y2="69.5" stroke="#111111" stroke-width="1"/>
+      <circle cx="184" cy="65" r="2.2" fill="#575B5F"/>
+
+      <line x1="90" y1="80" x2="276" y2="80" stroke="#E4E8EC" stroke-width="1"/>
+      <text x="90" y="96" class="t-note" style="fill:#111111;font-weight:600">归因合计 = 33,200 元</text>
+    </g>
+  </g>
+
+  <!-- =========================================================================
+       SCENARIO 2: 20% UNHEDGED VS SPOT CRASH (Col 2: x = 291..506)
+       Q_C=20@400 (+8,000), Q_DA=90@120 (+8,400), Q_RT=90@100 (0) -> R=16,400 (182.22 元/MWh)
+       Centers: 327, 375, 423, 471
+       y(+8,000) = 312; y(+16,400) = 270
+       ========================================================================= -->
+  <g id="scn-2">
+    <text x="305" y="84" class="t-scn">② 20% 裸奔遇现货暴跌</text>
+    <text x="305" y="99" class="t-param">合约 20@400 · 日前 90@120 · 实时 90@100</text>
+    <text x="305" y="113" class="t-param">同发 90 MWh · 敞口暴露少赚 16,800 元</text>
+
+    <!-- Bar 1: 中长期 +8,000 (y=312..352, h=40) -->
+    <rect x="312" y="312" width="30" height="40" fill="#0F52BA" rx="1"/>
+    <text x="327" y="306" text-anchor="middle" class="t-val-b">+8,000</text>
+    <line x1="342" y1="312" x2="360" y2="312" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 2: 日前偏差 +8,400 (y=270..312, h=42) -->
+    <rect x="360" y="270" width="30" height="42" fill="#0D7A5F" rx="1"/>
+    <text x="375" y="264" text-anchor="middle" class="t-val-g">+8,400</text>
+    <line x1="390" y1="270" x2="408" y2="270" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 3: 实时偏差 0 -->
+    <line x1="408" y1="270" x2="438" y2="270" stroke="#575B5F" stroke-width="1.5"/>
+    <text x="423" y="263" text-anchor="middle" class="t-axis">0</text>
+    <line x1="438" y1="270" x2="456" y2="270" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 4: 实收总收入 16,400 (y=270..352, h=82) -->
+    <rect x="456" y="270" width="30" height="82" fill="#111111" rx="1"/>
+    <text x="471" y="263" text-anchor="middle" class="t-tot">16,400</text>
+
+    <!-- X-axis bar labels -->
+    <text x="327" y="368" text-anchor="middle" class="t-bar-x">中长期</text>
+    <text x="375" y="368" text-anchor="middle" class="t-bar-x">日前偏</text>
+    <text x="423" y="368" text-anchor="middle" class="t-bar-x">实时偏</text>
+    <text x="471" y="368" text-anchor="middle" class="t-bar-x" style="fill:#111111;font-weight:600">实收</text>
+
+    <!-- Lower KPI: Avg price 182.22 元/MWh (bar = 65.6px of 180px) -->
+    <text x="305" y="414" class="t-kpi">182.22 <tspan class="t-kpi-u">元/MWh</tspan></text>
+    <rect x="305" y="424" width="180" height="6" fill="#ECEFF2" rx="1"/>
+    <rect x="305" y="424" width="66" height="6" fill="#575B5F" rx="1"/>
+    <text x="305" y="444" class="t-note">少锁 60 MWh，度电均价近腰斩</text>
+
+    <!-- Lower CfD Attribution -->
+    <g transform="translate(0, 476)">
+      <text x="305" y="0" class="t-note">实发按日前 Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>·P<tspan baseline-shift="sub" font-size="72%">DA</tspan></text>
+      <text x="491" y="0" text-anchor="end" class="t-val">+10,800 元</text>
+
+      <text x="305" y="24" class="t-note">杠杆 1 · 中长期 CfD</text>
+      <text x="491" y="24" text-anchor="end" class="t-val-g">+5,600 元</text>
+      <rect x="314" y="32.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <rect x="399" y="32.5" width="19" height="5" fill="#0D7A5F" rx="0.5"/>
+      <line x1="399" y1="30.5" x2="399" y2="39.5" stroke="#111111" stroke-width="1"/>
+
+      <text x="305" y="54" class="t-note">杠杆 2 · 偏差×价差</text>
+      <text x="491" y="54" text-anchor="end" class="t-axis">0 元</text>
+      <rect x="314" y="62.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <line x1="399" y1="60.5" x2="399" y2="69.5" stroke="#111111" stroke-width="1"/>
+      <circle cx="399" cy="65" r="2.2" fill="#575B5F"/>
+
+      <line x1="305" y1="80" x2="491" y2="80" stroke="#E4E8EC" stroke-width="1"/>
+      <text x="305" y="96" class="t-note" style="fill:#111111;font-weight:600">归因合计 = 16,400 元</text>
+    </g>
+  </g>
+
+  <!-- =========================================================================
+       SCENARIO 3: DA OVER-BID / RT BUYBACK TRAP (Col 3: x = 506..721)
+       Q_C=60@380 (+22,800), Q_DA=80@260 (+5,200), Q_RT=50@900 (-27,000) -> R=1,000 (20.00 元/MWh)
+       Centers: 542, 590, 638, 686
+       y(+22,800) = 238; y(+28,000) = 212; y(+1,000) = 347
+       ========================================================================= -->
+  <g id="scn-3">
+    <text x="520" y="84" class="t-scn" style="fill:#D9480F">③ 日前虚高被实时高价买回</text>
+    <text x="520" y="99" class="t-param">合约 60@380 · 日前 80@260 · 实时 50@900</text>
+    <text x="520" y="113" class="t-param" style="fill:#D9480F;font-weight:500">欠发 30 MWh 按 900 元买回 · 实收骤缩</text>
+
+    <!-- Bar 1: 中长期 +22,800 (y=238..352, h=114) -->
+    <rect x="527" y="238" width="30" height="114" fill="#0F52BA" rx="1"/>
+    <text x="542" y="232" text-anchor="middle" class="t-val-b">+22,800</text>
+    <line x1="557" y1="238" x2="575" y2="238" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 2: 日前偏差 +5,200 (y=212..238, h=26) -->
+    <rect x="575" y="212" width="30" height="26" fill="#0D7A5F" rx="1"/>
+    <text x="590" y="206" text-anchor="middle" class="t-val-g">+5,200</text>
+    <line x1="605" y1="212" x2="623" y2="212" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 3: 实时偏差 -27,000 (y=212..347, h=135) -->
+    <rect x="623" y="212" width="30" height="135" fill="#D9480F" rx="1"/>
+    <text x="638" y="206" text-anchor="middle" class="t-val-r">−27,000</text>
+    <line x1="653" y1="347" x2="671" y2="347" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 4: 实收总收入 1,000 (y=347..352, h=5) -->
+    <rect x="671" y="347" width="30" height="5" fill="#D9480F" rx="0.5"/>
+    <text x="686" y="340" text-anchor="middle" class="t-tot-r">1,000</text>
+
+    <!-- X-axis bar labels -->
+    <text x="542" y="368" text-anchor="middle" class="t-bar-x">中长期</text>
+    <text x="590" y="368" text-anchor="middle" class="t-bar-x">日前偏</text>
+    <text x="638" y="368" text-anchor="middle" class="t-bar-x" style="fill:#D9480F">实时偏</text>
+    <text x="686" y="368" text-anchor="middle" class="t-bar-x" style="fill:#D9480F;font-weight:600">实收</text>
+
+    <!-- Lower KPI: Avg price 20.00 元/MWh (bar = 7.2px of 180px) -->
+    <text x="520" y="414" class="t-kpi" style="fill:#D9480F">20.00 <tspan class="t-kpi-u">元/MWh</tspan></text>
+    <rect x="520" y="424" width="180" height="6" fill="#ECEFF2" rx="1"/>
+    <rect x="520" y="424" width="7.2" height="6" fill="#D9480F" rx="1"/>
+    <text x="520" y="444" class="t-note" style="fill:#D9480F">50 MWh 仅落袋 2 分/度（踩雷）</text>
+
+    <!-- Lower CfD Attribution -->
+    <g transform="translate(0, 476)">
+      <text x="520" y="0" class="t-note">实发按日前 Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>·P<tspan baseline-shift="sub" font-size="72%">DA</tspan></text>
+      <text x="706" y="0" text-anchor="end" class="t-val">+13,000 元</text>
+
+      <text x="520" y="24" class="t-note">杠杆 1 · 中长期 CfD</text>
+      <text x="706" y="24" text-anchor="end" class="t-val-g">+7,200 元</text>
+      <rect x="529" y="32.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <rect x="614" y="32.5" width="24.5" height="5" fill="#0D7A5F" rx="0.5"/>
+      <line x1="614" y1="30.5" x2="614" y2="39.5" stroke="#111111" stroke-width="1"/>
+
+      <text x="520" y="54" class="t-note">杠杆 2 · 偏差×价差</text>
+      <text x="706" y="54" text-anchor="end" class="t-val-r">−19,200 元</text>
+      <rect x="529" y="62.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <rect x="549" y="62.5" width="65" height="5" fill="#D9480F" rx="0.5"/>
+      <line x1="614" y1="60.5" x2="614" y2="69.5" stroke="#111111" stroke-width="1"/>
+
+      <line x1="520" y1="80" x2="706" y2="80" stroke="#E4E8EC" stroke-width="1"/>
+      <text x="520" y="96" class="t-note" style="fill:#D9480F;font-weight:600">归因合计 = 1,000 元</text>
+    </g>
+  </g>
+
+  <!-- =========================================================================
+       SCENARIO 4: SPREAD FORECAST ARBITRAGE ALPHA (Col 4: x = 721..936)
+       Q_C=60@380 (+22,800), Q_DA=95@480 (+16,800), Q_RT=75@220 (-4,400) -> R=35,200 (469.33 元/MWh)
+       Centers: 757, 805, 853, 901
+       y(+22,800) = 238; y(+39,600) = 154; y(+35,200) = 176
+       ========================================================================= -->
+  <g id="scn-4">
+    <text x="735" y="84" class="t-scn" style="fill:#0D7A5F">④ 精准预判价差主动套利</text>
+    <text x="735" y="99" class="t-param">合约 60@380 · 日前 95@480 · 实时 75@220</text>
+    <text x="735" y="113" class="t-param" style="fill:#0D7A5F;font-weight:500">预判 P<tspan baseline-shift="sub" font-size="72%">DA</tspan> &gt; P<tspan baseline-shift="sub" font-size="72%">RT</tspan> · 策略多报 20 MWh</text>
+
+    <!-- Bar 1: 中长期 +22,800 (y=238..352, h=114) -->
+    <rect x="742" y="238" width="30" height="114" fill="#0F52BA" rx="1"/>
+    <text x="757" y="232" text-anchor="middle" class="t-val-b">+22,800</text>
+    <line x1="772" y1="238" x2="790" y2="238" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 2: 日前偏差 +16,800 (y=154..238, h=84) -->
+    <rect x="790" y="154" width="30" height="84" fill="#0D7A5F" rx="1"/>
+    <text x="805" y="148" text-anchor="middle" class="t-val-g">+16,800</text>
+    <line x1="820" y1="154" x2="838" y2="154" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 3: 实时偏差 -4,400 (y=154..176, h=22) -->
+    <rect x="838" y="154" width="30" height="22" fill="#D9480F" rx="1"/>
+    <text x="853" y="148" text-anchor="middle" class="t-val-r">−4,400</text>
+    <line x1="868" y1="176" x2="886" y2="176" stroke="#9AA2AB" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Bar 4: 实收总收入 35,200 (y=176..352, h=176) -->
+    <rect x="886" y="176" width="30" height="176" fill="#111111" rx="1"/>
+    <text x="901" y="170" text-anchor="middle" class="t-tot-g">35,200</text>
+
+    <!-- X-axis bar labels -->
+    <text x="757" y="368" text-anchor="middle" class="t-bar-x">中长期</text>
+    <text x="805" y="368" text-anchor="middle" class="t-bar-x">日前偏</text>
+    <text x="853" y="368" text-anchor="middle" class="t-bar-x">实时偏</text>
+    <text x="901" y="368" text-anchor="middle" class="t-bar-x" style="fill:#111111;font-weight:600">实收</text>
+
+    <!-- Lower KPI: Avg price 469.33 元/MWh (bar = 169px of 180px) -->
+    <text x="735" y="414" class="t-kpi" style="fill:#0D7A5F">469.33 <tspan class="t-kpi-u">元/MWh</tspan></text>
+    <rect x="735" y="424" width="180" height="6" fill="#ECEFF2" rx="1"/>
+    <rect x="735" y="424" width="169" height="6" fill="#0D7A5F" rx="1"/>
+    <text x="735" y="444" class="t-note">斩获 +5,200 元 Alpha（须守偏差红线）</text>
+
+    <!-- Lower CfD Attribution -->
+    <g transform="translate(0, 476)">
+      <text x="735" y="0" class="t-note">实发按日前 Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>·P<tspan baseline-shift="sub" font-size="72%">DA</tspan></text>
+      <text x="921" y="0" text-anchor="end" class="t-val">+36,000 元</text>
+
+      <text x="735" y="24" class="t-note">杠杆 1 · 中长期 CfD</text>
+      <text x="921" y="24" text-anchor="end" class="t-val-r">−6,000 元</text>
+      <rect x="744" y="32.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <rect x="808.6" y="32.5" width="20.4" height="5" fill="#D9480F" rx="0.5"/>
+      <line x1="829" y1="30.5" x2="829" y2="39.5" stroke="#111111" stroke-width="1"/>
+
+      <text x="735" y="54" class="t-note">杠杆 2 · 偏差×价差</text>
+      <text x="921" y="54" text-anchor="end" class="t-val-g">+5,200 元</text>
+      <rect x="744" y="62.5" width="170" height="5" fill="#F1F3F5" rx="0.5"/>
+      <rect x="829" y="62.5" width="17.7" height="5" fill="#0D7A5F" rx="0.5"/>
+      <line x1="829" y1="60.5" x2="829" y2="69.5" stroke="#111111" stroke-width="1"/>
+
+      <line x1="735" y1="80" x2="921" y2="80" stroke="#E4E8EC" stroke-width="1"/>
+      <text x="735" y="96" class="t-note" style="fill:#0D7A5F;font-weight:600">归因合计 = 35,200 元</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

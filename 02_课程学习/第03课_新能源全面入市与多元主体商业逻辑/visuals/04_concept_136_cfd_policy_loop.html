@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>136 号文“全面入市 + 可持续发展机制差价”制度闭环框架图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9px; font-weight: 500; fill: #575B5F; }
+  .lane-lbl { font-size: 9.8px; font-weight: 700; fill: #FFFFFF; }
+  .card-hd { font-size: 10.2px; font-weight: 700; fill: #111111; }
+  .body { font-size: 8.5px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 8.6px; font-weight: 600; fill: #1F2328; }
+  .formula { font-size: 10.6px; font-weight: 700; fill: #0F294A; }
+  .edge { font-size: 8.3px; font-weight: 600; }
+  .pill { font-size: 8.2px; font-weight: 700; }
+  .sub { font-size: 72%; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 3.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="24" y="29" class="title">136 号文“全面入市 + 可持续发展机制差价”制度闭环框架图</text>
+  <g transform="translate(556, 26)">
+    <rect x="0" y="-7" width="9" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="13" y="0" class="legend">场内物理交易</text>
+    <rect x="82" y="-7" width="9" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="95" y="0" class="legend">双向差价 CfD</text>
+    <rect x="168" y="-7" width="9" height="7.5" rx="1.5" fill="#D9480F"/>
+    <text x="181" y="0" class="legend">绿证红线分流</text>
+    <line x1="252" y1="-3" x2="270" y2="-3" stroke="#C26D00" stroke-width="1.6" stroke-dasharray="3.5,2"/>
+    <text x="275" y="0" class="legend">交易 Alpha 反馈</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== BAND 1: 2025.6.1 CUTOFF (y:52..156) ==================== -->
+  <rect x="24" y="52" width="874" height="104" rx="5" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1.1"/>
+  <path d="M29,52 H52 V156 H29 Q24,156 24,151 V57 Q24,52 29,52 Z" fill="#0F294A"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="75">①</text>
+    <text x="38" y="92">新</text>
+    <text x="38" y="106">老</text>
+    <text x="38" y="120">划</text>
+    <text x="38" y="134">断</text>
+  </g>
+
+  <!-- Stock Projects Card (x: 62..452, w=390) -->
+  <g transform="translate(62, 60)">
+    <rect width="390" height="88" rx="4" fill="#FFFFFF" stroke="#C2CEDB" stroke-width="1.2"/>
+    <rect width="4" height="88" rx="2" fill="#0F294A"/>
+    <g transform="translate(12, 10)" stroke="#0F294A" stroke-width="1.4" fill="none">
+      <path d="M8,1.5 L14,4 V8.5 C14,12 11.2,14.5 8,15.5 C4.8,14.5 2,12 2,8.5 V4 Z"/>
+      <polyline points="5.2,8.5 7.2,10.5 11.2,6.5"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F294A">存量项目（2025 年 6 月 1 日前投产）</text>
+    <rect x="292" y="8" width="88" height="16" rx="3" fill="#EDF2F7"/>
+    <text x="336" y="19" text-anchor="middle" class="pill" fill="#0F294A">存量平稳衔接</text>
+    <text x="13" y="40" class="body">• <tspan class="body-dk">机制电量</tspan>：衔接原保障收购电量，每年自定比例（不得高于上年）</text>
+    <text x="13" y="56" class="body">• <tspan class="body-dk">机制电价</tspan>：按现行政策执行，<tspan class="body-dk">不高于当地煤电基准价</tspan>（鲁0.395/粤0.453）</text>
+    <text x="13" y="72" class="body">• <tspan class="body-dk">执行期限</tspan>：延续原保障期限（投产满 20 年或合理利用小时较早者）</text>
+  </g>
+
+  <!-- Incremental Projects Card (x: 498..888, w=390) -->
+  <g transform="translate(498, 60)">
+    <rect width="390" height="88" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1.2"/>
+    <rect width="4" height="88" rx="2" fill="#0F52BA"/>
+    <g transform="translate(12, 10)" stroke="#0F52BA" stroke-width="1.4" fill="none">
+      <rect x="2" y="9" width="3" height="5.5"/>
+      <rect x="6.5" y="5.5" width="3" height="9"/>
+      <rect x="11" y="2" width="3" height="12.5"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F52BA">增量项目（2025 年 6 月 1 日起投产）</text>
+    <rect x="282" y="8" width="98" height="16" rx="3" fill="#FFF1EC"/>
+    <text x="331" y="19" text-anchor="middle" class="pill" fill="#D9480F">取消强制配储前置</text>
+    <text x="13" y="40" class="body">• <tspan class="body-dk">年度竞价</tspan>：消纳权重定盘，报价由低到高排序、<tspan class="body-dk">边际出清定机制电价</tspan></text>
+    <text x="13" y="56" class="body">• <tspan class="body-dk">回收期限</tspan>：按同类回收期确定（10–14 年）；自愿退出后<tspan class="body-dk">永不再纳入</tspan></text>
+    <text x="13" y="72" class="body">• <tspan class="body-dk">首轮分化</tspan>：2025 广东光 0.360 / 山东光 0.225 / 蒙西增量 0 机制纯现货</text>
+  </g>
+
+  <!-- Cutoff Divider Pill drawn ON TOP centered cleanly in the 46px gutter (452..498) -->
+  <line x1="475" y1="60" x2="475" y2="148" stroke="#C5CBD3" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="456" y="94" width="38" height="20" rx="10" fill="#0F294A"/>
+  <text x="475" y="107" text-anchor="middle" class="pill" fill="#FFFFFF" style="font-size:7.6px;">25.6.1</text>
+
+  <!-- Corridor 1 -> 2 Arrows -->
+  <line x1="257" y1="156" x2="257" y2="177" stroke="#0F294A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+  <text x="265" y="170" class="edge halo" fill="#0F294A">全量上网电量 Q<tspan baseline-shift="sub" class="sub">act</tspan> 入市</text>
+  <line x1="693" y1="156" x2="693" y2="177" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <text x="701" y="170" class="edge halo" fill="#0F52BA">锁定机制参数（Q<tspan baseline-shift="sub" class="sub">mech</tspan>, P<tspan baseline-shift="sub" class="sub">mech</tspan>）</text>
+
+  <!-- ==================== BAND 2: IN-MARKET PHYSICAL TRADING (y:180..294) ==================== -->
+  <rect x="24" y="180" width="874" height="114" rx="5" fill="#F7F8FA" stroke="#B6D1F7" stroke-width="1.2"/>
+  <path d="M29,180 H52 V294 H29 Q24,294 24,289 V185 Q24,180 29,180 Z" fill="#0F52BA"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="206">②</text>
+    <text x="38" y="223">场</text>
+    <text x="38" y="237">内</text>
+    <text x="38" y="251">交</text>
+    <text x="38" y="265">易</text>
+  </g>
+
+  <g transform="translate(62, 189)">
+    <rect width="244" height="96" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1.2"/>
+    <g transform="translate(11, 10)" stroke="#0F52BA" stroke-width="1.35" fill="none">
+      <rect x="2" y="3" width="12" height="11" rx="1.5"/>
+      <line x1="2" y1="6.5" x2="14" y2="6.5"/>
+      <line x1="5.5" y1="1.5" x2="5.5" y2="4"/>
+      <line x1="10.5" y1="1.5" x2="10.5" y2="4"/>
+    </g>
+    <text x="31" y="21" class="card-hd" fill="#0F52BA">中长期与多年期 PPA</text>
+    <text x="12" y="40" class="body">• 缩短周期至<tspan class="body-dk">周 / 多日 / 逐日</tspan>开市</text>
+    <text x="12" y="56" class="body">• 鼓励与负荷签多年期绿电 PPA</text>
+    <text x="12" y="72" class="body">• 绿电省内不单独集中竞价撮合</text>
+    <text x="12" y="87" class="body-dk" fill="#0F52BA">平滑波动，锁定基础电量收益</text>
+  </g>
+
+  <line x1="306" y1="237" x2="326" y2="237" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <g transform="translate(329, 189)">
+    <rect width="286" height="96" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.35"/>
+    <g transform="translate(11, 10)" stroke="#0F52BA" stroke-width="1.4" fill="none">
+      <polyline points="1.5,12 5,8.5 8,10.5 11.5,4 14.5,6.5"/>
+      <line x1="1.5" y1="14" x2="14.5" y2="14"/>
+    </g>
+    <text x="31" y="21" class="card-hd" fill="#0F52BA">全电量现货市场出清（真实价格信号）</text>
+    <text x="12" y="40" class="body">• 可<tspan class="body-dk">报量报价</tspan>或作为价格接受者参与实时/日前</text>
+    <text x="12" y="56" class="body">• <tspan class="body-dk" fill="#D9480F">放宽限价</tspan>：上限对标尖峰 · 下限纳场外收益容负价</text>
+    <text x="12" y="72" class="body">• <tspan class="body-dk" fill="#0D7A5F">经济弃电免考</tspan>：因报价未上网不计入利用率考核</text>
+    <text x="12" y="87" class="body-dk" fill="#0F294A">节点电价 LMP 真实反映午间光伏自噬与阻塞</text>
+  </g>
+
+  <line x1="615" y1="237" x2="635" y2="237" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <g transform="translate(638, 189)">
+    <rect width="250" height="96" rx="4" fill="#EDF4FF" stroke="#0F52BA" stroke-width="1.2"/>
+    <g transform="translate(11, 10)" stroke="#0F294A" stroke-width="1.4" fill="none">
+      <circle cx="8" cy="8" r="6"/>
+      <polyline points="8,4.5 8,8 10.5,9.5"/>
+    </g>
+    <text x="31" y="21" class="card-hd" fill="#0F294A">场内物理结算与参考均价输出</text>
+    <rect x="10" y="30" width="230" height="24" rx="3" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="125" y="45" text-anchor="middle" class="body-dk" fill="#0F52BA">① 物理收入 = Q<tspan baseline-shift="sub" class="sub">act</tspan> · P<tspan baseline-shift="sub" class="sub">station</tspan><tspan baseline-shift="super" class="sub">spot</tspan></text>
+    <rect x="10" y="60" width="230" height="27" rx="3" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="125" y="72" text-anchor="middle" class="body-dk" fill="#0D7A5F">② 参考价 P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan> = 全省同类实时均价</text>
+    <text x="125" y="83" text-anchor="middle" class="body" style="font-size:7.6px;">（现货未连续地区取中长期同类加权均价）</text>
+  </g>
+
+  <!-- Corridor 2 -> 3 Arrows -->
+  <line x1="348" y1="294" x2="348" y2="317" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="356" y="309" class="edge halo" fill="#0D7A5F">传递月度上网量 Q<tspan baseline-shift="sub" class="sub">act</tspan> 与同类参考均价 P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan></text>
+  <line x1="766" y1="294" x2="766" y2="317" stroke="#D9480F" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <text x="774" y="309" class="edge halo" fill="#D9480F">电量与绿证切分</text>
+
+  <!-- ==================== BAND 3: OUT-OF-MARKET CfD & GEC GATE (y:320..448) ==================== -->
+  <rect x="24" y="320" width="874" height="128" rx="5" fill="#F7F8FA" stroke="#B9E0D2" stroke-width="1.2"/>
+  <path d="M29,320 H52 V448 H29 Q24,448 24,443 V325 Q24,320 29,320 Z" fill="#0D7A5F"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="352">③</text>
+    <text x="38" y="369">场</text>
+    <text x="38" y="383">外</text>
+    <text x="38" y="397">差</text>
+    <text x="38" y="411">价</text>
+  </g>
+
+  <g transform="translate(62, 329)">
+    <rect width="566" height="110" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.35"/>
+    <g transform="translate(12, 10)" stroke="#0D7A5F" stroke-width="1.4" fill="none">
+      <line x1="2" y1="8" x2="14" y2="8"/>
+      <polyline points="5,4.5 2,8 5,11.5"/>
+      <polyline points="11,4.5 14,8 11,11.5"/>
+    </g>
+    <text x="33" y="21" class="card-hd" fill="#0D7A5F">电网企业月度可持续发展双向差价结算引擎（多退少补 · 类比 Two-Sided CfD）</text>
+
+    <rect x="12" y="29" width="542" height="27" rx="3.5" fill="#EDF9F4" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="283" y="46.5" text-anchor="middle" class="formula">R<tspan baseline-shift="sub" class="sub">总</tspan> = Q<tspan baseline-shift="sub" class="sub">act</tspan> · P<tspan baseline-shift="sub" class="sub">station</tspan><tspan baseline-shift="super" class="sub">spot</tspan> + min(Q<tspan baseline-shift="sub" class="sub">act</tspan>, Q<tspan baseline-shift="sub" class="sub">mech</tspan>) · (P<tspan baseline-shift="sub" class="sub">mech</tspan> − P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan>)</text>
+
+    <rect x="12" y="63" width="265" height="39" rx="3" fill="#EDF4FF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="22" y="77" class="body-dk" fill="#0F52BA">情形 A · P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan> &lt; P<tspan baseline-shift="sub" class="sub">mech</tspan>（市场低价/负价）</text>
+    <text x="22" y="92" class="body">→ 电网按差额<tspan class="body-dk" fill="#0F52BA">向电站补差托底</tspan>，对冲光伏自噬风险</text>
+
+    <rect x="289" y="63" width="265" height="39" rx="3" fill="#FFF7EB" stroke="#F0D09A" stroke-width="1"/>
+    <text x="299" y="77" class="body-dk" fill="#C26D00">情形 B · P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan> &gt; P<tspan baseline-shift="sub" class="sub">mech</tspan>（市场高价）</text>
+    <text x="299" y="92" class="body">→ 电网将<tspan class="body-dk" fill="#C26D00">超额差价扣回</tspan>，防暴利并反哺工商业用户</text>
+  </g>
+
+  <g transform="translate(644, 329)">
+    <rect width="244" height="110" rx="4" fill="#FFFFFF" stroke="#E9B9A6" stroke-width="1.3"/>
+    <rect width="4" height="110" rx="2" fill="#D9480F"/>
+    <g transform="translate(13, 10)" stroke="#D9480F" stroke-width="1.4" fill="none">
+      <circle cx="8" cy="8" r="6"/>
+      <line x1="4" y1="12" x2="12" y2="4"/>
+    </g>
+    <text x="33" y="21" class="card-hd" fill="#D9480F">绿证收益防重复分流闸门</text>
+
+    <rect x="12" y="30" width="222" height="34" rx="3" fill="#FFF1EC" stroke="#F0C6B8" stroke-width="1"/>
+    <text x="20" y="44" class="body-dk" fill="#D9480F">机制内电量 Q<tspan baseline-shift="sub" class="sub">mech</tspan></text>
+    <text x="20" y="57" class="body">不重复获得绿证收益（严禁双重套利）</text>
+
+    <rect x="12" y="70" width="222" height="32" rx="3" fill="#EDF9F4" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="20" y="84" class="body-dk" fill="#0D7A5F">机制外市场化电量</text>
+    <text x="20" y="96" class="body">独立交易绿证/绿电（电能+环境分列）</text>
+  </g>
+
+  <!-- Corridor 3 -> 4 Arrows -->
+  <line x1="257" y1="448" x2="257" y2="471" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="265" y="463" class="edge halo" fill="#0D7A5F">差价资金单列归集疏导</text>
+  <line x1="693" y1="448" x2="693" y2="471" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="701" y="463" class="edge halo" fill="#C26D00">站内与同类均价基差留存</text>
+
+  <!-- ==================== BAND 4: COST RECOVERY & ALPHA LOOP (y:474..582) ==================== -->
+  <rect x="24" y="474" width="874" height="108" rx="5" fill="#F7F8FA" stroke="#F0D09A" stroke-width="1.2"/>
+  <path d="M29,474 H52 V582 H29 Q24,582 24,577 V479 Q24,474 29,474 Z" fill="#C26D00"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="502">④</text>
+    <text x="38" y="519">疏</text>
+    <text x="38" y="533">导</text>
+    <text x="38" y="547">闭</text>
+    <text x="38" y="561">环</text>
+  </g>
+
+  <g transform="translate(62, 483)">
+    <rect width="404" height="90" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.2"/>
+    <rect width="4" height="90" rx="2" fill="#0D7A5F"/>
+    <g transform="translate(13, 10)" stroke="#0D7A5F" stroke-width="1.4" fill="none">
+      <circle cx="6" cy="5.5" r="2.5"/>
+      <path d="M2,13 C2,10.5 4,9.5 6,9.5 C8,9.5 10,10.5 10,13"/>
+      <circle cx="11.5" cy="6.5" r="2"/>
+      <path d="M10.5,10 C12.5,10 14,11 14,13"/>
+    </g>
+    <text x="34" y="21" class="card-hd" fill="#0D7A5F">系统运行费用池（工商业用户公平分摊/分享）</text>
+    <text x="14" y="40" class="body">• 双向差价结算资金单独归集、按月纳入当地<tspan class="body-dk">系统运行费用</tspan></text>
+    <text x="14" y="56" class="body">• 由全体工商业用户按月度用电量比例分摊（补差）或分享（扣回）</text>
+    <text x="14" y="73" class="body">• <tspan class="body-dk" fill="#0D7A5F">场内发现真实价格信号 + 场外平滑周期风险</tspan>，零扭曲调度出清</text>
+  </g>
+
+  <g transform="translate(482, 483)">
+    <rect width="406" height="90" rx="4" fill="#FFFBF3" stroke="#C26D00" stroke-width="1.35"/>
+    <rect width="4" height="90" rx="2" fill="#C26D00"/>
+    <g transform="translate(13, 10)" stroke="#C26D00" stroke-width="1.4" fill="none">
+      <circle cx="8" cy="8" r="6"/>
+      <circle cx="8" cy="8" r="2.2"/>
+      <line x1="8" y1="0.5" x2="8" y2="3"/>
+      <line x1="8" y1="13" x2="8" y2="15.5"/>
+    </g>
+    <text x="34" y="21" class="card-hd" fill="#C26D00">选址与交易 Alpha 独享激励（投资估值分水岭）</text>
+    <text x="14" y="40" class="body">• 差价锚定全省同类均价 P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan>，而非电站自身实际现货均价</text>
+    <text x="14" y="56" class="body">• <tspan class="body-dk" fill="#C26D00">超额价差 (P<tspan baseline-shift="sub" class="sub">station</tspan><tspan baseline-shift="super" class="sub">spot</tspan> − P<tspan baseline-shift="sub" class="sub">mkt</tspan><tspan baseline-shift="super" class="sub">type</tspan>) · Q<tspan baseline-shift="sub" class="sub">act</tspan> 100% 归电站独享</tspan></text>
+    <text x="14" y="73" class="body">• 实证 S5 较 S2 IRR +2.36pp：驱动<tspan class="body-dk">避阻塞选址 + 东西倾角 + 报价 AI</tspan></text>
+  </g>
+
+  <!-- Dedicated Right Corridor Feedback Loop (zero crossings) -->
+  <path d="M898,528 H924 V237 H901" fill="none" stroke="#C26D00" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+  <g transform="translate(935, 382) rotate(-90)">
+    <text x="0" y="0" text-anchor="middle" class="edge halo" fill="#C26D00">交易 Alpha 正反馈：优化节点选址与现货报价策略</text>
+  </g>
+</svg>
+</body>
+</html>

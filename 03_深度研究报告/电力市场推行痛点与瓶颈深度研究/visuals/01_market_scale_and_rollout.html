@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>全国市场化交易规模、跨省壁垒与13地区现货转正里程碑</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 760px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 1200px;
+    height: 760px;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .title { font-size: 21px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .panel-title { font-size: 13px; font-weight: 600; fill: #111111; }
+  .axis-label { font-size: 11px; fill: #575B5F; }
+  .tick-label { font-size: 10.5px; fill: #575B5F; }
+  .val-label { font-size: 11px; font-weight: 600; fill: #111111; }
+  .val-blue { font-size: 11.5px; font-weight: 700; fill: #0F5CA8; }
+  .val-red { font-size: 11.5px; font-weight: 700; fill: #C2412D; }
+  .muted { font-size: 10.5px; fill: #575B5F; }
+  .muted-sm { font-size: 10px; fill: #757B80; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+  .tl-name { font-size: 11.5px; font-weight: 600; fill: #111111; }
+  .tl-name-blue { font-size: 12px; font-weight: 700; fill: #0F5CA8; }
+  .tl-date { font-size: 10px; fill: #575B5F; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Clean subtle diagonal hatch for 2026 partial year bar -->
+    <pattern id="hatch-blue" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F5CA8" stroke-width="1.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Pure White Ground -->
+  <rect x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+
+  <!-- Single Declarative Heading -->
+  <text x="48" y="46" class="title">全国市场化电量十年增近六倍，跨省占比困守两成，现货转正扩至13地区</text>
+  <line x1="48" y1="62" x2="1152" y2="62" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- ====================================================================== -->
+  <!-- UPPER-LEFT: TWO ALIGNED SMALL MULTIPLES (2016–2026.10 // 2030目标)      -->
+  <!-- ====================================================================== -->
+  <!-- Shared X centers:
+       2016: 108, 2017: 162, 2018: 216, 2019: 270, 2020: 324,
+       2021: 378, 2022: 432, 2023: 486, 2024: 540, 2025: 594,
+       2026(1-10): 648, [break // at 690], 2030目标: 744
+       Uniform step = 54px for 2016–2026 -->
+
+  <!-- Track 1A-Top: Marketization Share (%) -->
+  <text x="48" y="88" class="panel-title">市场化交易电量占全社会用电量比重（%）</text>
+  <text x="310" y="88" class="muted">2017至2020年无统一全口径占比，严格不插值</text>
+
+  <!-- Y-axis gridlines for Top Track: y=200 (0%), y=150 (40%), y=100 (80%) => 1.25 px per 1% -->
+  <line x1="80" y1="200" x2="778" y2="200" stroke="#D8DCE0" stroke-width="1"/>
+  <line x1="80" y1="150" x2="778" y2="150" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="80" y1="100" x2="778" y2="100" stroke="#EAEDF0" stroke-width="1"/>
+
+  <text x="72" y="204" text-anchor="end" class="tick-label">0%</text>
+  <text x="72" y="154" text-anchor="end" class="tick-label">40%</text>
+  <text x="72" y="104" text-anchor="end" class="tick-label">80%</text>
+
+  <!-- Subtle gap indicator for 2017–2020 -->
+  <line x1="150" y1="176" x2="334" y2="176" stroke="#D8DCE0" stroke-width="1" stroke-dasharray="2,3"/>
+  <text x="242" y="170" text-anchor="middle" class="muted-sm">口径缺口</text>
+
+  <!-- 2016 isolated anchor: 17.0% => y = 200 - 17*1.25 = 178.75 -->
+  <circle cx="108" cy="178.8" r="4" fill="#575B5F"/>
+  <text x="108" y="168" text-anchor="middle" class="val-label">17.0%</text>
+
+  <!-- 2021–2025 solid line:
+       2021: 45.5% => 200 - 56.875 = 143.1
+       2022: 60.8% => 200 - 76.0   = 124.0
+       2023: 61.4% => 200 - 76.75  = 123.3
+       2024: 62.7% => 200 - 78.375 = 121.6
+       2025: 64.0% => 200 - 80.0   = 120.0 -->
+  <polyline points="378,143.1 432,124.0 486,123.3 540,121.6 594,120.0"
+            fill="none" stroke="#0F5CA8" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- 2025 to 2030 target dashed line: 70.0% => 200 - 87.5 = 112.5 -->
+  <line x1="594" y1="120.0" x2="744" y2="112.5" stroke="#0F5CA8" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- Verified data points 2021–2025 -->
+  <circle cx="378" cy="143.1" r="3.8" fill="#0F5CA8"/>
+  <circle cx="432" cy="124.0" r="3.8" fill="#0F5CA8"/>
+  <circle cx="486" cy="123.3" r="3.8" fill="#0F5CA8"/>
+  <circle cx="540" cy="121.6" r="3.8" fill="#0F5CA8"/>
+  <circle cx="594" cy="120.0" r="4.8" fill="#0F5CA8"/>
+  <!-- 2030 target hollow point -->
+  <circle cx="744" cy="112.5" r="4.6" fill="#FFFFFF" stroke="#0F5CA8" stroke-width="2.2"/>
+
+  <!-- Direct Labels for Share -->
+  <text x="378" y="133" text-anchor="middle" class="val-label halo">45.5%</text>
+  <text x="432" y="113" text-anchor="middle" class="val-label halo">60.8%</text>
+  <text x="486" y="139" text-anchor="middle" class="val-label halo">61.4%</text>
+  <text x="540" y="111" text-anchor="middle" class="val-label halo">62.7%</text>
+  <text x="594" y="108" text-anchor="middle" class="val-blue halo">64.0%</text>
+  <text x="744" y="100" text-anchor="middle" class="val-blue halo">约70%</text>
+  <text x="744" y="130" text-anchor="middle" class="muted-sm">国办发〔2026〕4号</text>
+
+  <!-- Axis break mark on Top Track between 2026 (648) and 2030 (744) at x=694 -->
+  <g stroke="#575B5F" stroke-width="1.2">
+    <line x1="690" y1="205" x2="695" y2="195"/>
+    <line x1="695" y1="205" x2="700" y2="195"/>
+  </g>
+
+  <!-- Track 1A-Bottom: Marketized Trading Volume (Trillion kWh) -->
+  <text x="48" y="236" class="panel-title">全国市场化交易电量规模（万亿 kWh）</text>
+
+  <!-- Y-axis gridlines for Bottom Track: y=396 (0), y=361 (2), y=326 (4), y=291 (6), y=256 (8) => 17.5 px per 1 Trillion -->
+  <line x1="80" y1="396" x2="778" y2="396" stroke="#111111" stroke-width="1"/>
+  <line x1="80" y1="361" x2="778" y2="361" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="80" y1="326" x2="778" y2="326" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="80" y1="291" x2="778" y2="291" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="80" y1="256" x2="778" y2="256" stroke="#EAEDF0" stroke-width="1"/>
+
+  <text x="72" y="400" text-anchor="end" class="tick-label">0</text>
+  <text x="72" y="365" text-anchor="end" class="tick-label">2</text>
+  <text x="72" y="330" text-anchor="end" class="tick-label">4</text>
+  <text x="72" y="295" text-anchor="end" class="tick-label">6</text>
+  <text x="72" y="260" text-anchor="end" class="tick-label">8</text>
+
+  <!-- Bars (bar width = 32px, centered on shared X)
+       2016: 1.00 => h=17.5, y=378.5
+       2017: 1.63 => h=28.5, y=367.5
+       2018: 2.07 => h=36.2, y=359.8
+       2019: 2.83 => h=49.5, y=346.5
+       2020: 3.17 => h=55.5, y=340.5
+       2021: 3.78 => h=66.2, y=329.8
+       2022: 5.25 => h=91.9, y=304.1
+       2023: 5.67 => h=99.2, y=296.8
+       2024: 6.18 => h=108.2, y=287.8
+       2025: 6.64 => h=116.2, y=279.8
+       2026(1-10): 6.50 => h=113.8, y=282.2 -->
+  <rect x="92"  y="378.5" width="32" height="17.5" fill="#C9D0D7"/>
+  <rect x="146" y="367.5" width="32" height="28.5" fill="#C9D0D7"/>
+  <rect x="200" y="359.8" width="32" height="36.2" fill="#C9D0D7"/>
+  <rect x="254" y="346.5" width="32" height="49.5" fill="#C9D0D7"/>
+  <rect x="308" y="340.5" width="32" height="55.5" fill="#C9D0D7"/>
+  <rect x="362" y="329.8" width="32" height="66.2" fill="#9AA3AC"/>
+  <rect x="416" y="304.1" width="32" height="91.9" fill="#9AA3AC"/>
+  <rect x="470" y="296.8" width="32" height="99.2" fill="#9AA3AC"/>
+  <rect x="524" y="287.8" width="32" height="108.2" fill="#9AA3AC"/>
+  <rect x="578" y="279.8" width="32" height="116.2" fill="#0F5CA8"/>
+  <!-- 2026 partial year bar: hatched with blue outline -->
+  <rect x="632" y="282.2" width="32" height="113.8" fill="url(#hatch-blue)" stroke="#0F5CA8" stroke-width="1.4"/>
+
+  <!-- Bar direct value labels -->
+  <text x="108" y="372" text-anchor="middle" class="val-label">1.00</text>
+  <text x="162" y="361" text-anchor="middle" class="val-label">1.63</text>
+  <text x="216" y="353" text-anchor="middle" class="val-label">2.07</text>
+  <text x="270" y="340" text-anchor="middle" class="val-label">2.83</text>
+  <text x="324" y="334" text-anchor="middle" class="val-label">3.17</text>
+  <text x="378" y="323" text-anchor="middle" class="val-label">3.78</text>
+  <text x="432" y="297" text-anchor="middle" class="val-label">5.25</text>
+  <text x="486" y="290" text-anchor="middle" class="val-label">5.67</text>
+  <text x="540" y="281" text-anchor="middle" class="val-label">6.18</text>
+  <text x="594" y="272" text-anchor="middle" class="val-blue">6.64</text>
+  <text x="648" y="275" text-anchor="middle" class="val-blue">6.50</text>
+  <text x="648" y="259" text-anchor="middle" class="muted-sm halo" style="fill:#0F5CA8">同比+18.3%</text>
+
+  <!-- Policy milestone annotation above 2021 bar (no clutter) -->
+  <line x1="378" y1="308" x2="378" y2="275" stroke="#B8BEC4" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="374" y="271" text-anchor="end" class="muted-sm">1439号文取消工商业目录价</text>
+
+  <!-- Axis break mark on Bottom Track between 2026 (648) and 2030 (744) at x=694 -->
+  <rect x="688" y="391" width="14" height="10" fill="#FFFFFF"/>
+  <g stroke="#575B5F" stroke-width="1.2">
+    <line x1="690" y1="401" x2="695" y2="391"/>
+    <line x1="695" y1="401" x2="700" y2="391"/>
+  </g>
+  <!-- Vertical faint guide down from 2030 target -->
+  <line x1="744" y1="140" x2="744" y2="396" stroke="#EAEDF0" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Shared X-Axis Year Labels -->
+  <text x="108" y="414" text-anchor="middle" class="tick-label">2016</text>
+  <text x="162" y="414" text-anchor="middle" class="tick-label">2017</text>
+  <text x="216" y="414" text-anchor="middle" class="tick-label">2018</text>
+  <text x="270" y="414" text-anchor="middle" class="tick-label">2019</text>
+  <text x="324" y="414" text-anchor="middle" class="tick-label">2020</text>
+  <text x="378" y="414" text-anchor="middle" class="tick-label">2021</text>
+  <text x="432" y="414" text-anchor="middle" class="tick-label">2022</text>
+  <text x="486" y="414" text-anchor="middle" class="tick-label">2023</text>
+  <text x="540" y="414" text-anchor="middle" class="tick-label">2024</text>
+  <text x="594" y="414" text-anchor="middle" class="tick-label" style="font-weight:700; fill:#0F5CA8">2025</text>
+  <text x="648" y="414" text-anchor="middle" class="tick-label" style="fill:#0F5CA8">2026</text>
+  <text x="648" y="427" text-anchor="middle" class="muted-sm" style="fill:#0F5CA8">(1至10月)</text>
+  <text x="744" y="414" text-anchor="middle" class="tick-label" style="font-weight:600; fill:#0F5CA8">2030目标</text>
+
+  <!-- Vertical Hairline separating Left & Right Upper Panels -->
+  <line x1="806" y1="78" x2="806" y2="428" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ====================================================================== -->
+  <!-- UPPER-RIGHT: INTER-PROVINCIAL STAGNATION & GROWTH GAP                  -->
+  <!-- ====================================================================== -->
+  <text x="832" y="88" class="panel-title">跨省跨区占市场化总量比重（%）</text>
+  <text x="832" y="106" class="muted" style="fill:#C2412D">连续三年困守22%至24%区间，2026前10月回落</text>
+
+  <!-- Uniform Y axis: 0% at y=274, 10% at y=229, 20% at y=184, 30% at y=139 => 4.5 px per 1% -->
+  <line x1="864" y1="274" x2="1148" y2="274" stroke="#111111" stroke-width="1"/>
+  <line x1="864" y1="229" x2="1148" y2="229" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="864" y1="184" x2="1148" y2="184" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="864" y1="139" x2="1148" y2="139" stroke="#EAEDF0" stroke-width="1"/>
+
+  <text x="856" y="278" text-anchor="end" class="tick-label">0%</text>
+  <text x="856" y="233" text-anchor="end" class="tick-label">10%</text>
+  <text x="856" y="188" text-anchor="end" class="tick-label">20%</text>
+  <text x="856" y="143" text-anchor="end" class="tick-label">30%</text>
+
+  <!-- 3 Bars: centers at 916, 1006, 1096; width 44px
+       2024: 22.7% => h=102.2, y=171.8
+       2025: 24.0% => h=108.0, y=166.0
+       2026.1-10: 22.0% => h=99.0, y=175.0 -->
+  <rect x="894" y="171.8" width="44" height="102.2" fill="#B6BFC8"/>
+  <rect x="984" y="166.0" width="44" height="108.0" fill="#8A949E"/>
+  <rect x="1074" y="175.0" width="44" height="99.0" fill="#C2412D"/>
+
+  <text x="916" y="164" text-anchor="middle" class="val-label">22.7%</text>
+  <text x="916" y="150" text-anchor="middle" class="muted-sm">1.40万亿</text>
+
+  <text x="1006" y="158" text-anchor="middle" class="val-label halo">24.0%</text>
+  <text x="1006" y="144" text-anchor="middle" class="muted-sm halo">1.59万亿</text>
+
+  <text x="1096" y="167" text-anchor="middle" class="val-red">22.0%</text>
+  <text x="1096" y="153" text-anchor="middle" class="muted-sm" style="fill:#C2412D">1.43万亿</text>
+
+  <text x="916" y="292" text-anchor="middle" class="tick-label">2024</text>
+  <text x="1006" y="292" text-anchor="middle" class="tick-label">2025</text>
+  <text x="1096" y="292" text-anchor="middle" class="tick-label" style="font-weight:600; fill:#C2412D">2026.1至10月</text>
+
+  <!-- Quiet Hairline separating into Growth Divergence Mini-Chart -->
+  <line x1="832" y1="314" x2="1152" y2="314" stroke="#D8DCE0" stroke-width="1"/>
+
+  <text x="832" y="336" class="panel-title">2026年1至10月省内与跨省同比增速</text>
+  <!-- Horizontal bar chart: baseline x=924, max +25% at x=1114 => 7.6 px per 1% -->
+  <line x1="924" y1="348" x2="924" y2="404" stroke="#111111" stroke-width="1"/>
+
+  <!-- 省内市场化: +21.7% => w = 164.9px -->
+  <text x="916" y="366" text-anchor="end" class="axis-label">省内交易</text>
+  <rect x="924" y="354" width="164.9" height="16" fill="#0F5CA8"/>
+  <text x="1095" y="366" class="val-blue">+21.7%</text>
+
+  <!-- 跨省跨区: +7.7% => w = 58.5px -->
+  <text x="916" y="395" text-anchor="end" class="axis-label">跨省跨区</text>
+  <rect x="924" y="383" width="58.5" height="16" fill="#C2412D"/>
+  <text x="989" y="395" class="val-red">+7.7%</text>
+
+  <text x="832" y="424" class="muted">省内同比 +21.7% 显著快于跨省 +7.7%，省间壁垒制约流通</text>
+
+  <!-- ====================================================================== -->
+  <!-- FULL-WIDTH HORIZONTAL DIVIDER                                          -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="444" x2="1152" y2="444" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ====================================================================== -->
+  <!-- LOWER PANEL: 2023.12 TO 2026.12 EXACT LINEAR TIMELINE (13 + NATIONAL)  -->
+  <!-- ====================================================================== -->
+  <text x="48" y="470" class="panel-title">全国13个省级/区域及国家级省间现货市场转入正式运行精确时间轴（2023年12月至2026年12月）</text>
+  <text x="1152" y="470" text-anchor="end" class="muted">横轴按日历线性等距排列</text>
+
+  <!-- Linear Timeline Axis:
+       Span: 2023-12-01 (day 0, x=72) to 2027-01-01 (day 1127, x=1128) => span = 1056px (0.9370 px/day)
+       Axis line at y = 562
+       Year ticks:
+       2024-01-01 (day 31)   => x = 101.0
+       2025-01-01 (day 397)  => x = 444.0
+       2026-01-01 (day 762)  => x = 786.0
+       2027-01-01 (day 1127) => x = 1128.0 -->
+
+  <!-- Year subtle vertical bands / ticks -->
+  <line x1="101" y1="554" x2="101" y2="570" stroke="#8A949E" stroke-width="1"/>
+  <line x1="444" y1="554" x2="444" y2="570" stroke="#8A949E" stroke-width="1"/>
+  <line x1="786" y1="554" x2="786" y2="570" stroke="#8A949E" stroke-width="1"/>
+  <line x1="1128" y1="554" x2="1128" y2="570" stroke="#8A949E" stroke-width="1"/>
+
+  <text x="110" y="553" class="muted-sm">2024</text>
+  <text x="450" y="553" class="muted-sm">2025</text>
+  <text x="792" y="553" class="muted-sm">2026</text>
+
+  <!-- Main horizontal axis rail -->
+  <line x1="72" y1="562" x2="1128" y2="562" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Exact day offsets from 2023-12-01 (2024 is leap year: 366 days):
+       1.  山西       2023-12-22 : day   21 => x =  91.7  [ABOVE]
+       2.  广东       2023-12-28 : day   27 => x =  97.3  [BELOW]
+       3.  山东       2024-06-17 : day  199 => x = 258.5  [ABOVE]
+       4.  甘肃       2024-09-05 : day  279 => x = 333.4  [BELOW]
+       ★   省间现货   2024-10-15 : day  319 => x = 370.9  [ABOVE, diamond accent]
+       5.  蒙西       2025-02-24 : day  451 => x = 494.6  [BELOW]
+       6.  湖北       2025-06-06 : day  553 => x = 590.2  [ABOVE]
+       7.  浙江       2025-08-07 : day  615 => x = 648.3  [BELOW]
+       M   29省网覆盖 2025-11-01 : day  701 => x = 728.8  [ABOVE subtle milestone]
+       8.  河北南网   2026-08-01 : day  974 => x = 984.6  [ABOVE, fan left to x=846]
+       9.  安徽       2026-09-09 : day 1013 => x = 1021.2 [BELOW, fan left to x=872]
+       10. 陕西       2026-09-25 : day 1029 => x = 1036.2 [ABOVE, fan left to x=964]
+       11. 福建       2026-09-30 : day 1034 => x = 1040.9 [BELOW, fan left to x=986]
+       12. 南方区域   2026-10-24 : day 1058 => x = 1063.3 [ABOVE, fan right to x=1092]
+       13. 江苏       2026-12-24 : day 1119 => x = 1120.5 [BELOW, at x=1112]
+  -->
+
+  <!-- Milestone dashed tick: 2025-11-01 (29省网连续结算基本全覆盖) -->
+  <line x1="728.8" y1="562" x2="728.8" y2="516" stroke="#B8BEC4" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="728.8" y="497" text-anchor="middle" class="muted-sm">2025.11.01</text>
+  <text x="728.8" y="510" text-anchor="middle" class="muted-sm">29省网基本全覆盖</text>
+
+  <!-- ABOVE LEADERS & LABELS -->
+  <!-- 1. 山西 (x=91.7) -->
+  <polyline points="91.7,558 91.7,522" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="91.7" y="503" text-anchor="middle" class="tl-name">1 山西</text>
+  <text x="91.7" y="516" text-anchor="middle" class="tl-date">2023.12.22</text>
+
+  <!-- 3. 山东 (x=258.5) -->
+  <polyline points="258.5,558 258.5,522" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="258.5" y="503" text-anchor="middle" class="tl-name">3 山东</text>
+  <text x="258.5" y="516" text-anchor="middle" class="tl-date">2024.06.17</text>
+
+  <!-- ★ 国家级省间现货 (x=370.9) -->
+  <polyline points="370.9,556 370.9,522" fill="none" stroke="#0F5CA8" stroke-width="1.3"/>
+  <text x="370.9" y="503" text-anchor="middle" class="tl-name-blue">★ 省间现货</text>
+  <text x="370.9" y="516" text-anchor="middle" class="tl-date" style="fill:#0F5CA8">2024.10.15</text>
+
+  <!-- 6. 湖北 (x=590.2) -->
+  <polyline points="590.2,558 590.2,522" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="590.2" y="503" text-anchor="middle" class="tl-name">6 湖北</text>
+  <text x="590.2" y="516" text-anchor="middle" class="tl-date">2025.06.06</text>
+
+  <!-- 8. 河北南网 (x=984.6 -> fan left cleanly to x=852) -->
+  <polyline points="984.6,558 984.6,544 852,544 852,522" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="852" y="503" text-anchor="middle" class="tl-name">8 河北南网</text>
+  <text x="852" y="516" text-anchor="middle" class="tl-date">2026.08.01</text>
+
+  <!-- 10. 陕西 (x=1036.2 -> fan left cleanly to x=964) -->
+  <polyline points="1036.2,558 1036.2,535 964,535 964,522" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="964" y="503" text-anchor="middle" class="tl-name">10 陕西</text>
+  <text x="964" y="516" text-anchor="middle" class="tl-date">2026.09.25</text>
+
+  <!-- 12. 南方区域 (x=1063.3 -> fan right cleanly to x=1092, focal blue) -->
+  <polyline points="1063.3,558 1063.3,535 1092,535 1092,522" fill="none" stroke="#0F5CA8" stroke-width="1.4"/>
+  <text x="1092" y="503" text-anchor="middle" class="tl-name-blue">12 南方区域</text>
+  <text x="1092" y="516" text-anchor="middle" class="tl-date" style="fill:#0F5CA8">2026.10.24 · 五省区</text>
+
+  <!-- BELOW LEADERS & LABELS -->
+  <!-- 2. 广东 (x=97.3) -->
+  <polyline points="97.3,566 97.3,600" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="97.3" y="616" text-anchor="middle" class="tl-name">2 广东</text>
+  <text x="97.3" y="629" text-anchor="middle" class="tl-date">2023.12.28</text>
+
+  <!-- 4. 甘肃 (x=333.4) -->
+  <polyline points="333.4,566 333.4,600" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="333.4" y="616" text-anchor="middle" class="tl-name">4 甘肃</text>
+  <text x="333.4" y="629" text-anchor="middle" class="tl-date">2024.09.05</text>
+
+  <!-- 5. 蒙西 (x=494.6) -->
+  <polyline points="494.6,566 494.6,600" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="494.6" y="616" text-anchor="middle" class="tl-name">5 蒙西</text>
+  <text x="494.6" y="629" text-anchor="middle" class="tl-date">2025.02.24</text>
+
+  <!-- 7. 浙江 (x=648.3) -->
+  <polyline points="648.3,566 648.3,600" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="648.3" y="616" text-anchor="middle" class="tl-name">7 浙江</text>
+  <text x="648.3" y="629" text-anchor="middle" class="tl-date">2025.08.07</text>
+
+  <!-- 9. 安徽 (x=1021.2 -> fan left cleanly to x=872) -->
+  <polyline points="1021.2,566 1021.2,580 872,580 872,600" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="872" y="616" text-anchor="middle" class="tl-name">9 安徽</text>
+  <text x="872" y="629" text-anchor="middle" class="tl-date">2026.09.09</text>
+
+  <!-- 11. 福建 (x=1040.9 -> fan left cleanly to x=986) -->
+  <polyline points="1040.9,566 1040.9,589 986,589 986,600" fill="none" stroke="#9EA4AA" stroke-width="1"/>
+  <text x="986" y="616" text-anchor="middle" class="tl-name">11 福建</text>
+  <text x="986" y="629" text-anchor="middle" class="tl-date">2026.09.30</text>
+
+  <!-- 13. 江苏 (x=1120.5 -> clean drop to x=1112) -->
+  <polyline points="1120.5,566 1120.5,589 1112,589 1112,600" fill="none" stroke="#0F5CA8" stroke-width="1.3"/>
+  <text x="1112" y="616" text-anchor="middle" class="tl-name-blue">13 江苏</text>
+  <text x="1112" y="629" text-anchor="middle" class="tl-date" style="fill:#0F5CA8">2026.12.24</text>
+
+  <!-- Timeline Axis Dots (drawn on top of rail for precision) -->
+  <circle cx="91.7"   cy="562" r="4" fill="#111111"/>
+  <circle cx="97.3"   cy="562" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <circle cx="258.5"  cy="562" r="4" fill="#111111"/>
+  <circle cx="333.4"  cy="562" r="4" fill="#111111"/>
+  <!-- National inter-provincial diamond -->
+  <polygon points="370.9,556 376.9,562 370.9,568 364.9,562" fill="#0F5CA8"/>
+  <circle cx="494.6"  cy="562" r="4" fill="#111111"/>
+  <circle cx="590.2"  cy="562" r="4" fill="#111111"/>
+  <circle cx="648.3"  cy="562" r="4" fill="#111111"/>
+  <circle cx="984.6"  cy="562" r="4" fill="#111111"/>
+  <circle cx="1021.2" cy="562" r="3.6" fill="#111111"/>
+  <circle cx="1036.2" cy="562" r="3.5" fill="#111111"/>
+  <circle cx="1040.9" cy="562" r="3.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+  <circle cx="1063.3" cy="562" r="5" fill="#0F5CA8"/>
+  <circle cx="1120.5" cy="562" r="4.5" fill="#0F5CA8"/>
+
+  <!-- ====================================================================== -->
+  <!-- BOTTOM STRUCTURE BAR: ALL 33 PROVINCIAL GRIDS (16 + 13 + 3 + 1 = 33)   -->
+  <!-- ====================================================================== -->
+  <text x="48" y="666" class="panel-title">全国33个省级电网现货运行状态构成（截至2026年12月26日）</text>
+  <text x="1152" y="666" text-anchor="end" class="muted">29个省级电网已实现连续结算（16正式 + 13试运行）</text>
+
+  <!-- Total width = 1104px (x=48 to 1152), height = 26px (y=678 to 704)
+       16/33 = 535.3px (x=48.0 to 583.3)
+       13/33 = 434.9px (x=583.3 to 1018.2)
+       3/33  = 100.4px (x=1018.2 to 1118.6)
+       1/33  = 33.4px  (x=1118.6 to 1152.0) -->
+  <rect x="48.0"   y="678" width="535.3" height="26" fill="#0F5CA8"/>
+  <rect x="583.3"  y="678" width="434.9" height="26" fill="#8C959F"/>
+  <rect x="1018.2" y="678" width="100.4" height="26" fill="#CFD5DC"/>
+  <rect x="1118.6" y="678" width="33.4"  height="26" fill="#FFFFFF" stroke="#B8BEC4" stroke-width="1"/>
+
+  <!-- Crisp 1px white separators inside stacked bar -->
+  <line x1="583.3"  y1="678" x2="583.3"  y2="704" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="1018.2" y1="678" x2="1018.2" y2="704" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="1118.6" y1="678" x2="1118.6" y2="704" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Direct Labels Inside / Below Stacked Bar -->
+  <text x="315.6" y="695" text-anchor="middle" style="font-size:12px; font-weight:600; fill:#FFFFFF">已入正式运行 16 省网（13个正式市场）</text>
+  <text x="800.8" y="695" text-anchor="middle" style="font-size:12px; font-weight:600; fill:#FFFFFF">连续结算试运行 13 省网</text>
+  <text x="1068.4" y="695" text-anchor="middle" style="font-size:11px; font-weight:600; fill:#111111">京津唐 3</text>
+  <text x="1135.3" y="695" text-anchor="middle" style="font-size:10.5px; font-weight:600; fill:#575B5F">藏 1</text>
+
+  <!-- Concise explanatory enumeration below bar -->
+  <text x="48" y="724" class="muted">正式运行含南方区域五省区（粤桂滇黔琼）及晋鲁甘蒙西鄂浙冀南皖陕闽苏；试运行含辽川渝湘宁赣豫沪吉黑新蒙东青；京津唐（京津冀北）模拟推进，西藏暂除外。</text>
+</svg>
+</body>
+</html>

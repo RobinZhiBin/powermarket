@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中国电力装机与发电量剪刀差（2016–2025）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 540px;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#FFFFFF"/>
+
+  <!-- Single concise declarative heading -->
+  <text x="40" y="42" font-size="20" font-weight="600" fill="#111111" letter-spacing="-0.2">2025 年风光装机占比升至 47.3%，但全年发电量仅占 21.8%</text>
+
+  <!-- ==================== LEFT PANEL: 2016–2025 CAPACITY GROWTH ==================== -->
+  <text x="40" y="84" font-size="13.5" font-weight="600" fill="#111111">2016–2025 装机规模跃迁（亿千瓦）</text>
+
+  <!-- Y-axis gridlines & labels (0, 10, 20, 30, 40 亿 kW; y = 460 - v * 8.5) -->
+  <g font-size="11.5" fill="#575B5F" text-anchor="end">
+    <line x1="72" y1="120" x2="386" y2="120" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="64" y="124">40</text>
+
+    <line x1="72" y1="205" x2="386" y2="205" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="64" y="209">30</text>
+
+    <line x1="72" y1="290" x2="386" y2="290" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="64" y="294">20</text>
+
+    <line x1="72" y1="375" x2="386" y2="375" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="64" y="379">10</text>
+
+    <line x1="72" y1="460" x2="386" y2="460" stroke="#111111" stroke-width="1"/>
+    <text x="64" y="464">0</text>
+  </g>
+
+  <!-- Uniform X-axis ticks: 2016, 2019, 2022, 2025 (step = 3 years; dx = 34px/yr) -->
+  <g font-size="11.5" fill="#575B5F" text-anchor="middle">
+    <line x1="76" y1="460" x2="76" y2="465" stroke="#111111" stroke-width="1"/>
+    <text x="76" y="481">2016</text>
+
+    <line x1="178" y1="460" x2="178" y2="465" stroke="#111111" stroke-width="1"/>
+    <text x="178" y="481">2019</text>
+
+    <line x1="280" y1="460" x2="280" y2="465" stroke="#111111" stroke-width="1"/>
+    <text x="280" y="481">2022</text>
+
+    <line x1="382" y1="460" x2="382" y2="465" stroke="#111111" stroke-width="1"/>
+    <text x="382" y="481" font-weight="600" fill="#111111">2025</text>
+  </g>
+
+  <!-- Series 1: 全国总装机 (16.46, 17.77, 19.00, 20.11, 22.01, 23.77, 25.64, 29.20, 33.49, 38.91) -->
+  <polyline fill="none" stroke="#8C9298" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+    points="76,320.1 110,309.0 144,298.5 178,289.1 212,272.9 246,258.0 280,242.1 314,211.8 348,175.3 382,129.3"/>
+  <g fill="#FFFFFF" stroke="#8C9298" stroke-width="1.6">
+    <circle cx="76" cy="320.1" r="2.8"/>
+    <circle cx="110" cy="309.0" r="2.2"/>
+    <circle cx="144" cy="298.5" r="2.2"/>
+    <circle cx="178" cy="289.1" r="2.2"/>
+    <circle cx="212" cy="272.9" r="2.2"/>
+    <circle cx="246" cy="258.0" r="2.2"/>
+    <circle cx="280" cy="242.1" r="2.2"/>
+    <circle cx="314" cy="211.8" r="2.2"/>
+    <circle cx="348" cy="175.3" r="2.2"/>
+    <circle cx="382" cy="129.3" r="3.6" fill="#8C9298"/>
+  </g>
+
+  <!-- Series 2: 风光合计装机 (2.26, 2.94, 3.59, 4.15, 5.35, 6.35, 7.58, 10.51, 14.07, 18.42) -->
+  <polyline fill="none" stroke="#0F52BA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+    points="76,440.8 110,435.0 144,429.5 178,424.7 212,414.5 246,406.0 280,395.6 314,370.7 348,340.4 382,303.4"/>
+  <g fill="#0F52BA">
+    <circle cx="76" cy="440.8" r="3"/>
+    <circle cx="110" cy="435.0" r="2.3"/>
+    <circle cx="144" cy="429.5" r="2.3"/>
+    <circle cx="178" cy="424.7" r="2.3"/>
+    <circle cx="212" cy="414.5" r="2.3"/>
+    <circle cx="246" cy="406.0" r="2.3"/>
+    <circle cx="280" cy="395.6" r="2.3"/>
+    <circle cx="314" cy="370.7" r="2.3"/>
+    <circle cx="348" cy="340.4" r="2.3"/>
+    <circle cx="382" cy="303.4" r="4.5" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Direct startpoint values (2016) -->
+  <text x="76" y="308" font-size="11.5" fill="#575B5F" text-anchor="start" class="halo">16.46</text>
+  <text x="76" y="429" font-size="11.5" font-weight="600" fill="#0F52BA" text-anchor="start" class="halo">2.26</text>
+
+  <!-- Direct endpoint labels (2025) in clean right margin -->
+  <g text-anchor="start">
+    <text x="394" y="124" font-size="12" font-weight="600" fill="#575B5F">全国总装机</text>
+    <text x="394" y="143" font-size="14" font-weight="600" fill="#111111">38.91 亿 kW</text>
+    <text x="394" y="160" font-size="11" fill="#575B5F">达 2016 年 2.4 倍</text>
+
+    <text x="394" y="294" font-size="12" font-weight="600" fill="#0F52BA">风光合计装机</text>
+    <text x="394" y="314" font-size="14.5" font-weight="700" fill="#0F52BA">18.42 亿 kW</text>
+    <text x="394" y="331" font-size="11" fill="#575B5F">达 2016 年 8.2 倍</text>
+    <text x="394" y="347" font-size="11" fill="#575B5F">光伏 12.02 · 风电 6.40</text>
+
+    <!-- Quiet hairline separator for 2025 milestone -->
+    <line x1="394" y1="364" x2="492" y2="364" stroke="#D8DCE0" stroke-width="1"/>
+    <text x="394" y="382" font-size="11.5" font-weight="600" fill="#111111">2025 实现“三连超”</text>
+    <text x="394" y="399" font-size="11" fill="#575B5F">继超煤电后，再超</text>
+    <text x="394" y="415" font-size="11" fill="#575B5F">火电总装机约 3 亿 kW</text>
+    <text x="394" y="431" font-size="11" fill="#575B5F">及全国最大用电负荷</text>
+  </g>
+
+  <!-- Subtle bottom-left context note -->
+  <text x="40" y="512" font-size="11" fill="#575B5F">2025 年全国电厂平均利用小时降至 3,119 小时（同比降 312 小时）</text>
+
+  <!-- ==================== QUIET VERTICAL DIVIDER ==================== -->
+  <line x1="514" y1="74" x2="514" y2="516" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== RIGHT PANEL: 2025 SCISSORS SLOPEGRAPH ==================== -->
+  <text x="536" y="84" font-size="13.5" font-weight="600" fill="#111111">2025 装机占比与发电量占比“剪刀差”（%）</text>
+
+  <!-- Column headers -->
+  <g text-anchor="middle">
+    <text x="664" y="114" font-size="12" font-weight="600" fill="#111111">装机占比</text>
+    <text x="664" y="130" font-size="11" fill="#575B5F">38.91 亿 kW</text>
+
+    <text x="802" y="114" font-size="12" font-weight="600" fill="#111111">发电量占比</text>
+    <text x="802" y="130" font-size="11" fill="#575B5F">10.58 万亿 kWh</text>
+  </g>
+
+  <!-- Two vertical axis hairlines (0% = y460, 65% = y148; 4.8 px per 1%) -->
+  <line x1="664" y1="146" x2="664" y2="460" stroke="#D8DCE0" stroke-width="1.2"/>
+  <line x1="802" y1="146" x2="802" y2="460" stroke="#D8DCE0" stroke-width="1.2"/>
+
+  <!-- Uniform subtle horizontal reference lines at 0%, 20%, 40%, 60% -->
+  <g stroke="#F0F2F5" stroke-width="1">
+    <line x1="664" y1="172" x2="802" y2="172"/>
+    <line x1="664" y1="268" x2="802" y2="268"/>
+    <line x1="664" y1="364" x2="802" y2="364"/>
+    <line x1="664" y1="460" x2="802" y2="460" stroke="#D8DCE0"/>
+  </g>
+  <text x="733" y="476" font-size="10.5" fill="#9AA1A8" text-anchor="middle">0% 基线</text>
+
+  <!-- Slope 4: 核电 1.6% -> 4.6% (yL=452.3, yR=437.9) -->
+  <line x1="664" y1="452.3" x2="802" y2="437.9" stroke="#AEB4BA" stroke-width="1.6"/>
+  <circle cx="664" cy="452.3" r="3" fill="#AEB4BA"/>
+  <circle cx="802" cy="437.9" r="3" fill="#AEB4BA"/>
+  <text x="653" y="456" font-size="11.5" fill="#575B5F" text-anchor="end">核电 1.6%</text>
+  <text x="813" y="442" font-size="11.5" fill="#575B5F" text-anchor="start">4.6%  +3.0 pp</text>
+
+  <!-- Slope 3: 水电 11.5% -> 13.8% (yL=404.8, yR=393.8) -->
+  <line x1="664" y1="404.8" x2="802" y2="393.8" stroke="#8C9298" stroke-width="1.8"/>
+  <circle cx="664" cy="404.8" r="3.2" fill="#8C9298"/>
+  <circle cx="802" cy="393.8" r="3.2" fill="#8C9298"/>
+  <text x="653" y="409" font-size="11.5" fill="#575B5F" text-anchor="end">水电 11.5%</text>
+  <text x="813" y="398" font-size="11.5" fill="#575B5F" text-anchor="start">13.8%  +2.3 pp</text>
+
+  <!-- Slope 2: 火电 39.6% -> 59.8% (yL=269.9, yR=173.0) -->
+  <line x1="664" y1="269.9" x2="802" y2="173.0" stroke="#D9480F" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="664" cy="269.9" r="4.5" fill="#D9480F" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="802" cy="173.0" r="4.5" fill="#D9480F" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="653" y="274" font-size="12.5" font-weight="600" fill="#D9480F" text-anchor="end">火电 39.6%</text>
+  <text x="813" y="170" font-size="13" font-weight="700" fill="#D9480F" text-anchor="start">59.8% <tspan font-size="11.5" font-weight="600">+20.2 pp</tspan></text>
+  <text x="813" y="186" font-size="10.5" fill="#575B5F" text-anchor="start">发电量十年首降 0.7%</text>
+
+  <!-- Slope 1: 风光合计 47.3% -> 21.8% (yL=233.0, yR=355.4) -->
+  <line x1="664" y1="233.0" x2="802" y2="355.4" stroke="#0F52BA" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="664" cy="233.0" r="4.5" fill="#0F52BA" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="802" cy="355.4" r="4.5" fill="#0F52BA" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="653" y="226" font-size="12.5" font-weight="700" fill="#0F52BA" text-anchor="end">风光合计 47.3%</text>
+  <text x="653" y="242" font-size="10.5" fill="#575B5F" text-anchor="end">光伏 30.9% · 风 16.4%</text>
+
+  <text x="813" y="350" font-size="13" font-weight="700" fill="#0F52BA" text-anchor="start">21.8% <tspan font-size="11.5" font-weight="600">−25.5 pp</tspan></text>
+  <text x="813" y="366" font-size="10.5" fill="#575B5F" text-anchor="start">光伏 11.1% · 风 10.7%</text>
+
+  <!-- Open-space takeaway cleanly centered inside the diverging scissor wedge -->
+  <g text-anchor="middle">
+    <text x="762" y="254" font-size="11.5" font-weight="600" fill="#111111" class="halo">装机近半</text>
+    <text x="762" y="271" font-size="11.5" font-weight="600" fill="#111111" class="halo">电量约两成</text>
+  </g>
+
+  <!-- Concise mechanism takeaway at bottom right -->
+  <text x="536" y="512" font-size="11" fill="#575B5F">午间过剩与晚峰顶峰割裂，倒逼现货实时定价与容量补偿协同</text>
+</svg>
+</body>
+</html>

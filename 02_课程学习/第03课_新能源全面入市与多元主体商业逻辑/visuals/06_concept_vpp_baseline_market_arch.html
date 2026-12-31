@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>虚拟电厂（357 号文）“资源聚合—CBL 基线核定—多市场双通道”系统架构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 15.8px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 8.9px; font-weight: 500; fill: #575B5F; }
+  .lane-lbl { font-size: 9.6px; font-weight: 700; fill: #FFFFFF; }
+  .card-hd { font-size: 9.9px; font-weight: 700; fill: #111111; }
+  .body { font-size: 8.4px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 8.5px; font-weight: 600; fill: #1F2328; }
+  .pill { font-size: 7.9px; font-weight: 700; }
+  .edge { font-size: 8.1px; font-weight: 600; }
+  .sub { font-size: 72%; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 3.6px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="24" y="29" class="title">虚拟电厂（357 号文）“资源聚合—CBL 基线核定—多市场双通道”系统架构图</text>
+  <g transform="translate(590, 26)">
+    <rect x="0" y="-7" width="9" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="12" y="0" class="legend">边缘资源聚合</text>
+    <rect x="82" y="-7" width="9" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="94" y="0" class="legend">核心算法引擎</text>
+    <rect x="164" y="-7" width="9" height="7.5" rx="1.5" fill="#D9480F"/>
+    <text x="176" y="0" class="legend">安全隔离边界</text>
+    <rect x="246" y="-7" width="9" height="7.5" rx="1.5" fill="#C26D00"/>
+    <text x="258" y="0" class="legend">多市场与直连</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LAYER 4 (TOP): MULTI-MARKET & GREEN DIRECT CONNECT ==================== -->
+  <rect x="24" y="52" width="868" height="102" rx="5" fill="#F7F8FA" stroke="#F0D09A" stroke-width="1.2"/>
+  <path d="M29,52 H52 V154 H29 Q24,154 24,149 V57 Q24,52 29,52 Z" fill="#C26D00"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="74">L4</text>
+    <text x="38" y="90">多</text>
+    <text x="38" y="104">元</text>
+    <text x="38" y="118">市</text>
+    <text x="38" y="132">场</text>
+  </g>
+
+  <g transform="translate(62, 60)">
+    <rect width="198" height="86" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.2"/>
+    <rect width="198" height="3.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="10" y="21" class="card-hd" fill="#0D7A5F">电力需求响应（削峰/填谷）</text>
+    <text x="10" y="39" class="body">• 削峰：(Q<tspan baseline-shift="sub" class="sub">基线</tspan> − Q<tspan baseline-shift="sub" class="sub">实</tspan>)·P·(1 − α)</text>
+    <text x="10" y="54" class="body">• 允许偏差扣减参数 <tspan class="body-dk">α = 20%</tspan></text>
+    <text x="10" y="69" class="body">• 填谷按填谷基准价差正向激励</text>
+  </g>
+
+  <g transform="translate(270, 60)">
+    <rect width="198" height="86" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1.2"/>
+    <rect width="198" height="3.5" rx="1.5" fill="#0F52BA"/>
+    <text x="10" y="21" class="card-hd" fill="#0F52BA">中长期与现货电能量市场</text>
+    <text x="10" y="39" class="body">• 独立主体身份报量报价出清</text>
+    <text x="10" y="54" class="body">• 原则上聚合<tspan class="body-dk">同一出清节点</tspan>资源</text>
+    <text x="10" y="69" class="body">• 购售电业务<tspan class="body-dk" fill="#D9480F">须持售电公司资质</tspan></text>
+  </g>
+
+  <g transform="translate(478, 60)">
+    <rect width="198" height="86" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1.2"/>
+    <rect width="198" height="3.5" rx="1.5" fill="#C26D00"/>
+    <text x="10" y="21" class="card-hd" fill="#C26D00">辅助服务市场（411 号文）</text>
+    <text x="10" y="39" class="body">• 参与二次调频 K<tspan baseline-shift="sub" class="sub">p</tspan> / 爬坡 / 备用</text>
+    <text x="10" y="54" class="body">• 357 号文明确<tspan class="body-dk">无歧视申报上限</tspan></text>
+    <text x="10" y="69" class="body">• 2027 目标 ≥20 GW · 2030 ≥50 GW</text>
+  </g>
+
+  <g transform="translate(686, 60)">
+    <rect width="198" height="86" rx="4" fill="#FFFFFF" stroke="#C2CEDB" stroke-width="1.2"/>
+    <rect width="198" height="3.5" rx="1.5" fill="#0F294A"/>
+    <text x="10" y="21" class="card-hd" fill="#0F294A">绿电直连（650 · 688 号文）</text>
+    <text x="10" y="39" class="body">• 单用户 1.0 → <tspan class="body-dk">园区/AIDC 多用户 2.0</tspan></text>
+    <text x="10" y="54" class="body">• 物理专线溯源破局 <tspan class="body-dk" fill="#0D7A5F">EU CBAM 2026</tspan></text>
+    <text x="10" y="69" class="body">• 自用 ≥60% · 绿电 ≥30% · 反送 ≤20%</text>
+  </g>
+
+  <!-- Corridor 3 -> 4 Upward Arrows -->
+  <line x1="161" y1="176" x2="161" y2="157" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="170" y="169" class="edge halo" fill="#0D7A5F">需求响应申报与执行</text>
+  <line x1="369" y1="176" x2="369" y2="157" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="577" y1="176" x2="577" y2="157" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="473" y="169" text-anchor="middle" class="edge halo" fill="#D9480F">调度通道报量报价与 AGC 秒级协同</text>
+
+  <!-- ==================== LAYER 3: 357 DUAL-CHANNEL & SECURITY BOUNDARY ==================== -->
+  <rect x="24" y="178" width="868" height="86" rx="5" fill="#FFFBF9" stroke="#D9480F" stroke-width="1.25" stroke-dasharray="5,2.5"/>
+  <path d="M29,178 H52 V264 H29 Q24,264 24,259 V183 Q24,178 29,178 Z" fill="#D9480F"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="201">L3</text>
+    <text x="38" y="218">双</text>
+    <text x="38" y="234">通</text>
+    <text x="38" y="250">道</text>
+  </g>
+
+  <g transform="translate(62, 186)">
+    <rect width="268" height="70" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.2"/>
+    <g transform="translate(10, 9)" stroke="#0D7A5F" stroke-width="1.4" fill="none">
+      <rect x="2" y="2" width="12" height="9" rx="1.5"/>
+      <line x1="5" y1="14" x2="11" y2="14"/>
+      <line x1="8" y1="11" x2="8" y2="14"/>
+    </g>
+    <text x="30" y="20" class="card-hd" fill="#0D7A5F">通道 A · 新型电力负荷管理系统</text>
+    <text x="12" y="38" class="body">• 面向<tspan class="body-dk">需求响应</tspan>及部分辅助服务品种接入</text>
+    <text x="12" y="53" class="body">• 下发邀约曲线，按户号核对实测与 CBL 基线</text>
+  </g>
+
+  <g transform="translate(346, 186)">
+    <rect width="538" height="70" rx="4" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.3"/>
+    <g transform="translate(10, 9)" stroke="#D9480F" stroke-width="1.4" fill="none">
+      <rect x="3" y="7" width="10" height="7" rx="1.5"/>
+      <path d="M5,7 V5 C5,3 6.3,2 8,2 C9.7,2 11,3 11,5 V7"/>
+    </g>
+    <text x="30" y="20" class="card-hd" fill="#D9480F">通道 B · 安全 II 区电力调度自动化系统（357 号文刚性安防）</text>
+    <rect x="378" y="7" width="148" height="16" rx="3" fill="#FFF1EC"/>
+    <text x="452" y="18" text-anchor="middle" class="pill" fill="#D9480F">正反向物理隔离 + 纵向加密</text>
+    <text x="12" y="38" class="body">• 面向<tspan class="body-dk">现货电能量市场与二次调频/爬坡</tspan>，直接接入电力调度自动化系统接受统一调度</text>
+    <text x="12" y="53" class="body">• 严守《电力监控系统安全防护规定》，全链路合规密码认证防篡改，同步参加电网应急演练</text>
+  </g>
+
+  <!-- Corridor 2 -> 3 Upward Arrows -->
+  <line x1="256" y1="286" x2="256" y2="267" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="264" y="280" class="edge halo" fill="#0F52BA">等效可行域 [P<tspan baseline-shift="sub" class="sub">min</tspan>, P<tspan baseline-shift="sub" class="sub">max</tspan>]</text>
+  <line x1="680" y1="286" x2="680" y2="267" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="688" y="280" class="edge halo" fill="#C26D00">纠偏后可信基线 CBL 与 ΔQ</text>
+
+  <!-- ==================== LAYER 2: VPP CLOUD & TWO CORE ALGORITHMS ==================== -->
+  <rect x="24" y="288" width="868" height="146" rx="5" fill="#F7F8FA" stroke="#B6D1F7" stroke-width="1.2"/>
+  <path d="M29,288 H52 V434 H29 Q24,434 24,429 V293 Q24,288 29,288 Z" fill="#0F52BA"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="328">L2</text>
+    <text x="38" y="345">聚</text>
+    <text x="38" y="359">合</text>
+    <text x="38" y="373">算</text>
+    <text x="38" y="387">法</text>
+  </g>
+
+  <g transform="translate(62, 297)">
+    <rect width="402" height="128" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.3"/>
+    <rect width="4" height="128" rx="2" fill="#0F52BA"/>
+    <g transform="translate(12, 10)" stroke="#0F52BA" stroke-width="1.4" fill="none">
+      <polygon points="8,1.5 14,5 14,11 8,14.5 2,11 2,5"/>
+      <line x1="2" y1="5" x2="8" y2="8.5"/>
+      <line x1="14" y1="5" x2="8" y2="8.5"/>
+      <line x1="8" y1="8.5" x2="8" y2="14.5"/>
+    </g>
+    <text x="33" y="21" class="card-hd" fill="#0F52BA">引擎 A · 聚合可调能力（可行域）动态评估引擎</text>
+    <text x="13" y="40" class="body">• <tspan class="body-dk">核心痛点</tspan>：海量异构设备多时段可行域 <tspan class="body-dk">Minkowski 和</tspan> 属 NP-hard 难题</text>
+    <text x="13" y="56" class="body">• <tspan class="body-dk">算法突破</tspan>：采用<tspan class="body-dk" fill="#0F52BA">虚拟电池（VB）内逼近 / Zonotope</tspan> 带状多面体包络</text>
+    <text x="13" y="72" class="body">• <tspan class="body-dk">物理耦合</tspan>：纳入建筑热力学惯性、室温舒适度与充电离开随机性</text>
+    <rect x="13" y="83" width="376" height="34" rx="3" fill="#EDF4FF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="201" y="97" text-anchor="middle" class="body-dk" fill="#0F294A">动态输出等效功率 [P<tspan baseline-shift="sub" class="sub">min</tspan>, P<tspan baseline-shift="sub" class="sub">max</tspan>] · 能量池 [E<tspan baseline-shift="sub" class="sub">min</tspan>, E<tspan baseline-shift="sub" class="sub">max</tspan>]</text>
+    <text x="201" y="110" text-anchor="middle" class="body" fill="#0F52BA">附 95% 履约置信安全裕度，严防中标违约巨额偏差罚款</text>
+  </g>
+
+  <g transform="translate(478, 297)">
+    <rect width="406" height="128" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.3"/>
+    <rect width="4" height="128" rx="2" fill="#C26D00"/>
+    <g transform="translate(12, 10)" stroke="#C26D00" stroke-width="1.4" fill="none">
+      <polyline points="1.5,11 4.5,6 7.5,9.5 11,3.5 14.5,7"/>
+      <line x1="1.5" y1="14" x2="14.5" y2="14" stroke-dasharray="2,1.5"/>
+    </g>
+    <text x="33" y="21" class="card-hd" fill="#C26D00">引擎 B · CBL 客户基线核定与反作弊审计引擎</text>
+    <text x="13" y="40" class="body">• <tspan class="body-dk">核定基准</tspan>：国标 <tspan class="body-dk">GB/T 37016</tspan> 调节日前 5 个连续同类型日均值（空调前1日）</text>
+    <text x="13" y="56" class="body">• <tspan class="body-dk" fill="#D9480F">作弊漏洞</tspan>：事前拉高基线 +10 MW 可虚报 20 MWh 骗补 <tspan class="body-dk" fill="#D9480F">12,800 元</tspan></text>
+    <rect x="13" y="66" width="380" height="51" rx="3" fill="#FFF7EB" stroke="#F0D09A" stroke-width="1"/>
+    <text x="23" y="80" class="body-dk" fill="#C26D00">三重反作弊技术防线：</text>
+    <text x="23" y="94" class="body">① 20 日长期分布 Z-score / IQR 异常突峰过滤   ② 事前 2–4h 窗口 ±20% 对称修正</text>
+    <text x="23" y="108" class="body">③ 气象（温湿/辐照）+ 未参与对照群的 <tspan class="body-dk">AI 相似日反事实预测</tspan> 精准纠偏</text>
+  </g>
+
+  <!-- Corridor 1 -> 2 Upward Encrypted Data Arrows -->
+  <line x1="161" y1="454" x2="161" y2="437" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <line x1="369" y1="454" x2="369" y2="437" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <line x1="577" y1="454" x2="577" y2="437" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <line x1="785" y1="454" x2="785" y2="437" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="473" y="449" text-anchor="middle" class="edge halo" fill="#0D7A5F">源头国密加密实时遥测（功率 / 电量 / SOC / 室温）</text>
+
+  <!-- ==================== LAYER 1 (BOTTOM): DISTRIBUTED EDGE RESOURCES ==================== -->
+  <rect x="24" y="458" width="868" height="124" rx="5" fill="#F7F8FA" stroke="#B9E0D2" stroke-width="1.2"/>
+  <path d="M29,458 H52 V582 H29 Q24,582 24,577 V463 Q24,458 29,458 Z" fill="#0D7A5F"/>
+  <g class="lane-lbl" text-anchor="middle">
+    <text x="38" y="492">L1</text>
+    <text x="38" y="509">边</text>
+    <text x="38" y="523">缘</text>
+    <text x="38" y="537">资</text>
+    <text x="38" y="551">源</text>
+  </g>
+
+  <g transform="translate(62, 466)">
+    <rect width="198" height="74" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.15"/>
+    <g transform="translate(10, 9)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <circle cx="8" cy="8" r="3"/>
+      <line x1="8" y1="2" x2="8" y2="3.5"/>
+      <line x1="8" y1="12.5" x2="8" y2="14"/>
+      <line x1="2" y1="8" x2="3.5" y2="8"/>
+      <line x1="12.5" y1="8" x2="14" y2="8"/>
+    </g>
+    <text x="30" y="20" class="card-hd" fill="#0D7A5F">分布式光伏集群</text>
+    <text x="11" y="38" class="body">• 工商业屋顶 / 园区分布式光伏</text>
+    <text x="11" y="53" class="body">• 负价时段柔性限发与余电聚合</text>
+    <text x="11" y="66" class="body" style="font-size:7.8px;" fill="#0D7A5F">可叠加 136 号文绿证分流交易</text>
+  </g>
+
+  <g transform="translate(270, 466)">
+    <rect width="198" height="74" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.15"/>
+    <g transform="translate(10, 9)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <rect x="2" y="4" width="12" height="9" rx="1.5"/>
+      <line x1="2" y1="7.5" x2="14" y2="7.5"/>
+      <line x1="6" y1="10.5" x2="10" y2="10.5"/>
+    </g>
+    <text x="30" y="20" class="card-hd" fill="#0D7A5F">工商业空调 / 可中断负荷</text>
+    <text x="11" y="38" class="body">• 中央空调冷水机组 / 冰蓄冷</text>
+    <text x="11" y="53" class="body">• 依托建筑热惯性短时柔性削峰</text>
+    <text x="11" y="66" class="body" style="font-size:7.8px;" fill="#0D7A5F">晚峰高价需求响应主力资源</text>
+  </g>
+
+  <g transform="translate(478, 466)">
+    <rect width="198" height="74" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.15"/>
+    <g transform="translate(10, 9)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <polygon points="9,1.5 4.5,8.5 8.5,8.5 7,14.5 12,7 8,7"/>
+    </g>
+    <text x="30" y="20" class="card-hd" fill="#0D7A5F">有序充电桩 / V2G 车网</text>
+    <text x="11" y="38" class="body">• 公共快充站与园区有序充电群</text>
+    <text x="11" y="53" class="body">• 午间负价填谷 + 晚峰 V2G 放电</text>
+    <text x="11" y="66" class="body" style="font-size:7.8px;" fill="#0D7A5F">高弹性功率调制适配调频爬坡</text>
+  </g>
+
+  <g transform="translate(686, 466)">
+    <rect width="198" height="74" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.15"/>
+    <g transform="translate(10, 9)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <rect x="2" y="4.5" width="11" height="8" rx="1"/>
+      <line x1="14.5" y1="7" x2="14.5" y2="10"/>
+      <line x1="5" y1="8.5" x2="10" y2="8.5"/>
+    </g>
+    <text x="30" y="20" class="card-hd" fill="#0D7A5F">分布式 / 用户侧储能</text>
+    <text x="11" y="38" class="body">• 楼宇/台区/工商业光储一体柜</text>
+    <text x="11" y="53" class="body">• 秒级兜底聚合负荷随机偏差</text>
+    <text x="11" y="66" class="body" style="font-size:7.8px;" fill="#0D7A5F">显著提升 VPP 整体 K<tspan baseline-shift="sub" class="sub">p</tspan> 性能</text>
+  </g>
+
+  <rect x="62" y="547" width="822" height="27" rx="3.5" fill="#EDF9F4" stroke="#B9E0D2" stroke-width="1"/>
+  <text x="473" y="564" text-anchor="middle" class="body-dk" fill="#0F294A">357 号文准入红线：<tspan fill="#D9480F">被聚合资源严禁重复入市</tspan> · <tspan fill="#D9480F">单一营销户号不得同时被 ≥2 家 VPP 聚合</tspan> · 边缘终端源头合规加密防篡改</text>
+
+  <!-- Dedicated Right Corridor: Settlement & Dispatch Return (cleanly attached to L4 & L1 outer frames) -->
+  <path d="M892,103 H920 V512 H895" fill="none" stroke="#0F294A" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <g transform="translate(933, 307) rotate(-90)">
+    <text x="0" y="0" text-anchor="middle" class="edge halo" fill="#0F294A">市场收益清分与考核返还：按户号调节贡献度 I<tspan baseline-shift="sub" class="sub">资源</tspan>% 分润</text>
+  </g>
+</svg>
+</body>
+</html>

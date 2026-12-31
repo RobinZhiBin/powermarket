@@ -1,0 +1,21 @@
+# Secrets & runtime environment files (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+
+# TLS certificates & private keys
+tls/
+deploy/tls/
+*.pem
+*.key
+
+# OS & Python cache / runtime artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/

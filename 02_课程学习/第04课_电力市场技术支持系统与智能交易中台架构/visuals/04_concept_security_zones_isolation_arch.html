@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>电力现货运营侧“安全 I / II / III 区 + 安全接入区”物理隔离与协议转换系统图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.0px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .sub { font-size: 8.8px; font-weight: 600; fill: #0F294A; }
+  .legend { font-size: 8.5px; font-weight: 500; fill: #4E5256; }
+  .zone-hd { font-size: 10.0px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .zone-sub { font-size: 7.9px; font-weight: 600; fill: #575B5F; text-anchor: middle; }
+  .card-hd { font-size: 9.2px; font-weight: 700; fill: #111111; }
+  .body { font-size: 7.9px; font-weight: 400; fill: #464B50; }
+  .body-dk { font-size: 8.0px; font-weight: 700; fill: #111111; }
+  .tag { font-size: 7.7px; font-weight: 700; text-anchor: middle; }
+  .edge { font-size: 7.8px; font-weight: 700; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.2px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <text x="20" y="27" class="title">电力现货运营侧“安全 I / II / III 区 + 安全接入区”物理隔离与协议转换系统图</text>
+  <g transform="translate(626, 25)">
+    <rect x="0" y="-7" width="8.5" height="7.5" rx="1.5" fill="#D9480F"/>
+    <text x="11" y="0" class="legend">安全 I 区</text>
+    <rect x="64" y="-7" width="8.5" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="75" y="0" class="legend">安全 II 区</text>
+    <rect x="132" y="-7" width="8.5" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="143" y="0" class="legend">安全 III 区</text>
+    <rect x="204" y="-7" width="8.5" height="7.5" rx="1.5" fill="#C26D00"/>
+    <text x="215" y="0" class="legend">安全接入区</text>
+  </g>
+  <line x1="20" y1="38" x2="940" y2="38" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="20" y="53" class="sub">国家发改委 27 号令（2025.1.1 施行）：安全分区 · 网络专用 · 横向隔离 · 纵向认证 · 安全免疫 · 态势感知（取代 2014 年 14 号令）</text>
+
+  <!-- ==================== ZONE I (LEFT): x=20..192, y=64..444 ==================== -->
+  <rect x="20" y="64" width="172" height="380" rx="5" fill="#FDF7F5" stroke="#E8B4A2" stroke-width="1.2"/>
+  <path d="M25,64 H187 Q192,64 192,69 V92 H20 V69 Q20,64 25,64 Z" fill="#D9480F"/>
+  <text x="106" y="82" class="zone-hd">安全 I 区（实时控制区）</text>
+  <text x="106" y="106" class="zone-sub">电力调度机构 · 实时子网</text>
+
+  <!-- Card I-1: EMS / SCADA -->
+  <g transform="translate(29, 114)">
+    <rect width="154" height="66" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1"/>
+    <!-- Minimalist pulse icon -->
+    <path d="M9,18 H13 L15,12 L18,22 L20,16 H23" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="28" y="20" class="card-hd" fill="#D9480F">EMS / SCADA</text>
+    <text x="10" y="37" class="body">• 全网遥测遥信 <tspan class="body-dk">2–4 s</tspan></text>
+    <text x="10" y="52" class="body">• IEC 104 / DL/T 476 专网规约</text>
+  </g>
+
+  <!-- Card I-2: AGC -->
+  <g transform="translate(29, 190)">
+    <rect width="154" height="68" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1"/>
+    <!-- Minimalist sliders icon -->
+    <line x1="10" y1="14" x2="22" y2="14" stroke="#D9480F" stroke-width="1.3"/>
+    <circle cx="14" cy="14" r="2.2" fill="#D9480F"/>
+    <line x1="10" y1="20" x2="22" y2="20" stroke="#D9480F" stroke-width="1.3"/>
+    <circle cx="19" cy="20" r="2.2" fill="#D9480F"/>
+    <text x="28" y="20" class="card-hd" fill="#D9480F">AGC 自动发电控制</text>
+    <text x="10" y="37" class="body">• <tspan class="body-dk">4 s</tspan> 闭环控制频率与联络线</text>
+    <text x="10" y="52" class="body">• 执行 II 区下发 SCED 基准点</text>
+  </g>
+
+  <!-- Card I-3: AVC / WAMS -->
+  <g transform="translate(29, 268)">
+    <rect width="154" height="66" rx="4" fill="#FFFFFF" stroke="#E8B4A2" stroke-width="1"/>
+    <circle cx="16" cy="17" r="5.5" fill="none" stroke="#D9480F" stroke-width="1.3"/>
+    <circle cx="16" cy="17" r="1.8" fill="#D9480F"/>
+    <text x="28" y="20" class="card-hd" fill="#D9480F">AVC / WAMS · PMU</text>
+    <text x="10" y="37" class="body">• 广域同步相量 <tspan class="body-dk">20 ms</tspan> 刷新</text>
+    <text x="10" y="52" class="body">• 一次设备直接控制最高安级</text>
+  </g>
+
+  <!-- Longitudinal Encryption Gateway inside bottom of Zone I -->
+  <g transform="translate(29, 350)">
+    <rect width="154" height="82" rx="4" fill="#0F294A"/>
+    <!-- Lock icon -->
+    <rect x="11" y="16" width="10" height="8" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+    <path d="M13,16 V13 A3,3 0 0,1 19,13 V16" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+    <text x="27" y="22" font-size="8.8px" font-weight="700" fill="#FFFFFF">纵向加密认证装置</text>
+    <text x="10" y="40" font-size="7.7px" fill="#D0DCE8">• 广域专网边界国密加密认证</text>
+    <text x="10" y="54" font-size="7.7px" fill="#D0DCE8">• 分布式电力调度数字证书</text>
+    <text x="10" y="68" font-size="7.7px" fill="#F6C88B">• 严禁跨区纵向交叉联接</text>
+  </g>
+
+  <!-- ==================== LOGICAL FIREWALL BETWEEN ZONE I & II (x=192..224) ==================== -->
+  <line x1="208" y1="108" x2="208" y2="432" stroke="#C26D00" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="197" y="266" width="22" height="78" rx="3" fill="#FFF9F0" stroke="#C26D00" stroke-width="1"/>
+  <g font-size="7.5px" font-weight="700" fill="#C26D00" text-anchor="middle">
+    <text x="208" y="281">逻</text>
+    <text x="208" y="293">辑</text>
+    <text x="208" y="305">防</text>
+    <text x="208" y="317">火</text>
+    <text x="208" y="329">墙</text>
+  </g>
+  <!-- Bi-directional controlled arrows between I and II -->
+  <line x1="192" y1="148" x2="222" y2="148" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="208" y="142" class="edge halo" fill="#0F52BA" text-anchor="middle">遥测</text>
+  <line x1="224" y1="224" x2="194" y2="224" stroke="#D9480F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="208" y="218" class="edge halo" fill="#D9480F" text-anchor="middle">基点</text>
+
+  <!-- ==================== ZONE II (MID-LEFT): x=224..456, y=64..444 ==================== -->
+  <rect x="224" y="64" width="232" height="380" rx="5" fill="#F4F7FC" stroke="#B6D1F7" stroke-width="1.2"/>
+  <path d="M229,64 H451 Q456,64 456,69 V92 H224 V69 Q224,64 229,64 Z" fill="#0F52BA"/>
+  <text x="340" y="82" class="zone-hd">安全 II 区（非控制生产区）</text>
+  <text x="340" y="106" class="zone-sub">D5000 / 新一代调控现货支持系统 · 非实时子网</text>
+
+  <!-- Card II-1: CIM/E + SE -->
+  <g transform="translate(234, 114)">
+    <rect width="212" height="68" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <rect x="9" y="11" width="12" height="10" rx="1.5" fill="none" stroke="#0F52BA" stroke-width="1.3"/>
+    <line x1="12" y1="16" x2="18" y2="16" stroke="#0F52BA" stroke-width="1.2"/>
+    <text x="26" y="20" class="card-hd" fill="#0F52BA">全网建模与状态估计 (SE)</text>
+    <text x="10" y="37" class="body">• <tspan class="body-dk">CIM/E (GB/T 30149)</tspan> 全网拓扑拼接</text>
+    <text x="10" y="52" class="body">• SE 每 <tspan class="body-dk">1 min</tspan> 刷新 · 坏数据辨识与量测校正</text>
+  </g>
+
+  <!-- Card II-2: SCUC / RUC / SCED -->
+  <g transform="translate(234, 192)">
+    <rect width="212" height="74" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.3"/>
+    <rect width="212" height="3" rx="1" fill="#0F52BA"/>
+    <polygon points="15,11 21,21 9,21" fill="none" stroke="#0F52BA" stroke-width="1.3"/>
+    <text x="26" y="21" class="card-hd" fill="#0F52BA">大规模 SCUC / RUC / SCED 求解器</text>
+    <text x="10" y="38" class="body">• 96 时段 MILP (Gap≤0.1%) + LP + Pricing Run</text>
+    <text x="10" y="53" class="body">• 输出 96 点 <tspan class="body-dk">节点电价 LMP</tspan> 与机组中标曲线</text>
+    <text x="10" y="67" class="body">• SLA 红线：日前 ≤30 min · 实时 &lt;2 min</text>
+  </g>
+
+  <!-- Card II-3: AC N-1 Security Check -->
+  <g transform="translate(234, 276)">
+    <rect width="212" height="74" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <path d="M15,11 L21,14 V19 C21,22 18,24 15,25 C12,24 9,22 9,19 V14 Z" fill="none" stroke="#0F52BA" stroke-width="1.3"/>
+    <text x="26" y="21" class="card-hd" fill="#0F52BA">基态 AC 潮流与 N-1 安全校核</text>
+    <text x="10" y="38" class="body">• DC-OPF ↔ 基态 AC 与预想故障集 N-1 迭代</text>
+    <text x="10" y="53" class="body">• 越限断面回写 <tspan class="body-dk">PTDF 割平面</tspan>（2–4 轮收敛）</text>
+    <text x="10" y="67" class="body">• 保障电压、热稳与暂态物理安全底线</text>
+  </g>
+
+  <!-- Card II-4: Boundary & Heating Check -->
+  <g transform="translate(234, 360)">
+    <rect width="212" height="72" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="10" y="19" class="card-hd" fill="#0F294A">事前边界发布与在线核查</text>
+    <text x="10" y="36" class="body">• 母线/风光预测 · 检修计划 · 断面限额 · 必开必停</text>
+    <text x="10" y="51" class="body">• 供热机组<tspan class="body-dk">“以热定电”</tspan>在线核查（山东 19.2.3）</text>
+    <text x="10" y="65" class="body">• 独立第三方标准算例校验与并列双活容灾</text>
+  </g>
+
+  <!-- ==================== CENTRAL PHYSICAL ISOLATION BARRIER (x=468..648) ==================== -->
+  <line x1="558" y1="68" x2="558" y2="444" stroke="#D9480F" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <rect x="470" y="64" width="176" height="24" rx="4" fill="#D9480F"/>
+  <text x="558" y="80" class="zone-hd" style="font-size:8.7px;">电力专用横向物理单向隔离带</text>
+
+  <!-- FORWARD ISOLATION DEVICE (II -> III): y=104..246 -->
+  <line x1="456" y1="176" x2="471" y2="176" stroke="#0F52BA" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="644" y1="176" x2="659" y2="176" stroke="#0F52BA" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <g transform="translate(472, 104)">
+    <rect width="172" height="142" rx="5" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.6"/>
+    <rect width="172" height="24" rx="4" fill="#0F52BA"/>
+    <text x="86" y="15.5" font-size="8.6px" font-weight="700" fill="#FFFFFF" text-anchor="middle">正向物理隔离装置（II → III）</text>
+    <!-- Optical diode schematic -->
+    <rect x="10" y="32" width="152" height="24" rx="3" fill="#EEF4FD" stroke="#B6D1F7" stroke-width="0.9"/>
+    <text x="41" y="47" font-size="7.6px" font-weight="700" fill="#0F294A" text-anchor="middle">剥离 TCP/IP</text>
+    <polygon points="75,38 85,44 75,50" fill="#0F52BA"/>
+    <line x1="87" y1="38" x2="87" y2="50" stroke="#0F52BA" stroke-width="1.8"/>
+    <text x="125" y="47" font-size="7.6px" font-weight="700" fill="#0F52BA" text-anchor="middle">单向光闸重封</text>
+
+    <text x="10" y="72" class="body">• <tspan class="body-dk">物理单向无 TCP/IP 穿透</tspan></text>
+    <text x="10" y="87" class="body">• 高吞吐秒级透传纯有效载荷</text>
+    <text x="10" y="102" class="body">• 反向禁携任何应用层控制帧</text>
+    <line x1="10" y1="110" x2="162" y2="110" stroke="#E6E9ED" stroke-width="0.9"/>
+    <text x="10" y="123" class="body-dk" fill="#0F52BA">流出数据：运行边界 · 96 点 LMP</text>
+    <text x="10" y="135" class="body-dk" fill="#0F52BA">日前/实时中标曲线 · AGC 考核</text>
+  </g>
+
+  <!-- REVERSE ISOLATION DEVICE (III -> II): y=268..432 -->
+  <line x1="660" y1="350" x2="645" y2="350" stroke="#D9480F" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="472" y1="350" x2="457" y2="350" stroke="#D9480F" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <g transform="translate(472, 268)">
+    <rect width="172" height="164" rx="5" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.6"/>
+    <rect width="172" height="24" rx="4" fill="#D9480F"/>
+    <text x="86" y="15.5" font-size="8.6px" font-weight="700" fill="#FFFFFF" text-anchor="middle">反向物理隔离装置（III → II）</text>
+    <!-- Reverse diode + signature check schematic -->
+    <rect x="10" y="32" width="152" height="24" rx="3" fill="#FDECE8" stroke="#E8B4A2" stroke-width="0.9"/>
+    <text x="44" y="47" font-size="7.6px" font-weight="700" fill="#D9480F" text-anchor="middle">公钥验签放行</text>
+    <line x1="80" y1="38" x2="80" y2="50" stroke="#D9480F" stroke-width="1.8"/>
+    <polygon points="92,38 82,44 92,50" fill="#D9480F"/>
+    <text x="128" y="47" font-size="7.6px" font-weight="700" fill="#0F294A" text-anchor="middle">纯文本摆渡</text>
+
+    <text x="10" y="72" class="body">• <tspan class="body-dk" fill="#D9480F">彻底断开 TCP/IP</tspan>（仅文件摆渡）</text>
+    <text x="10" y="87" class="body">• 仅许<tspan class="body-dk">纯文本 / E 语言 (GB/T 30149)</tspan></text>
+    <text x="10" y="101" class="body">  及签名 JSON·XML，禁二进制脚本</text>
+    <text x="10" y="116" class="body">• <tspan class="body-dk">数字证书强制验签</tspan> + 内容强过滤</text>
+    <line x1="10" y1="125" x2="162" y2="125" stroke="#E6E9ED" stroke-width="0.9"/>
+    <text x="10" y="139" class="body-dk" fill="#D9480F">流入数据：预校验量价申报包</text>
+    <text x="10" y="152" class="body-dk" fill="#D9480F">中长期合约分解 · 注册参数变更</text>
+  </g>
+
+  <!-- ==================== ZONE III (RIGHT): x=660..940, y=64..444 ==================== -->
+  <rect x="660" y="64" width="280" height="380" rx="5" fill="#F3FAF7" stroke="#B9E0D2" stroke-width="1.2"/>
+  <path d="M665,64 H935 Q940,64 940,69 V92 H660 V69 Q660,64 665,64 Z" fill="#0D7A5F"/>
+  <text x="800" y="82" class="zone-hd">安全 III 区（生产管理区 · 等保三级）</text>
+  <text x="800" y="106" class="zone-sub">电力交易机构 + 电网企业 · 信息交互与计量结算</text>
+
+  <!-- Card III-1: Power Exchange Platform -->
+  <g transform="translate(670, 114)">
+    <rect width="260" height="88" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <rect x="10" y="11" width="11" height="10" rx="1.5" fill="none" stroke="#0D7A5F" stroke-width="1.3"/>
+    <line x1="10" y1="15" x2="21" y2="15" stroke="#0D7A5F" stroke-width="1.1"/>
+    <text x="27" y="20" class="card-hd" fill="#0D7A5F">电力交易平台（核心交易业务）</text>
+    <text x="10" y="37" class="body">• <tspan class="body-dk">一地注册、全国共享</tspan> · 唯一管理员+分级业务员</text>
+    <text x="10" y="52" class="body">• 日前多段报价单调性与限价合法性预校验</text>
+    <text x="10" y="67" class="body">• 中长期撮合 · 96 点日清月结与跨月追退补</text>
+    <text x="10" y="81" class="body">• 零售交易平台 · 市场信用评级与在线合规监管</text>
+  </g>
+
+  <!-- Card III-2: Information Disclosure (NEA 2024 No. 9) -->
+  <g transform="translate(670, 210)">
+    <rect width="260" height="102" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.2"/>
+    <rect width="260" height="3" rx="1" fill="#0D7A5F"/>
+    <text x="10" y="20" class="card-hd" fill="#0D7A5F">信息披露门户（国能发监管〔2024〕9 号）</text>
+    <text x="10" y="35" class="body">• 全国统一结构化标准 API · 查询 ≥2 年（山东封存 5 年）</text>
+    <text x="10" y="48" class="body">• 第 14 条法定<tspan class="body-dk">三类统一分类</tspan>（覆盖 6 类主体 130 条）</text>
+    <!-- 3 Statutory Categories -->
+    <g transform="translate(8, 56)">
+      <rect x="0" y="0" width="76" height="38" rx="3" fill="#F4F7FA" stroke="#CBD2D9" stroke-width="0.9"/>
+      <text x="38" y="15" class="tag" fill="#0F294A">公众信息</text>
+      <text x="38" y="29" font-size="7.1px" fill="#575B5F" text-anchor="middle">规则/信用/公告</text>
+
+      <rect x="84" y="0" width="80" height="38" rx="3" fill="#EEF4FD" stroke="#B6D1F7" stroke-width="0.9"/>
+      <text x="124" y="15" class="tag" fill="#0F52BA">公开信息</text>
+      <text x="124" y="29" font-size="7.1px" fill="#0F52BA" text-anchor="middle">事前/事中/LMP</text>
+
+      <rect x="172" y="0" width="72" height="38" rx="3" fill="#FEF4E5" stroke="#F0D09A" stroke-width="0.9"/>
+      <text x="208" y="15" class="tag" fill="#C26D00">特定信息</text>
+      <text x="208" y="29" font-size="7.1px" fill="#9A5600" text-anchor="middle">私有/合同/异议</text>
+    </g>
+  </g>
+
+  <!-- Card III-3: TMR Metering -->
+  <g transform="translate(670, 320)">
+    <rect width="260" height="72" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <circle cx="15" cy="16" r="5.5" fill="none" stroke="#0D7A5F" stroke-width="1.3"/>
+    <path d="M15,16 L18,13" stroke="#0D7A5F" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="26" y="20" class="card-hd" fill="#0D7A5F">TMR 关口电能量采集与拟合系统</text>
+    <text x="10" y="37" class="body">• <tspan class="body-dk">DL/T 448</tspan> 0.2S 主副表 + 北斗/GPS 标准对时</text>
+    <text x="10" y="52" class="body">• <tspan class="body-dk">DL/T 645</tspan> 15 min 整点冻结 · 5 级缺数拟合引擎</text>
+    <text x="10" y="65" class="body">• 营销/财务账单接口（数据保存 ≥10 年）</text>
+  </g>
+
+  <!-- Internet boundary tag at bottom of Zone III -->
+  <rect x="670" y="401" width="260" height="33" rx="4" fill="#0D7A5F"/>
+  <text x="800" y="415" font-size="8.0px" font-weight="700" fill="#FFFFFF" text-anchor="middle">互联网安全边界：HTTPS + 国密 SM2/SM3/SM4 + UKey</text>
+  <text x="800" y="427" font-size="7.4px" fill="#D5F2E7" text-anchor="middle">↔ 发电集团 / 售电公司 / 独立储能 / VPP 交易中台</text>
+
+  <!-- ==================== BOTTOM ROW: FIELD RTU + SAFETY ACCESS ZONE (y=470..584) ==================== -->
+  <!-- Vertical connector Zone I <-> Field RTU -->
+  <line x1="106" y1="432" x2="106" y2="470" stroke="#0F294A" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <line x1="116" y1="470" x2="116" y2="446" stroke="#0F294A" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <text x="122" y="460" class="edge" fill="#0F294A">电力监控专网</text>
+
+  <!-- Bottom Left: Field Devices (x=20..216, y=472..582) -->
+  <rect x="20" y="472" width="196" height="110" rx="5" fill="#F4F6F8" stroke="#CBD2D9" stroke-width="1.2"/>
+  <text x="118" y="493" class="card-hd" fill="#0F294A" text-anchor="middle">变电站与统调电厂一次/二次设备</text>
+  <text x="32" y="514" class="body">• 统调火电/水电/集中式风光站 RTU / DCS</text>
+  <text x="32" y="530" class="body">• 经纵向加密认证网关接入电力监控专网</text>
+  <text x="32" y="546" class="body">• 独立信道、独立设备，物理隔离公网与内网</text>
+  <text x="32" y="566" class="body-dk" fill="#0F294A">物理边界：高可信封闭控制环境</text>
+
+  <!-- Bottom Right: Safety Access Zone (Order 27 New Feature! x=232..940, y=472..582) -->
+  <rect x="232" y="472" width="708" height="110" rx="5" fill="#FFF9F0" stroke="#F0D09A" stroke-width="1.3"/>
+  <path d="M237,472 H258 V582 H237 Q232,582 232,577 V477 Q232,472 237,472 Z" fill="#C26D00"/>
+  <g font-size="8.6px" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="245" y="497">安</text>
+    <text x="245" y="512">全</text>
+    <text x="245" y="527">接</text>
+    <text x="245" y="542">入</text>
+    <text x="245" y="557">区</text>
+  </g>
+
+  <text x="270" y="491" class="card-hd" fill="#C26D00">27 号令核心新增（第 6、9、14 条）：面向新型并网主体的“安全接入区”边缘通道</text>
+
+  <!-- Flow inside Safety Access Zone (Right to Left -> Up into Zone II!) -->
+  <!-- Step 1 (Right): DER / BESS / VPP -->
+  <g transform="translate(724, 502)">
+    <rect width="204" height="68" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1.1"/>
+    <text x="10" y="18" class="card-hd" fill="#0F294A">新型并网主体（公网/非专网终端）</text>
+    <text x="10" y="34" class="body">• 分布式光伏 / 分散式风电群调群控</text>
+    <text x="10" y="48" class="body">• 独立储能 / 负荷聚合商 / 虚拟电厂 (VPP)</text>
+    <text x="10" y="62" class="body">• 终端分散、不具备物理访问控制条件</text>
+  </g>
+
+  <!-- Arrow Right -> Mid-Right -->
+  <line x1="724" y1="536" x2="694" y2="536" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Step 2: Public VPN / 5G Encrypted Channel -->
+  <g transform="translate(554, 502)">
+    <rect width="138" height="68" rx="4" fill="#FFFFFF" stroke="#F0D09A" stroke-width="1.1"/>
+    <text x="69" y="20" class="card-hd" fill="#C26D00" text-anchor="middle">边界加密通信通道</text>
+    <text x="10" y="37" class="body">• 公网 VPN / 5G 专网切片</text>
+    <text x="10" y="51" class="body">• 终端身份国密认证加密</text>
+    <text x="10" y="64" class="body">• 分钟级量测与调节指令</text>
+  </g>
+
+  <!-- Arrow Mid-Right -> Mid-Left -->
+  <line x1="554" y1="536" x2="526" y2="536" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Step 3: Access Zone Security Monitoring -->
+  <g transform="translate(394, 502)">
+    <rect width="130" height="68" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.2"/>
+    <text x="65" y="20" class="card-hd" fill="#C26D00" text-anchor="middle">安全接入区前置</text>
+    <text x="10" y="37" class="body">• 边界防护与流量清洗</text>
+    <text x="10" y="51" class="body">• VPP 聚合网关与监测</text>
+    <text x="10" y="64" class="body">• 动态评估与异常阻断</text>
+  </g>
+
+  <!-- Arrow Mid-Left -> Left Isolation Box -->
+  <line x1="394" y1="536" x2="368" y2="536" stroke="#D9480F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- Step 4: Mandatory Unidirectional Isolation into Production Control Area -->
+  <g transform="translate(270, 502)">
+    <rect width="96" height="68" rx="4" fill="#FDECE8" stroke="#D9480F" stroke-width="1.3"/>
+    <text x="48" y="22" font-size="8.4px" font-weight="700" fill="#D9480F" text-anchor="middle">横向单向</text>
+    <text x="48" y="35" font-size="8.4px" font-weight="700" fill="#D9480F" text-anchor="middle">物理隔离装置</text>
+    <text x="48" y="51" font-size="7.3px" fill="#575B5F" text-anchor="middle">第 9 条刚性要求</text>
+    <text x="48" y="62" font-size="7.3px" fill="#D9480F" font-weight="700" text-anchor="middle">受控汇入控制大区</text>
+  </g>
+
+  <!-- Upward vertical connection from Safety Access Isolation Box straight into Zone II! -->
+  <line x1="318" y1="502" x2="318" y2="446" stroke="#D9480F" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="325" y="461" class="edge halo" fill="#D9480F">安全汇入 II 区（严禁直连 I 区）</text>
+</svg>
+</body>
+</html>

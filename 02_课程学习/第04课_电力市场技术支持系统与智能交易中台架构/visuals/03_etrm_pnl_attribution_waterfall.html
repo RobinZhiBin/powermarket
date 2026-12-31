@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>100 MW 风光场站单日七项穿透式 PnL 盈亏归因瀑布与 24 时段量价结构</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.6px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .sub { font-size: 9.0px; font-weight: 400; fill: #575B5F; }
+  .sec { font-size: 10.8px; font-weight: 700; fill: #0F294A; }
+  .val { font-size: 9.0px; font-weight: 700; text-anchor: middle; }
+  .val-sub { font-size: 7.9px; font-weight: 500; fill: #575B5F; text-anchor: middle; }
+  .cat { font-size: 8.6px; font-weight: 700; fill: #111111; text-anchor: middle; }
+  .cat-sub { font-size: 7.7px; font-weight: 500; fill: #575B5F; text-anchor: middle; }
+  .tick { font-size: 8.0px; font-weight: 500; fill: #666C72; }
+  .annot { font-size: 8.1px; font-weight: 600; fill: #33383E; }
+  .legend { font-size: 8.1px; font-weight: 500; fill: #4E5256; }
+  .note-l { font-size: 8.0px; font-weight: 500; fill: #575B5F; text-anchor: start; }
+  .note-r { font-size: 8.0px; font-weight: 500; fill: #575B5F; text-anchor: end; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.3px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <text x="24" y="27" class="title">100 MW 风光场站单日七项穿透式 PnL 盈亏归因瀑布与 24 时段量价结构</text>
+  <text x="24" y="43" class="sub">单日上网 1,050.00 MWh · 中长期锁仓 684.00 MWh (65.14%) · 136 机制电量 525.00 MWh (394.90 元/MWh) · 三部制 ≡ 双 CfD 闭环残差 0.00 元</text>
+  <line x1="24" y1="52" x2="936" y2="52" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TOP PANEL: 7-COMPONENT PNL WATERFALL ==================== -->
+  <text x="24" y="70" class="sec">① 七项穿透式 PnL 盈亏归因瀑布图（Dataset #4C · 精准闭环至官方账单 390,237.50 元）</text>
+  <text x="936" y="70" class="annot" fill="#0D7A5F" text-anchor="end">闭环残差 = 0.00 元 · 较无策略实时裸奔净增收 +142,112.50 元</text>
+
+  <!-- Waterfall Grid (y: 92..312 for 44万..0 => 50px per 10万) -->
+  <g stroke="#ECEFF2" stroke-width="0.9">
+    <line x1="68" y1="112" x2="928" y2="112"/>
+    <line x1="68" y1="162" x2="928" y2="162"/>
+    <line x1="68" y1="212" x2="928" y2="212"/>
+    <line x1="68" y1="262" x2="928" y2="262"/>
+    <line x1="68" y1="312" x2="928" y2="312" stroke="#CBD2D9" stroke-width="1.2"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="62" y="115">40 万</text>
+    <text x="62" y="165">30 万</text>
+    <text x="62" y="215">20 万</text>
+    <text x="62" y="265">10 万</text>
+    <text x="62" y="315">0 元</text>
+  </g>
+  <text x="24" y="92" class="tick" fill="#575B5F">单位：万元</text>
+
+  <!-- Overhead Spanning Bracket for Pure Trading Alpha (Cols 2..5: x=199..581) -->
+  <path d="M199,104 V96 H581 V104" fill="none" stroke="#0F52BA" stroke-width="1.2"/>
+  <text x="390" y="92" class="annot halo" fill="#0F52BA" text-anchor="middle" style="font-size:8.7px;">纯交易能力 Alpha（② + ③a + ③b + ③c）= +76,752.50 元（+73.10 元/MWh · 100% 留存）</text>
+
+  <!-- Connector dashed bridges between steps -->
+  <g stroke="#9AA5B1" stroke-width="1" stroke-dasharray="2.5,2">
+    <line x1="157" y1="187.9" x2="199" y2="187.9"/>
+    <line x1="263" y1="156.0" x2="305" y2="156.0"/>
+    <line x1="369" y1="150.3" x2="411" y2="150.3"/>
+    <line x1="475" y1="151.3" x2="517" y2="151.3"/>
+    <line x1="581" y1="149.6" x2="623" y2="149.6"/>
+    <line x1="687" y1="107.9" x2="729" y2="107.9"/>
+    <line x1="793" y1="116.9" x2="835" y2="116.9"/>
+  </g>
+
+  <!-- Col 1: ① 物理实时基准 (0 -> 248,125 => y: 187.9..312.0, h=124.1) -->
+  <rect x="93" y="187.9" width="64" height="124.1" rx="2" fill="#0F294A"/>
+  <text x="125" y="175" class="val" fill="#0F294A">+248,125</text>
+  <text x="125" y="184.5" class="val-sub">+236.31/MWh</text>
+  <text x="125" y="252" fill="#FFFFFF" font-size="8.2px" font-weight="600" text-anchor="middle">63.58%</text>
+
+  <!-- Col 2: ② 中长期 CfD (248,125 -> 311,975 => y: 156.0..187.9, h=31.9) -->
+  <rect x="199" y="156.0" width="64" height="31.9" rx="2" fill="#0D7A5F"/>
+  <text x="231" y="141" class="val" fill="#0D7A5F">+63,850</text>
+  <text x="231" y="151" class="val-sub">+60.81/MWh</text>
+  <text x="231" y="175" fill="#FFFFFF" font-size="8.0px" font-weight="700" text-anchor="middle">16.36%</text>
+
+  <!-- Col 3: ③a 日前参与基线 (311,975 -> 323,325 => y: 150.3..156.0, h=5.7) -->
+  <rect x="305" y="150.3" width="64" height="5.7" rx="1" fill="#0F52BA"/>
+  <line x1="337" y1="138" x2="337" y2="150.3" stroke="#0F52BA" stroke-width="0.9"/>
+  <text x="337" y="126" class="val" fill="#0F52BA">+11,350</text>
+  <text x="337" y="135.5" class="val-sub">+10.81/MWh</text>
+
+  <!-- Col 4: ③b 预测误差 (323,325 -> 321,445 => y: 150.3..151.3, visible 3px block + downward callout) -->
+  <rect x="411" y="149.8" width="64" height="3.0" rx="1" fill="#D9480F"/>
+  <line x1="443" y1="152.8" x2="443" y2="173" stroke="#D9480F" stroke-width="0.9"/>
+  <text x="443" y="183.5" class="val" fill="#D9480F">−1,880.00</text>
+  <text x="443" y="193.5" class="val-sub">−1.79/MWh</text>
+
+  <!-- Col 5: ③c 主动套利 Alpha (321,445 -> 324,877.50 => y: 149.6..151.3, visible 3.4px block + upward callout) -->
+  <rect x="517" y="148.6" width="64" height="3.4" rx="1" fill="#0D7A5F"/>
+  <line x1="549" y1="138" x2="549" y2="148.6" stroke="#0D7A5F" stroke-width="0.9"/>
+  <text x="549" y="126" class="val" fill="#0D7A5F">+3,432.50</text>
+  <text x="549" y="135.5" class="val-sub">+3.27/MWh</text>
+
+  <!-- Col 6: ④a 136 机制差价 (324,877.50 -> 408,137.50 => y: 107.9..149.6, h=41.7) -->
+  <rect x="623" y="107.9" width="64" height="41.7" rx="2" fill="#C26D00"/>
+  <text x="655" y="94" class="val" fill="#C26D00">+83,260</text>
+  <text x="655" y="103.5" class="val-sub">+79.30/MWh</text>
+  <text x="655" y="132" fill="#FFFFFF" font-size="8.0px" font-weight="700" text-anchor="middle">21.34%</text>
+
+  <!-- Col 7: ④b 辅助与考核 (408,137.50 -> 390,237.50 => y: 107.9..116.9, h=9.0) -->
+  <rect x="729" y="107.9" width="64" height="9.0" rx="1.5" fill="#D9480F"/>
+  <line x1="761" y1="116.9" x2="761" y2="132" stroke="#D9480F" stroke-width="0.9"/>
+  <text x="761" y="142.5" class="val" fill="#D9480F">−17,900</text>
+  <text x="761" y="152.5" class="val-sub">−17.05/MWh</text>
+
+  <!-- Col 8: 官方账单实收 (0 -> 390,237.50 => y: 116.9..312.0, h=195.1) -->
+  <rect x="835" y="116.9" width="64" height="195.1" rx="2" fill="#0F294A"/>
+  <rect x="835" y="116.9" width="64" height="4" rx="1" fill="#0D7A5F"/>
+  <text x="867" y="103" class="val" fill="#0F294A" style="font-size:9.6px;">390,237.50</text>
+  <text x="867" y="113" class="val-sub" fill="#0D7A5F" font-weight="700">371.65 元/MWh</text>
+  <text x="867" y="216" fill="#FFFFFF" font-size="8.6px" font-weight="700" text-anchor="middle">100.00%</text>
+  <text x="867" y="229" fill="#B9E0D2" font-size="7.7px" font-weight="600" text-anchor="middle">残差 0.00 元</text>
+
+  <!-- Category Labels under Waterfall -->
+  <g>
+    <text x="125" y="327" class="cat">① 物理实时基准</text>
+    <text x="125" y="338" class="cat-sub">Σ Q_RT·P_RT</text>
+
+    <text x="231" y="327" class="cat">② 中长期 CfD</text>
+    <text x="231" y="338" class="cat-sub">Σ Q_C(P_C−P_DA)</text>
+
+    <text x="337" y="327" class="cat">③a 日前基线</text>
+    <text x="337" y="338" class="cat-sub">Σ Q_RT(P_DA−P_RT)</text>
+
+    <text x="443" y="327" class="cat">③b 预测误差</text>
+    <text x="443" y="338" class="cat-sub">Σ(Q_F−Q_RT)ΔP</text>
+
+    <text x="549" y="327" class="cat">③c 套利 Alpha</text>
+    <text x="549" y="338" class="cat-sub">Σ(Q_DA−Q_F)ΔP</text>
+
+    <text x="655" y="327" class="cat">④a 136 机制</text>
+    <text x="655" y="338" class="cat-sub">525×(394.9−均价)</text>
+
+    <text x="761" y="327" class="cat">④b 辅助考核</text>
+    <text x="761" y="338" class="cat-sub">−14.7k − 3.2k</text>
+
+    <text x="867" y="327" class="cat" fill="#0F294A">官方账单实收</text>
+    <text x="867" y="338" class="cat-sub" fill="#0D7A5F">七项精确闭合</text>
+  </g>
+
+  <!-- SECTION DIVIDER -->
+  <line x1="24" y1="352" x2="936" y2="352" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== BOTTOM LEFT: 24H QUANTITY & POSITION ==================== -->
+  <text x="24" y="371" class="sec">② 24 时段出力、合约锁仓与日前申报偏置（MW）</text>
+
+  <!-- Legend Left -->
+  <g transform="translate(24, 388)">
+    <rect x="0" y="-7" width="10" height="7" fill="#0F294A" fill-opacity="0.14" stroke="#0F294A" stroke-width="1.2"/>
+    <text x="14" y="0" class="legend">Q_RT 实际 1,050</text>
+    <line x1="100" y1="-3.5" x2="114" y2="-3.5" stroke="#0F52BA" stroke-width="2"/>
+    <text x="118" y="0" class="legend">Q_DA 中标 1,060</text>
+    <line x1="205" y1="-3.5" x2="219" y2="-3.5" stroke="#0D7A5F" stroke-width="1.8" stroke-dasharray="4,2"/>
+    <text x="223" y="0" class="legend">Q_C 合约 684 (65.1%)</text>
+  </g>
+
+  <!-- Highlight strategic windows on Left Plot (x: 56..456, y: 404..548) -->
+  <!-- 11..14h: x=247.3..299.5 -->
+  <rect x="247.3" y="404" width="52.2" height="144" fill="#EFF8F5"/>
+  <!-- 16..19h: x=334.3..386.4 -->
+  <rect x="334.3" y="404" width="52.1" height="144" fill="#FEF4E5"/>
+
+  <g stroke="#ECEFF2" stroke-width="0.8">
+    <line x1="56" y1="404" x2="456" y2="404"/>
+    <line x1="56" y1="440" x2="456" y2="440"/>
+    <line x1="56" y1="476" x2="456" y2="476"/>
+    <line x1="56" y1="512" x2="456" y2="512"/>
+    <line x1="56" y1="548" x2="456" y2="548" stroke="#CBD2D9"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="50" y="407">100</text>
+    <text x="50" y="443">75</text>
+    <text x="50" y="479">50</text>
+    <text x="50" y="515">25</text>
+    <text x="50" y="551">0</text>
+  </g>
+
+  <!-- Q_RT Area & Line -->
+  <polygon fill="#0F294A" fill-opacity="0.10" points="56.0,548.0 56.0,504.8 73.4,506.2 90.8,507.7 108.2,509.1 125.6,510.6 143.0,507.7 160.3,499.0 177.7,484.6 195.1,467.4 212.5,450.1 229.9,438.6 247.3,429.9 264.7,427.0 282.1,429.9 299.5,438.6 316.9,455.8 334.3,478.9 351.7,501.9 369.0,516.3 386.4,516.3 403.8,514.9 421.2,514.9 438.6,514.9 456.0,514.9 456.0,548.0"/>
+  <polyline fill="none" stroke="#0F294A" stroke-width="1.8" points="56.0,504.8 73.4,506.2 90.8,507.7 108.2,509.1 125.6,510.6 143.0,507.7 160.3,499.0 177.7,484.6 195.1,467.4 212.5,450.1 229.9,438.6 247.3,429.9 264.7,427.0 282.1,429.9 299.5,438.6 316.9,455.8 334.3,478.9 351.7,501.9 369.0,516.3 386.4,516.3 403.8,514.9 421.2,514.9 438.6,514.9 456.0,514.9"/>
+  <!-- Q_DA Line -->
+  <polyline fill="none" stroke="#0F52BA" stroke-width="1.9" points="56.0,503.4 73.4,507.0 90.8,509.1 108.2,509.8 125.6,509.8 143.0,507.0 160.3,499.0 177.7,484.6 195.1,467.4 212.5,447.2 229.9,431.4 247.3,424.2 264.7,421.3 282.1,424.2 299.5,432.8 316.9,455.8 334.3,483.2 351.7,506.2 369.0,520.6 386.4,520.6 403.8,516.3 421.2,514.2 438.6,514.9 456.0,515.6"/>
+  <!-- Q_C Line -->
+  <polyline fill="none" stroke="#0D7A5F" stroke-width="1.8" stroke-dasharray="4,2" points="56.0,516.3 73.4,516.3 90.8,519.2 108.2,519.2 125.6,519.2 143.0,519.2 160.3,516.3 177.7,507.7 195.1,499.0 212.5,487.5 229.9,473.1 247.3,467.4 264.7,464.5 282.1,467.4 299.5,476.0 316.9,490.4 334.3,507.7 351.7,522.1 369.0,530.7 386.4,530.7 403.8,530.7 421.2,530.7 438.6,527.8 456.0,527.8"/>
+
+  <!-- Callouts Left -->
+  <text x="273" y="415" class="annot halo" fill="#0F52BA" text-anchor="middle">午间多报 Q_DA&gt;Q_F</text>
+  <text x="273" y="510" class="annot halo" fill="#0D7A5F" text-anchor="middle">高锁仓护盘 +60,700 元</text>
+  <text x="364" y="468" class="annot halo" fill="#C26D00" text-anchor="middle">晚峰压报避险</text>
+
+  <!-- X-axis Left -->
+  <g class="tick" text-anchor="middle">
+    <text x="56" y="560">00h</text>
+    <text x="125.6" y="560">04h</text>
+    <text x="195.1" y="560">08h</text>
+    <text x="264.7" y="560">12h</text>
+    <text x="334.3" y="560">16h</text>
+    <text x="403.8" y="560">20h</text>
+    <text x="456" y="560">23h</text>
+  </g>
+  <text x="24" y="582" class="note-l">遗漏 ③a 项会导致账单对不平（缺口恰好 +11,350.00 元）；完整七项展开严格实现分厘零误差。</text>
+
+  <!-- ==================== BOTTOM RIGHT: 24H PRICE DUCK CURVE ==================== -->
+  <text x="492" y="371" class="sec">③ 24 时段合约价、日前与实时节点电价结构（元/MWh）</text>
+
+  <!-- Legend Right -->
+  <g transform="translate(492, 388)">
+    <line x1="0" y1="-3.5" x2="14" y2="-3.5" stroke="#0F294A" stroke-width="2"/>
+    <text x="18" y="0" class="legend">P_RT 实时 LMP</text>
+    <line x1="94" y1="-3.5" x2="108" y2="-3.5" stroke="#0F52BA" stroke-width="1.9"/>
+    <text x="112" y="0" class="legend">P_DA 日前 LMP</text>
+    <line x1="190" y1="-3.5" x2="204" y2="-3.5" stroke="#C26D00" stroke-width="1.8" stroke-dasharray="4,2"/>
+    <text x="208" y="0" class="legend">P_C 中长期合约价</text>
+  </g>
+
+  <!-- Highlight strategic windows on Right Plot (x: 524..924, y: 404..548, y(0)=533.6) -->
+  <rect x="715.3" y="404" width="52.2" height="144" fill="#EFF8F5"/>
+  <rect x="802.3" y="404" width="52.1" height="144" fill="#FEF4E5"/>
+
+  <g stroke="#ECEFF2" stroke-width="0.8">
+    <line x1="524" y1="404" x2="924" y2="404"/>
+    <line x1="524" y1="447.2" x2="924" y2="447.2"/>
+    <line x1="524" y1="490.4" x2="924" y2="490.4"/>
+    <line x1="524" y1="548" x2="924" y2="548" stroke="#CBD2D9"/>
+  </g>
+  <line x1="524" y1="533.6" x2="924" y2="533.6" stroke="#D9480F" stroke-width="1" stroke-dasharray="3,2"/>
+  <g class="tick" text-anchor="end">
+    <text x="518" y="407">900</text>
+    <text x="518" y="450.2">600</text>
+    <text x="518" y="493.4">300</text>
+    <text x="518" y="536.6" fill="#D9480F" font-weight="700">0</text>
+  </g>
+
+  <!-- P_C Dashed Amber -->
+  <polyline fill="none" stroke="#C26D00" stroke-width="1.7" stroke-dasharray="4,2" points="524.0,488.2 541.4,488.2 558.8,488.2 576.2,488.2 593.6,488.2 611.0,488.2 628.3,481.0 645.7,478.9 663.1,478.9 680.5,483.2 697.9,491.8 715.3,496.2 732.7,496.2 750.1,496.2 767.5,496.2 784.9,484.6 802.3,473.1 819.7,464.5 837.0,464.5 854.4,464.5 871.8,464.5 889.2,473.1 906.6,481.0 924.0,484.6"/>
+  <!-- P_DA Royal Blue -->
+  <polyline fill="none" stroke="#0F52BA" stroke-width="1.8" points="524.0,489.0 541.4,491.1 558.8,493.3 576.2,494.7 593.6,494.0 611.0,490.4 628.3,481.8 645.7,473.1 663.1,474.6 680.5,489.0 697.9,513.4 715.3,530.7 732.7,539.4 750.1,540.8 767.5,532.2 784.9,507.7 802.3,473.1 819.7,435.7 837.0,424.2 854.4,427.0 871.8,440.0 889.2,458.7 906.6,474.6 924.0,484.6"/>
+  <!-- P_RT Deep Navy -->
+  <polyline fill="none" stroke="#0F294A" stroke-width="2.0" points="524.0,489.7 541.4,491.8 558.8,494.0 576.2,495.4 593.6,492.6 611.0,488.2 628.3,479.6 645.7,469.5 663.1,476.0 680.5,493.3 697.9,520.6 715.3,538.6 732.7,543.7 750.1,544.4 767.5,537.2 784.9,510.6 802.3,467.4 819.7,425.6 837.0,415.5 854.4,419.8 871.8,437.1 889.2,460.2 906.6,476.0 924.0,486.1"/>
+
+  <!-- Callouts Right -->
+  <text x="741" y="523" class="annot halo" fill="#D9480F" text-anchor="middle">13h 跌至 −75 元</text>
+  <text x="741" y="458" class="annot halo" fill="#0D7A5F" text-anchor="middle">P_DA &gt; P_RT</text>
+  <text x="837" y="411" class="annot halo" fill="#0F294A" text-anchor="middle">18h 峰值 820 (P_RT&gt;P_DA)</text>
+
+  <!-- X-axis Right -->
+  <g class="tick" text-anchor="middle">
+    <text x="524" y="560">00h</text>
+    <text x="593.6" y="560">04h</text>
+    <text x="663.1" y="560">08h</text>
+    <text x="732.7" y="560">12h</text>
+    <text x="802.3" y="560">16h</text>
+    <text x="871.8" y="560">20h</text>
+    <text x="924" y="560">23h</text>
+  </g>
+  <text x="936" y="582" class="note-r">午间负价裸奔直亏 −16,800 元；主动偏置 ③c 净赚 +3,432.50 元完全覆盖预测拖累 ③b。</text>
+</svg>
+</body>
+</html>

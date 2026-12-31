@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>电力现货全周期时序闭环与安全分区 SCUC/SCED 协同管线</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .t-title { font-size: 16.5px; font-weight: 600; fill: #111111; letter-spacing: -0.2px; }
+  .t-sec   { font-size: 11.5px; font-weight: 600; fill: #111111; }
+  .t-phase { font-size: 11px; font-weight: 600; fill: #111111; }
+  .t-lane  { font-size: 11.5px; font-weight: 600; fill: #111111; }
+  .t-lane-sub { font-size: 9.5px; font-weight: 400; fill: #575B5F; }
+  .t-node  { font-size: 11px; font-weight: 600; fill: #111111; }
+  .t-node-blue { font-size: 11px; font-weight: 600; fill: #0F52BA; }
+  .t-sub   { font-size: 9px; font-weight: 400; fill: #575B5F; }
+  .t-iso   { font-size: 9.5px; font-weight: 500; fill: #D9480F; }
+  .t-edge  { font-size: 9px; font-weight: 500; fill: #575B5F; }
+  .t-edge-warn { font-size: 9px; font-weight: 600; fill: #D9480F; }
+  .t-row-hd { font-size: 11px; font-weight: 600; fill: #111111; }
+  .t-row-sub { font-size: 9px; font-weight: 400; fill: #575B5F; }
+  .t-cell  { font-size: 10px; font-weight: 400; fill: #111111; }
+  .t-cell-em { font-size: 10px; font-weight: 600; fill: #0F52BA; }
+  .t-legend { font-size: 10px; font-weight: 400; fill: #575B5F; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 960 600" width="960" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#575B5F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <!-- Seamless flat white ground -->
+  <rect x="0" y="0" width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Single declarative sentence-case heading -->
+  <text x="24" y="31" class="t-title">电力现货全周期时序闭环与安全分区 SCUC/SCED 协同管线</text>
+
+  <!-- Restrained inline legend (no boxes/pills) -->
+  <g transform="translate(650, 27)">
+    <rect x="0" y="-7.5" width="12" height="8" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.6" rx="1.5"/>
+    <text x="17" y="0" class="t-legend">核心出清引擎（II区）</text>
+    <line x1="138" y1="-3.5" x2="156" y2="-3.5" stroke="#D9480F" stroke-width="1.3" stroke-dasharray="4,2"/>
+    <text x="162" y="0" class="t-legend">安全隔离 / 越限割回写</text>
+  </g>
+
+  <!-- Top structural hairline -->
+  <line x1="24" y1="45" x2="936" y2="45" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Vertical phase column guides (broken cleanly across section header y=418..448) -->
+  <line x1="126" y1="45" x2="126" y2="418" stroke="#D8DCE0" stroke-width="1"/>
+  <line x1="334" y1="45" x2="334" y2="418" stroke="#E4E8EC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="616" y1="45" x2="616" y2="418" stroke="#E4E8EC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="772" y1="45" x2="772" y2="418" stroke="#E4E8EC" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <line x1="126" y1="444" x2="126" y2="588" stroke="#D8DCE0" stroke-width="1"/>
+  <line x1="334" y1="444" x2="334" y2="588" stroke="#E4E8EC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="616" y1="444" x2="616" y2="588" stroke="#E4E8EC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="772" y1="444" x2="772" y2="588" stroke="#E4E8EC" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Phase column headers -->
+  <text x="24"  y="62" class="t-lane-sub">安全分区 / 层级</text>
+  <text x="230" y="62" text-anchor="middle" class="t-phase">D-1 竞价日 · 披露与申报</text>
+  <text x="475" y="62" text-anchor="middle" class="t-phase">D-1 日前集中出清与安全校核</text>
+  <text x="694" y="62" text-anchor="middle" class="t-phase">D 运行日 · 实时滚动</text>
+  <text x="854" y="62" text-anchor="middle" class="t-phase">D+1 → M+1 日清月结</text>
+  <line x1="24" y1="72" x2="936" y2="72" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Horizontal swimlane separators -->
+  <line x1="24" y1="138" x2="936" y2="138" stroke="#E4E8EC" stroke-width="1"/>
+  <line x1="24" y1="214" x2="936" y2="214" stroke="#D9480F" stroke-width="1.1" stroke-dasharray="5,3"/>
+  <line x1="24" y1="348" x2="936" y2="348" stroke="#E4E8EC" stroke-width="1"/>
+  <line x1="24" y1="418" x2="936" y2="418" stroke="#B8C0C8" stroke-width="1"/>
+
+  <!-- Isolation boundary label with clean white knockout (zero overlap with arrows) -->
+  <rect x="292" y="206" width="260" height="16" fill="#FFFFFF"/>
+  <text x="422" y="217.5" text-anchor="middle" class="t-iso">正向 / 反向物理隔离与纵向加密边界（III 区 ↔ II 区）</text>
+
+  <!-- Swimlane labels (Left column) -->
+  <g>
+    <text x="24" y="102" class="t-lane">市场主体</text>
+    <text x="24" y="116" class="t-lane-sub">发电 · 售电 · 新能源</text>
+
+    <text x="24" y="172" class="t-lane">安全 III 区</text>
+    <text x="24" y="186" class="t-lane-sub">电力交易平台</text>
+
+    <text x="24" y="274" class="t-lane" style="fill:#0F52BA">安全 II 区</text>
+    <text x="24" y="288" class="t-lane-sub">调度现货出清引擎</text>
+    <text x="24" y="301" class="t-lane-sub">D5000 / 新一代调度</text>
+
+    <text x="24" y="378" class="t-lane">安全 I 区 / 计量</text>
+    <text x="24" y="392" class="t-lane-sub">SCADA·AGC &amp; TMR</text>
+  </g>
+
+  <!-- ==================== FLOW CONNECTORS (drawn behind/cleanly to nodes) ==================== -->
+  <!-- 1. 事前披露 -> 市场主体申报 -->
+  <path d="M 182 152 L 182 128" fill="none" stroke="#575B5F" stroke-width="1.15" marker-end="url(#arr-gray)"/>
+  <!-- 2. 市场主体申报 -> 申报校验 -->
+  <path d="M 281 128 L 281 151" fill="none" stroke="#575B5F" stroke-width="1.15" marker-end="url(#arr-gray)"/>
+  <!-- 3. 申报校验 -> SCUC (crosses forward isolation) -->
+  <path d="M 281 196 L 281 257 L 339 257" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <text x="288" y="241" text-anchor="start" class="t-edge" style="fill:#0F52BA">正向隔离</text>
+
+  <!-- 4. SCUC -> RUC -> SCED -->
+  <path d="M 422 257 L 433 257" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <path d="M 505 257 L 516 257" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <!-- 5. SCED -> AC N-1 check -> feedback cut to SCUC -->
+  <path d="M 563 282 L 563 302" fill="none" stroke="#575B5F" stroke-width="1.2" marker-end="url(#arr-gray)"/>
+  <path d="M 384 321 L 366 321 L 366 284" fill="none" stroke="#D9480F" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <text x="415" y="295" text-anchor="middle" class="t-edge-warn halo">越限割约束回写迭代</text>
+
+  <!-- 6. SCED -> 发布日前结果 (crosses reverse isolation) -->
+  <path d="M 563 232 L 563 198" fill="none" stroke="#0F52BA" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+  <text x="570" y="226" text-anchor="start" class="t-edge" style="fill:#0F52BA">反向隔离</text>
+
+  <!-- 7. SCED -> 实时滚动 SCED -->
+  <path d="M 608 257 L 626 257" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <!-- 8. 发布日前结果 -> 日清分与月结 (horizontal through empty Col 3 Lane 2) -->
+  <path d="M 606 171 L 784 171" fill="none" stroke="#575B5F" stroke-width="1.15" marker-end="url(#arr-gray)"/>
+  <text x="694" y="165" text-anchor="middle" class="t-edge halo">日前出清量价</text>
+
+  <!-- 9. 实时滚动 SCED -> 日清分与月结 (routed in clean corridor x=774) -->
+  <path d="M 760 257 L 774 257 L 774 185 L 784 185" fill="none" stroke="#0F52BA" stroke-width="1.25" marker-end="url(#arr-blue)"/>
+  <text x="765" y="205" text-anchor="end" class="t-edge halo" style="fill:#0F52BA">实时量价</text>
+
+  <!-- 10. 实时滚动 SCED -> SCADA / AGC -->
+  <path d="M 694 282 L 694 358" fill="none" stroke="#0F52BA" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+  <text x="694" y="324" text-anchor="middle" class="t-edge halo">5 / 15 min 计划</text>
+
+  <!-- 11. SCADA / AGC -> TMR 关口计量 -->
+  <path d="M 760 382 L 784 382" fill="none" stroke="#575B5F" stroke-width="1.15" marker-end="url(#arr-gray)"/>
+
+  <!-- 12. TMR 关口计量 -> 日清分与月结 -->
+  <path d="M 855 360 L 855 198" fill="none" stroke="#575B5F" stroke-width="1.2" marker-end="url(#arr-gray)"/>
+  <text x="855" y="286" text-anchor="middle" class="t-edge halo">D+1 推送计量</text>
+
+  <!-- 13. 日清分与月结 -> 账单核对与收付 -->
+  <path d="M 855 152 L 855 129" fill="none" stroke="#575B5F" stroke-width="1.15" marker-end="url(#arr-gray)"/>
+
+  <!-- ==================== PROCESS NODES (crisp flat white, zero shadows/tints) ==================== -->
+  <!-- Lane 1: Market participants -->
+  <g>
+    <rect x="150" y="84" width="166" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="233" y="102" text-anchor="middle" class="t-node">发用三部制量价与预测申报</text>
+    <text x="233" y="117" text-anchor="middle" class="t-sub">电能量 · 启停/爬坡 · 96点预测</text>
+
+    <rect x="786" y="84" width="138" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="855" y="102" text-anchor="middle" class="t-node">账单核对与资金收付</text>
+    <text x="855" y="117" text-anchor="middle" class="t-sub">异议反馈 · 月度全额结算</text>
+  </g>
+
+  <!-- Lane 2: Security Zone III -->
+  <g>
+    <rect x="136" y="152" width="92" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="182" y="170" text-anchor="middle" class="t-node">事前边界披露</text>
+    <text x="182" y="185" text-anchor="middle" class="t-sub">负荷 · 检修 · 备用</text>
+
+    <rect x="238" y="152" width="86" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="281" y="170" text-anchor="middle" class="t-node">申报合规校验</text>
+    <text x="281" y="185" text-anchor="middle" class="t-sub">缺省值 · 限价校核</text>
+
+    <rect x="494" y="152" width="112" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="550" y="170" text-anchor="middle" class="t-node">发布日前结果与 LMP</text>
+    <text x="550" y="185" text-anchor="middle" class="t-sub">96点中标 · 节点边际价</text>
+
+    <rect x="786" y="152" width="138" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="855" y="170" text-anchor="middle" class="t-node">日清分与月度依据</text>
+    <text x="855" y="185" text-anchor="middle" class="t-sub">按日清分 · 出具结算依据</text>
+  </g>
+
+  <!-- Lane 3: Security Zone II (Focal optimization core) -->
+  <g>
+    <rect x="341" y="232" width="81" height="50" rx="2" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.6"/>
+    <text x="381.5" y="252" text-anchor="middle" class="t-node-blue">SCUC (MILP)</text>
+    <text x="381.5" y="269" text-anchor="middle" class="t-sub">锁定启停 u*</text>
+
+    <rect x="435" y="232" width="70" height="50" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+    <text x="470" y="252" text-anchor="middle" class="t-node">RUC 校核</text>
+    <text x="470" y="269" text-anchor="middle" class="t-sub">可靠性开机</text>
+
+    <rect x="518" y="232" width="90" height="50" rx="2" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.6"/>
+    <text x="563" y="252" text-anchor="middle" class="t-node-blue">SCED (LP)</text>
+    <text x="563" y="269" text-anchor="middle" class="t-sub">DC-OPF · 算 LMP</text>
+
+    <rect x="384" y="303" width="212" height="36" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+    <text x="490" y="318" text-anchor="middle" class="t-node" style="font-size:10.5px">AC 交流潮流基态 + N-1 静态安全校核</text>
+    <text x="490" y="332" text-anchor="middle" class="t-sub">检验支路热稳与母线电压，收敛后放行</text>
+
+    <rect x="628" y="232" width="132" height="50" rx="2" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.6"/>
+    <text x="694" y="252" text-anchor="middle" class="t-node-blue">实时滚动 SCED</text>
+    <text x="694" y="269" text-anchor="middle" class="t-sub">前 15 min / 5 min 滚动定价</text>
+  </g>
+
+  <!-- Lane 4: Security Zone I & Metering -->
+  <g>
+    <rect x="628" y="360" width="132" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="694" y="378" text-anchor="middle" class="t-node">SCADA / AGC 控制</text>
+    <text x="694" y="393" text-anchor="middle" class="t-sub">秒级下发 DCS / RTU 指令</text>
+
+    <rect x="786" y="360" width="138" height="44" rx="2" fill="#FFFFFF" stroke="#B8C0C8" stroke-width="1"/>
+    <text x="855" y="378" text-anchor="middle" class="t-node">TMR 关口分时计量</text>
+    <text x="855" y="393" text-anchor="middle" class="t-sub">按日推送 96 点实测电量</text>
+  </g>
+
+  <!-- ==================== LOWER BAND: ALIGNED MULTI-MARKET TIMESTAMPS (Dataset #2A) ==================== -->
+  <text x="24" y="435" class="t-sec">典型市场关键时点与实时步长对照</text>
+  <text x="208" y="435" class="t-lane-sub">国内省份为北京时间 · 美国 PJM 为美东时间 EPT</text>
+
+  <!-- Row 1: Shandong 2026 -->
+  <line x1="24" y1="444" x2="936" y2="444" stroke="#E4E8EC" stroke-width="1"/>
+  <g transform="translate(0, 460)">
+    <text x="24" y="0" class="t-row-hd">山东 2026</text>
+    <text x="24" y="13" class="t-row-sub">鲁监能市场规 27 号</text>
+
+    <circle cx="141" cy="-3.5" r="2.7" fill="#0F52BA"/>
+    <text x="148" y="0" class="t-cell">14:30 更新 RUC 边界</text>
+    <circle cx="141" cy="10" r="2.7" fill="#0F52BA"/>
+    <text x="148" y="13.5" class="t-cell">15:00 日前经济申报关闸</text>
+
+    <circle cx="347" cy="3" r="2.7" fill="#0F52BA"/>
+    <text x="355" y="6.5" class="t-cell">19:30 前发布 RUC 及 96 点发电计划</text>
+
+    <text x="626" y="0" class="t-cell">运行前 <tspan class="t-cell-em">15 min</tspan> 出清</text>
+    <text x="626" y="13.5" class="t-row-sub">滚动出清未来 2 小时</text>
+
+    <text x="782" y="0" class="t-cell">D+3 19:30 日清算临时单</text>
+    <text x="782" y="13.5" class="t-row-sub">M+1 第 8 工作日正式依据</text>
+  </g>
+
+  <!-- Row 2: Shanxi V15.0 / 2025 -->
+  <line x1="24" y1="481" x2="936" y2="481" stroke="#ECEFF2" stroke-width="1"/>
+  <g transform="translate(0, 497)">
+    <text x="24" y="0" class="t-row-hd">山西 V15.0</text>
+    <text x="24" y="13" class="t-row-sub">晋能源规 7 号</text>
+
+    <circle cx="141" cy="-3.5" r="2.7" fill="#0F52BA"/>
+    <text x="148" y="0" class="t-cell">08:30 边界（08:00 新能源报预测）</text>
+    <circle cx="141" cy="10" r="2.7" fill="#0F52BA"/>
+    <text x="148" y="13.5" class="t-cell">09:30 日前申报（火电滚报 3 日）</text>
+
+    <circle cx="347" cy="3" r="2.7" fill="#0F52BA"/>
+    <text x="355" y="6.5" class="t-cell">17:30 前发布日前电能量出清（96 点）</text>
+
+    <text x="626" y="0" class="t-cell">V15.0 15 min → <tspan class="t-cell-em">5 min</tspan></text>
+    <text x="626" y="13.5" class="t-row-sub">2025 升级 288 次/日出清</text>
+
+    <text x="782" y="0" class="t-cell">D+1 日清分</text>
+    <text x="782" y="13.5" class="t-row-sub">M+1 月度正式账单</text>
+  </g>
+
+  <!-- Row 3: Guangdong 2022/2025 -->
+  <line x1="24" y1="518" x2="936" y2="518" stroke="#ECEFF2" stroke-width="1"/>
+  <g transform="translate(0, 534)">
+    <text x="24" y="0" class="t-row-hd">广东 22/25</text>
+    <text x="24" y="13" class="t-row-sub">南方监能市场 13 号</text>
+
+    <circle cx="141" cy="-3.5" r="2.7" fill="#0F52BA"/>
+    <text x="148" y="0" class="t-cell">12:00 前发布运行日边界</text>
+    <circle cx="141" cy="10" r="2.7" fill="#0F52BA"/>
+    <text x="148" y="13.5" class="t-cell">13:00 发用申报关闸</text>
+
+    <circle cx="347" cy="3" r="2.7" fill="#0F52BA"/>
+    <text x="355" y="6.5" class="t-cell">17:30 前中调发布日前出清结果</text>
+
+    <text x="626" y="0" class="t-cell">运行前 <tspan class="t-cell-em">15 min</tspan> SCED</text>
+    <text x="626" y="13.5" class="t-row-sub">南方区域支持向 5 min 演进</text>
+
+    <text x="782" y="0" class="t-cell">批发日清月结</text>
+    <text x="782" y="13.5" class="t-row-sub">零售侧按月清算</text>
+  </g>
+
+  <!-- Row 4: US PJM -->
+  <line x1="24" y1="555" x2="936" y2="555" stroke="#ECEFF2" stroke-width="1"/>
+  <g transform="translate(0, 571)">
+    <text x="24" y="0" class="t-row-hd">美国 PJM</text>
+    <text x="24" y="13" class="t-row-sub">Manual 11 Rev.138</text>
+
+    <circle cx="141" cy="3" r="2.7" fill="#575B5F"/>
+    <text x="148" y="6.5" class="t-cell">11:00 EPT 日前市场关闸</text>
+
+    <circle cx="347" cy="3" r="2.7" fill="#575B5F"/>
+    <text x="355" y="6.5" class="t-cell">13:30 发布 DA  ·  14:15 关闸启动 RAC</text>
+
+    <text x="626" y="6.5" class="t-cell"><tspan class="t-cell-em">5 min</tspan> RT SCED + LPC</text>
+
+    <text x="782" y="6.5" class="t-cell">5 min 偏差 · 周/月账单</text>
+  </g>
+</svg>
+</body>
+</html>

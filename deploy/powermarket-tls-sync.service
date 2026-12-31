@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync Let's Encrypt TLS certificate for PMS·LAB (powermarket-gateway)
+After=docker.service network-online.target
+Wants=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/powermarket/deploy/sync-tls.sh
+StandardOutput=journal
+StandardError=journal

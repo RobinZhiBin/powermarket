@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>“一度绿电”物理流—合同流—资金流三层解耦系统图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16.5px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.6px; font-weight: 500; fill: #575B5F; }
+  .ep-hd { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .ep-sub { font-size: 9px; font-weight: 500; fill: #575B5F; }
+  .layer-hd { font-size: 11px; font-weight: 700; }
+  .node-hd { font-size: 10.2px; font-weight: 700; fill: #111111; }
+  .body { font-size: 8.9px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 9px; font-weight: 600; fill: #1F2328; }
+  .edge { font-size: 8.6px; font-weight: 600; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">“一度绿电”物理流—合同流—资金流三层解耦系统图</text>
+  <g transform="translate(620, 26)">
+    <rect x="0" y="-7.5" width="10" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="14" y="0" class="legend">物理流（基尔霍夫）</text>
+    <rect x="118" y="-7.5" width="10" height="8" rx="1.5" fill="#0F52BA"/>
+    <text x="132" y="0" class="legend">合同与信息流</text>
+    <rect x="210" y="-7.5" width="10" height="8" rx="1.5" fill="#C26D00"/>
+    <text x="224" y="0" class="legend">资金结算回流</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LEFT ENDPOINT RAIL: 风电场 / 光伏电站 (x: 24..136, y: 58..548) ==================== -->
+  <rect x="24" y="58" width="112" height="490" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.4"/>
+  <path d="M29,58 H131 Q136,58 136,63 V98 H24 V63 Q24,58 29,58 Z" fill="#0D7A5F"/>
+  <text x="80" y="75" text-anchor="middle" class="ep-hd">发电注入端</text>
+  <text x="80" y="90" text-anchor="middle" font-size="9" fill="#D5F1E6">风电场 / 光伏站</text>
+
+  <!-- Large Crisp Wind + Solar Vector Illustration -->
+  <g transform="translate(42, 126)" stroke="#0D7A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wind turbine -->
+    <line x1="20" y1="22" x2="20" y2="66"/>
+    <line x1="12" y1="66" x2="28" y2="66"/>
+    <line x1="20" y1="22" x2="20" y2="4"/>
+    <line x1="20" y1="22" x2="35" y2="31"/>
+    <line x1="20" y1="22" x2="5" y2="31"/>
+    <circle cx="20" cy="22" r="2.5" fill="#0D7A5F"/>
+    <!-- Sun -->
+    <circle cx="62" cy="14" r="6" fill="#FFFFFF"/>
+    <line x1="62" y1="3" x2="62" y2="5.5"/>
+    <line x1="73" y1="14" x2="70.5" y2="14"/>
+    <line x1="69.5" y1="6.5" x2="67.5" y2="8.5"/>
+    <!-- Solar Panel -->
+    <path d="M36,66 L44,44 H74 L66,66 Z" fill="#FFFFFF"/>
+    <line x1="40" y1="55" x2="70" y2="55"/>
+    <line x1="54" y1="44" x2="46" y2="66"/>
+    <line x1="64" y1="44" x2="56" y2="66"/>
+  </g>
+
+  <rect x="34" y="216" width="92" height="36" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.2"/>
+  <text x="80" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#0D7A5F">1 kWh 绿电</text>
+  <text x="80" y="245" text-anchor="middle" font-size="8.4" fill="#575B5F">同时触发三条解耦流</text>
+
+  <!-- 3 Anchor Points summary inside left rail -->
+  <g transform="translate(34, 274)">
+    <circle cx="8" cy="6" r="3.5" fill="#0D7A5F"/>
+    <text x="17" y="9" font-size="8.8" font-weight="700" fill="#0D7A5F">物理并网注入</text>
+    <text x="17" y="21" font-size="8.2" fill="#575B5F">升压站上网发电</text>
+
+    <circle cx="8" cy="48" r="3.5" fill="#0F52BA"/>
+    <text x="17" y="51" font-size="8.8" font-weight="700" fill="#0F52BA">签约与报量报价</text>
+    <text x="17" y="63" font-size="8.2" fill="#575B5F">中长期 + D-1 申报</text>
+
+    <circle cx="8" cy="90" r="3.5" fill="#C26D00"/>
+    <text x="17" y="93" font-size="8.8" font-weight="700" fill="#C26D00">回收上网电费</text>
+    <text x="17" y="105" font-size="8.2" fill="#575B5F">现货约 0.23–0.35元</text>
+  </g>
+
+  <rect x="34" y="422" width="92" height="112" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+  <text x="80" y="438" text-anchor="middle" font-size="9" font-weight="700" fill="#0F294A">发电侧收入口径</text>
+  <text x="41" y="454" font-size="8.2" fill="#4E5256">• 中长期照付不议</text>
+  <text x="41" y="468" font-size="8.2" fill="#4E5256">• 日前/实时偏差</text>
+  <text x="41" y="482" font-size="8.2" fill="#0D7A5F">• ±136号文机制差</text>
+  <text x="41" y="496" font-size="8.2" fill="#0D7A5F">• 非机制绿证溢价</text>
+  <text x="41" y="510" font-size="8.2" fill="#D9480F">• −偏差/考核扣减</text>
+  <text x="80" y="526" text-anchor="middle" font-size="8" font-weight="600" fill="#575B5F">严禁混同用户到户价</text>
+
+  <!-- ==================== RIGHT ENDPOINT RAIL: 工商业用户 (x: 824..936, y: 58..548) ==================== -->
+  <rect x="824" y="58" width="112" height="490" rx="5" fill="#F4F7FB" stroke="#0F294A" stroke-width="1.4"/>
+  <path d="M829,58 H931 Q936,58 936,63 V98 H824 V63 Q824,58 829,58 Z" fill="#0F294A"/>
+  <text x="880" y="75" text-anchor="middle" class="ep-hd">负荷消费端</text>
+  <text x="880" y="90" text-anchor="middle" font-size="9" fill="#C7D6EE">工商业电力用户</text>
+
+  <!-- Factory Vector Illustration -->
+  <g transform="translate(848, 128)" stroke="#0F294A" stroke-width="1.5" fill="none" stroke-linejoin="round">
+    <path d="M4,60 V30 L18,39 V30 L32,39 V22 H60 V60 Z" fill="#FFFFFF"/>
+    <line x1="44" y1="22" x2="44" y2="8"/>
+    <line x1="54" y1="22" x2="54" y2="8"/>
+    <line x1="42" y1="8" x2="56" y2="8"/>
+    <rect x="39" y="42" width="12" height="18" fill="#F4F7FB"/>
+    <rect x="12" y="45" width="7" height="7"/>
+    <rect x="24" y="45" width="7" height="7"/>
+  </g>
+
+  <rect x="834" y="216" width="92" height="36" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+  <text x="880" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#0F294A">终端用能</text>
+  <text x="880" y="245" text-anchor="middle" font-size="8.4" fill="#575B5F">按月缴纳到户电费</text>
+
+  <!-- 3 Anchor Points summary inside right rail -->
+  <g transform="translate(834, 274)">
+    <circle cx="8" cy="6" r="3.5" fill="#0D7A5F"/>
+    <text x="17" y="9" font-size="8.8" font-weight="700" fill="#0D7A5F">就近物理用电</text>
+    <text x="17" y="21" font-size="8.2" fill="#575B5F">使用全网混合电流</text>
+
+    <circle cx="8" cy="48" r="3.5" fill="#0F52BA"/>
+    <text x="17" y="51" font-size="8.8" font-weight="700" fill="#0F52BA">零售/批发合约</text>
+    <text x="17" y="63" font-size="8.2" fill="#575B5F">购绿电获绿证声明</text>
+
+    <circle cx="8" cy="90" r="3.5" fill="#C26D00"/>
+    <text x="17" y="93" font-size="8.8" font-weight="700" fill="#C26D00">支付到户全价</text>
+    <text x="17" y="105" font-size="8.2" fill="#575B5F">浙江10kV约0.6259</text>
+  </g>
+
+  <rect x="834" y="422" width="92" height="112" rx="4" fill="#FFFFFF" stroke="#B8CCE8" stroke-width="1"/>
+  <text x="880" y="438" text-anchor="middle" font-size="9" font-weight="700" fill="#C26D00">用户到户账单</text>
+  <text x="841" y="454" font-size="8.2" fill="#4E5256">1. 上网电能量 67.8%</text>
+  <text x="841" y="468" font-size="8.2" fill="#4E5256">2. 上网线损 2.3%</text>
+  <text x="841" y="482" font-size="8.2" fill="#4E5256">3. 输配电价 20.1%</text>
+  <text x="841" y="496" font-size="8.2" fill="#C26D00">4. 系统运行费 5.1%</text>
+  <text x="841" y="510" font-size="8.2" fill="#4E5256">5. 政府基金 4.7%</text>
+  <text x="880" y="526" text-anchor="middle" font-size="8" font-weight="600" fill="#575B5F">国网浙江 2025.7 实测</text>
+
+  <!-- ==================== CENTER STACKED 3 LAYERS (x: 164..796) ==================== -->
+
+  <!-- LAYER 1: 物理流 (y: 58..204) -->
+  <rect x="164" y="58" width="632" height="146" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.4"/>
+  <rect x="164" y="58" width="632" height="24" rx="4" fill="#0D7A5F"/>
+  <text x="176" y="74" font-size="10.8" font-weight="700" fill="#FFFFFF">第一层 · 物理流（Power Flow）—— 听从基尔霍夫定律（KCL / KVL）与 50 Hz 瞬时平衡</text>
+
+  <!-- Left -> L1 & L1 -> Right arrows -->
+  <line x1="136" y1="138" x2="174" y2="138" stroke="#0D7A5F" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="786" y1="138" x2="822" y2="138" stroke="#0D7A5F" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- L1 Node 1: 发电并网与升压站 -->
+  <g transform="translate(178, 94)">
+    <rect width="166" height="96" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.2"/>
+    <!-- Transformer coils icon -->
+    <g transform="translate(10, 10)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <circle cx="8" cy="10" r="6"/>
+      <circle cx="16" cy="10" r="6"/>
+    </g>
+    <text x="38" y="23" class="node-hd" fill="#0D7A5F">发电并网 → 升压站</text>
+    <text x="12" y="42" class="body-dk">直流逆变 / 风机变流升压</text>
+    <text x="12" y="57" class="body">• 经 110kV/220kV 升压变接入</text>
+    <text x="12" y="71" class="body">• 进入全网交流母线汇聚</text>
+    <text x="12" y="85" class="body">• 服从 AGC 有功/无功控制</text>
+  </g>
+
+  <line x1="344" y1="142" x2="368" y2="142" stroke="#0D7A5F" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- L1 Node 2: 高压输配网 (Key Physics Callout) -->
+  <g transform="translate(370, 94)">
+    <rect width="234" height="96" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.4"/>
+    <!-- Pylon icon -->
+    <g transform="translate(10, 8)" stroke="#0F294A" stroke-width="1.35" fill="none">
+      <path d="M9,1 L4,20 M9,1 L14,20"/>
+      <line x1="2" y1="7" x2="16" y2="7"/>
+      <line x1="4" y1="13" x2="14" y2="13"/>
+    </g>
+    <text x="34" y="23" class="node-hd" fill="#0F294A">高压交直流输配网（物理网架）</text>
+    <text x="12" y="41" class="body-dk" fill="#D9480F">【物理铁律】电流按电抗反比自动分流，不可指定！</text>
+    <text x="12" y="56" class="body">• 严格受热稳极限、断面 N-1 静态安全约束</text>
+    <text x="12" y="70" class="body">• 绿电与煤电/水电物理混合，无法贴商业标签</text>
+    <text x="12" y="85" font-size="8.6" font-weight="600" fill="#0F294A">注：跨省合同不改变本地物理就近供电路径</text>
+  </g>
+
+  <line x1="604" y1="142" x2="626" y2="142" stroke="#0D7A5F" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- L1 Node 3: 实时平衡消纳 -->
+  <g transform="translate(628, 94)">
+    <rect width="156" height="96" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.2"/>
+    <!-- 50Hz sine wave icon -->
+    <g transform="translate(10, 11)" stroke="#0D7A5F" stroke-width="1.5" fill="none">
+      <path d="M1,9 Q5,1 9,9 T17,9"/>
+    </g>
+    <text x="34" y="23" class="node-hd" fill="#0D7A5F">负荷实时消费</text>
+    <text x="12" y="42" class="body-dk">50.00 Hz 瞬时有功平衡</text>
+    <text x="12" y="57" class="body">• 毫秒至分钟级发用相等</text>
+    <text x="12" y="71" class="body">• 产生物理上网环节线损</text>
+    <text x="12" y="85" class="body">• 关口表计记录实测电量</text>
+  </g>
+
+  <!-- Vertical Link Layer 1 -> Layer 2 (Dispatch & Metering) -->
+  <line x1="487" y1="226" x2="487" y2="206" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <text x="495" y="220" class="edge" fill="#0F52BA">AGC 物理调度指令</text>
+
+  <line x1="706" y1="204" x2="706" y2="225" stroke="#0D7A5F" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <text x="714" y="220" class="edge" fill="#0D7A5F">关口表计采集</text>
+
+  <!-- LAYER 2: 合同与信息流 (y: 227..375) -->
+  <rect x="164" y="227" width="632" height="148" rx="5" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.4"/>
+  <rect x="164" y="227" width="632" height="24" rx="4" fill="#0F52BA"/>
+  <text x="176" y="243" font-size="10.8" font-weight="700" fill="#FFFFFF">第二层 · 合同与信息流（Contract &amp; Data Flow）—— 听从市场规则、优化出清与权属登记</text>
+
+  <!-- Left -> L2 & Right -> L2 arrows (both bid/contract into market) -->
+  <line x1="136" y1="308" x2="174" y2="308" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="824" y1="308" x2="788" y2="308" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- L2 Node 1: 中长期合约 + D-1 申报 -->
+  <g transform="translate(178, 263)">
+    <rect width="194" height="98" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2"/>
+    <text x="12" y="20" class="node-hd" fill="#0F52BA">① 中长期合约 + D-1 交易申报</text>
+    <text x="12" y="36" class="body-dk">安全 III 区 · 电力交易平台</text>
+    <text x="12" y="51" class="body">• 签订年/月/D-2 带曲线差价合约</text>
+    <text x="12" y="65" class="body">• D-1 提交发用三部制量价申报</text>
+    <text x="12" y="79" class="body">• 叠加 136 号文机制电量与绿证归属</text>
+    <text x="12" y="92" font-size="8.4" font-weight="600" fill="#0F52BA">定义财务权属，可跨省直签绿电 PPA</text>
+  </g>
+
+  <line x1="372" y1="312" x2="394" y2="312" stroke="#0F52BA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- L2 Node 2: D5000 SCUC/SCED 出清 -->
+  <g transform="translate(396, 263)">
+    <rect width="196" height="98" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.4"/>
+    <text x="12" y="20" class="node-hd" fill="#0F294A">② D5000 SCUC / SCED 出清</text>
+    <text x="12" y="36" class="body-dk">安全 II 区 · 调度现货出清引擎</text>
+    <text x="12" y="51" class="body">• 跨正向隔离读取发用申报边界</text>
+    <text x="12" y="65" class="body">• 全电量联合求解最优开机与出力</text>
+    <text x="12" y="79" class="body">• 经 AC N-1 校核输出 96/288 点计划</text>
+    <text x="12" y="92" font-size="8.4" font-weight="600" fill="#0F294A">形成分时分节点现货边际电价 LMP</text>
+  </g>
+
+  <line x1="592" y1="312" x2="614" y2="312" stroke="#0F52BA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- L2 Node 3: 15min 关口计量 TMR -->
+  <g transform="translate(616, 263)">
+    <rect width="168" height="98" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2"/>
+    <text x="12" y="20" class="node-hd" fill="#0F52BA">③ 15 min 关口计量（TMR）</text>
+    <text x="12" y="36" class="body-dk">法定电量数据底座</text>
+    <text x="12" y="51" class="body">• 精确采集每 15 min 实测电量</text>
+    <text x="12" y="65" class="body">• 对齐中长期、日前与实时三曲线</text>
+    <text x="12" y="79" class="body">• D+1 按日推送至交易中心</text>
+    <text x="12" y="92" font-size="8.4" font-weight="600" fill="#0F52BA">连接物理世界与财务账单的桥梁</text>
+  </g>
+
+  <!-- Vertical Link Layer 2 -> Layer 3 (Clearing & Settlement inputs) -->
+  <line x1="275" y1="375" x2="275" y2="396" stroke="#C26D00" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <text x="283" y="390" class="edge" fill="#C26D00">合约量价与绿证</text>
+
+  <line x1="494" y1="375" x2="494" y2="396" stroke="#C26D00" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <text x="502" y="390" class="edge" fill="#C26D00">日前/实时 LMP</text>
+
+  <line x1="700" y1="375" x2="700" y2="396" stroke="#C26D00" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <text x="708" y="390" class="edge" fill="#C26D00">96 点实测电量</text>
+
+  <!-- LAYER 3: 资金与结算流 (y: 398..548) -->
+  <rect x="164" y="398" width="632" height="150" rx="5" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.4"/>
+  <rect x="164" y="398" width="632" height="24" rx="4" fill="#C26D00"/>
+  <text x="176" y="414" font-size="10.8" font-weight="700" fill="#FFFFFF">第三层 · 资金与结算流（Financial Flow）—— 用户付费归集 → 交易中心日清月结 → 逆向分账回流</text>
+
+  <!-- Money Flow Direction: Right (User pays) -> Middle (Clearing Hub) -> Left (Generator receives) -->
+  <line x1="824" y1="484" x2="788" y2="484" stroke="#C26D00" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="178" y1="484" x2="138" y2="484" stroke="#C26D00" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- L3 Node 3 (Rightmost in L3): 用户账单归集 -->
+  <g transform="translate(598, 434)">
+    <rect width="186" height="102" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.2"/>
+    <text x="11" y="20" class="node-hd" fill="#C26D00">① 终端账单资金归集</text>
+    <text x="11" y="36" class="body-dk">工商业到户电费（全额收缴）</text>
+    <text x="11" y="51" class="body">• 上网电能量 + 上网环节线损</text>
+    <text x="11" y="65" class="body">• 输配电价（电度 + 容/需量费）</text>
+    <text x="11" y="79" class="body">• 系统运行费（容量/辅助/机制差）</text>
+    <text x="11" y="93" class="body">• 政府性基金及附加（代征上缴）</text>
+  </g>
+
+  <line x1="598" y1="484" x2="576" y2="484" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- L3 Node 2 (Center in L3): 交易中心清分 & 电网代付 -->
+  <g transform="translate(390, 434)">
+    <rect width="184" height="102" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.3"/>
+    <text x="11" y="20" class="node-hd" fill="#0F294A">② 交易清分与资金拨付</text>
+    <text x="11" y="36" class="body-dk">D+1 日清分 · M+1 月度结算</text>
+    <text x="11" y="51" class="body">• 交易机构出结算依据（976 号文）</text>
+    <text x="11" y="65" class="body">• 电网留存核定输配过网准许收入</text>
+    <text x="11" y="79" class="body">• 系统运行费定向划拨容量与辅助</text>
+    <text x="11" y="93" font-size="8.4" font-weight="600" fill="#0F294A">电网与交易中心不从现货盈亏</text>
+  </g>
+
+  <line x1="390" y1="484" x2="368" y2="484" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- L3 Node 1 (Leftmost in L3): 发电侧结算收款 -->
+  <g transform="translate(178, 434)">
+    <rect width="188" height="102" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.2"/>
+    <text x="11" y="20" class="node-hd" fill="#C26D00">③ 发电侧多维差价结算</text>
+    <text x="11" y="36" class="body-dk">照付不议 + 偏差按现货 + 机制差</text>
+    <text x="11" y="51" class="body">• 中长期合约：Q<tspan baseline-shift="sub" font-size="72%">C</tspan>·P<tspan baseline-shift="sub" font-size="72%">C</tspan> 稳锁收益底盘</text>
+    <text x="11" y="65" class="body">• 日前/实时偏差按节点现货价清算</text>
+    <text x="11" y="79" class="body">• 136 号文机制差价按月多退少补</text>
+    <text x="11" y="93" class="body">• 非机制电量可另获绿证环境溢价</text>
+  </g>
+
+  <!-- Bottom Takeaway Bar -->
+  <rect x="24" y="560" width="912" height="28" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="480" y="577.5" text-anchor="middle" font-size="9.6" font-weight="600" fill="#111111">核心洞察：物理电流永远走电抗最小路径（不可指定），商业交易靠<tspan fill="#0F52BA">合同流</tspan>与<tspan fill="#C26D00">资金流</tspan>在 15 min 计量基准上实现金融解耦结算</text>
+</svg>
+</body>
+</html>

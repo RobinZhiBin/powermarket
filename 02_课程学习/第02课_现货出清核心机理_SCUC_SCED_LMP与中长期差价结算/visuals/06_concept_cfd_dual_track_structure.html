@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中长期差价合约（CfD）与现货偏差结算“物理交付—金融避险”双轨结构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16.5px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .q-bar { font-size: 10px; font-weight: 600; fill: #0F294A; }
+  .track-hd { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+  .card-hd { font-size: 10.5px; font-weight: 700; fill: #111111; }
+  .eq { font-size: 12px; font-weight: 700; }
+  .body { font-size: 8.9px; font-weight: 400; fill: #4A4E52; }
+  .body-dk { font-size: 9.2px; font-weight: 600; fill: #1F2328; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="29" class="title">中长期差价合约（CfD）与现货偏差结算“物理交付—金融避险”双轨结构图</text>
+  <line x1="24" y1="39" x2="936" y2="39" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Confusion-Resolver Anchor Strip (y: 47..73) -->
+  <rect x="24" y="47" width="912" height="26" rx="4" fill="#F4F7FB" stroke="#C7D6EE" stroke-width="1"/>
+  <text x="36" y="63.5" class="q-bar">破解新手头号困惑：<tspan fill="#575B5F" font-weight="500">中长期已经签了合同，为什么现货市场还要“全电量优化出清”？</tspan>  <tspan fill="#0F52BA">→ 因为物理优化调度与金融风险对冲走两条独立轨道！</tspan></text>
+
+  <!-- ==================== UPPER TRACK: 物理与现货轨道 (x: 24..628, y: 84..216) ==================== -->
+  <rect x="24" y="84" width="604" height="132" rx="5" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.4"/>
+  <path d="M29,84 H623 Q628,84 628,89 V109 H24 V89 Q24,84 29,84 Z" fill="#0F52BA"/>
+  <!-- Pylon/Bolt icon -->
+  <g transform="translate(34, 89)" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linejoin="round">
+    <polygon points="8,1 2,9 7,9 6,15 13,7 8,7"/>
+  </g>
+  <text x="53" y="100.5" class="track-hd">上轨 · 物理交付与现货定价轨道（实线 · 100% 实际电量服从调度经济出清）</text>
+
+  <!-- Upper Box 1: 实时全电量物理交付 -->
+  <g transform="translate(36, 118)">
+    <rect width="270" height="88" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2"/>
+    <text x="12" y="19" class="card-hd" fill="#0F52BA">① 实时全电量物理交付</text>
+    <text x="12" y="35" class="body">全部实测上网电量 Q<tspan baseline-shift="sub" font-size="72%">RT</tspan> 统一服从 SCUC/SCED 出清</text>
+    <text x="12" y="49" class="body">按实时节点电价 P<tspan baseline-shift="sub" font-size="72%">RT</tspan> 体现每一度电的真实物理价值</text>
+    <rect x="12" y="59" width="246" height="22" rx="3" fill="#F4F7FB"/>
+    <text x="135" y="74" text-anchor="middle" class="eq" fill="#0F294A">现金流 = Q<tspan baseline-shift="sub" font-size="72%">RT</tspan> · P<tspan baseline-shift="sub" font-size="72%">RT</tspan></text>
+  </g>
+
+  <!-- Plus connector -->
+  <circle cx="322" cy="162" r="10" fill="#0F52BA"/>
+  <text x="322" y="166.5" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">+</text>
+
+  <!-- Upper Box 2: 日前偏差调节 -->
+  <g transform="translate(338, 118)">
+    <rect width="278" height="88" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2"/>
+    <text x="12" y="19" class="card-hd" fill="#0F52BA">② 日前市场金融差价调节</text>
+    <text x="12" y="35" class="body">日前中标电量 Q<tspan baseline-shift="sub" font-size="72%">DA</tspan> 作为 D-1 价格锁定基准</text>
+    <text x="12" y="49" class="body">按日前价与实时价之差结算（P<tspan baseline-shift="sub" font-size="72%">DA</tspan> 高于 P<tspan baseline-shift="sub" font-size="72%">RT</tspan> 则多赚）</text>
+    <rect x="12" y="59" width="254" height="22" rx="3" fill="#F4F7FB"/>
+    <text x="139" y="74" text-anchor="middle" class="eq" fill="#0F52BA">现金流 = Q<tspan baseline-shift="sub" font-size="72%">DA</tspan> · (P<tspan baseline-shift="sub" font-size="72%">DA</tspan> − P<tspan baseline-shift="sub" font-size="72%">RT</tspan>)</text>
+  </g>
+
+  <!-- ==================== DECOUPLING SEPARATOR (y: 222..240) ==================== -->
+  <line x1="24" y1="231" x2="628" y2="231" stroke="#8C9298" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="148" y="222" width="356" height="17" fill="#FFFFFF"/>
+  <text x="326" y="234" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F294A">◆ 物理潮流与金融合约严格解耦 · 合同不改变边际发电决策 ◆</text>
+
+  <!-- ==================== LOWER TRACK: 金融避险轨道 CfD (x: 24..628, y: 244..382) ==================== -->
+  <rect x="24" y="244" width="604" height="138" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.4"/>
+  <path d="M29,244 H623 Q628,244 628,249 V269 H24 V249 Q24,244 29,244 Z" fill="#0D7A5F"/>
+  <!-- Shield/Balance icon -->
+  <g transform="translate(34, 249)" stroke="#FFFFFF" stroke-width="1.4" fill="none">
+    <path d="M7,1 L13,3.5 V8 C13,11.5 10.5,14 7,15.5 C3.5,14 1,11.5 1,8 V3.5 Z"/>
+  </g>
+  <text x="53" y="260.5" class="track-hd">下轨 · 金融避险轨道（中长期差价合约 CfD · 无论发不发电均按价差独立结转）</text>
+
+  <!-- Lower Left Box: CfD Core Formula -->
+  <g transform="translate(36, 279)">
+    <rect width="270" height="92" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.3"/>
+    <text x="12" y="19" class="card-hd" fill="#0D7A5F">③ 中长期差价合约（CfD）</text>
+    <text x="12" y="36" class="body">合约电量 Q<tspan baseline-shift="sub" font-size="72%">C</tspan> 锁定协议价 P<tspan baseline-shift="sub" font-size="72%">C</tspan>，以现货参考价</text>
+    <text x="12" y="50" class="body">P<tspan baseline-shift="sub" font-size="72%">DA</tspan> 为基准独立清算差价，平抑现货暴涨暴跌</text>
+    <rect x="12" y="61" width="246" height="24" rx="3" fill="#E8F6F1"/>
+    <text x="135" y="77" text-anchor="middle" class="eq" fill="#0D7A5F">CfD 现金流 = Q<tspan baseline-shift="sub" font-size="72%">C</tspan> · (P<tspan baseline-shift="sub" font-size="72%">C</tspan> − P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)</text>
+  </g>
+
+  <!-- Arrow from CfD Formula to Dual Hedge Scenarios -->
+  <line x1="306" y1="325" x2="328" y2="325" stroke="#0D7A5F" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Lower Right Box: Two Asymmetric Scenarios -->
+  <g transform="translate(332, 279)">
+    <!-- Scenario A: Spot Crash -> Hedge Payoff -->
+    <rect width="284" height="42" rx="3.5" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.1"/>
+    <rect width="4" height="42" rx="2" fill="#0D7A5F"/>
+    <text x="12" y="16" font-size="9.4" font-weight="700" fill="#0D7A5F">现货暴跌（P<tspan baseline-shift="sub" font-size="72%">DA</tspan> &lt; P<tspan baseline-shift="sub" font-size="72%">C</tspan>）→ 合约正向补差（+）</text>
+    <text x="12" y="32" class="body">即使午间停机零发电，仍按差价净赚补差（避险托底）</text>
+
+    <!-- Scenario B: Spot Spike -> Cap Payoff -->
+    <rect y="50" width="284" height="42" rx="3.5" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.1"/>
+    <rect y="50" width="4" height="42" rx="2" fill="#C26D00"/>
+    <text x="12" y="66" font-size="9.4" font-weight="700" fill="#C26D00">现货飙涨（P<tspan baseline-shift="sub" font-size="72%">DA</tspan> &gt; P<tspan baseline-shift="sub" font-size="72%">C</tspan>）→ 合约封顶回吐（−）</text>
+    <text x="12" y="82" class="body">让渡超出合约价部分溢价，换取双方长期价格确定性</text>
+  </g>
+
+  <!-- ==================== CONVERGENCE ORTHOGONAL MERGE (x: 628..668) ==================== -->
+  <path d="M 628 152 L 646 152 L 646 233" fill="none" stroke="#0F52BA" stroke-width="1.8"/>
+  <path d="M 628 314 L 646 314 L 646 233" fill="none" stroke="#0D7A5F" stroke-width="1.8"/>
+  <circle cx="646" cy="233" r="4" fill="#C26D00"/>
+  <line x1="646" y1="233" x2="668" y2="233" stroke="#C26D00" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================== RIGHT CONVERGENCE HUB (x: 670..936, y: 84..382) ==================== -->
+  <rect x="670" y="84" width="266" height="298" rx="5" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.8"/>
+  <path d="M675,84 H931 Q936,84 936,89 V111 H670 V89 Q670,84 675,84 Z" fill="#C26D00"/>
+  <!-- Balance/Equals icon -->
+  <g transform="translate(682, 90)" stroke="#FFFFFF" stroke-width="1.5" fill="none">
+    <line x1="2" y1="5" x2="14" y2="5"/>
+    <line x1="2" y1="10" x2="14" y2="10"/>
+  </g>
+  <text x="704" y="102" class="track-hd">精确代数等价汇合（误差 = 0）</text>
+
+  <!-- Form 1: Dual Track (Full RT + Double CfD) -->
+  <rect x="682" y="122" width="242" height="72" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2"/>
+  <text x="692" y="138" font-size="9.2" font-weight="700" fill="#0F52BA">视角 A · 双轨全实时 + 双 CfD（1217 方式一）</text>
+  <text x="803" y="160" text-anchor="middle" font-size="10.8" font-weight="700" fill="#111111">R = Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>P<tspan baseline-shift="sub" font-size="72%">RT</tspan> + Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>(P<tspan baseline-shift="sub" font-size="72%">DA</tspan>−P<tspan baseline-shift="sub" font-size="72%">RT</tspan>)</text>
+  <text x="803" y="180" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0D7A5F">+ Q<tspan baseline-shift="sub" font-size="72%">C</tspan>(P<tspan baseline-shift="sub" font-size="72%">C</tspan>−P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)</text>
+
+  <!-- Equivalence symbol -->
+  <text x="803" y="213" text-anchor="middle" font-size="17" font-weight="700" fill="#C26D00">≡</text>
+  <text x="836" y="211" font-size="8.6" font-weight="700" fill="#C26D00">恒等展开</text>
+
+  <!-- Form 2: Three-Part Deviation Formula -->
+  <rect x="682" y="220" width="242" height="76" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.3"/>
+  <text x="692" y="236" font-size="9.2" font-weight="700" fill="#C26D00">视角 B · 三部制偏差公式（1217 方式二 / 山西）</text>
+  <text x="694" y="255" font-size="10.2" font-weight="700" fill="#111111">R = Q<tspan baseline-shift="sub" font-size="72%">C</tspan>·P<tspan baseline-shift="sub" font-size="72%">C</tspan> <tspan font-size="8.4" fill="#575B5F" font-weight="400">（中长期照付不议）</tspan></text>
+  <text x="708" y="271" font-size="10.2" font-weight="700" fill="#0F52BA">+ (Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>−Q<tspan baseline-shift="sub" font-size="72%">C</tspan>)·P<tspan baseline-shift="sub" font-size="72%">DA</tspan> <tspan font-size="8.4" fill="#575B5F" font-weight="400">（日前偏差）</tspan></text>
+  <text x="708" y="287" font-size="10.2" font-weight="700" fill="#D9480F">+ (Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>−Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>)·P<tspan baseline-shift="sub" font-size="72%">RT</tspan> <tspan font-size="8.4" fill="#575B5F" font-weight="400">（实时偏差）</tspan></text>
+
+  <!-- Numeric Proof & Basis Risk Note -->
+  <rect x="682" y="305" width="242" height="66" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1"/>
+  <text x="692" y="321" font-size="8.8" font-weight="700" fill="#0F294A">100 MW 机组场景①闭合验算（80%锁仓遇暴跌）：</text>
+  <text x="692" y="335" font-size="8.6" font-weight="600" fill="#111111">32,000 + 1,200 + 0 ≡ 9,000 + 1,800 + 22,400</text>
+  <text x="692" y="349" font-size="9" font-weight="700" fill="#0D7A5F">= 33,200 元（度电 368.89 元/MWh）</text>
+  <text x="692" y="364" font-size="8.0" fill="#575B5F">注：节点价≠参考价时，另增阻塞基差 Q<tspan dy="2" font-size="6.4">C</tspan><tspan dy="-2">(P</tspan><tspan dy="2" font-size="6.4">DA</tspan><tspan dy="-2">−P</tspan><tspan dy="2" font-size="6.4">ref</tspan><tspan dy="-2">)</tspan></text>
+
+  <!-- ==================== BOTTOM BAND: 两大核心交易杠杆 (y: 398..582) ==================== -->
+  <!-- Attribution Identity Header Strip -->
+  <rect x="24" y="398" width="912" height="28" rx="4" fill="#0F294A"/>
+  <text x="480" y="415.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">交易盈利归因恒等式：  R  ≡  Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>·P<tspan baseline-shift="sub" font-size="72%">DA</tspan>（基准）  +  <tspan fill="#7CE8C4">杠杆① Q<tspan baseline-shift="sub" font-size="72%">C</tspan>(P<tspan baseline-shift="sub" font-size="72%">C</tspan>−P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)</tspan>  +  <tspan fill="#FFB899">杠杆② (Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>−Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>)(P<tspan baseline-shift="sub" font-size="72%">RT</tspan>−P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)</tspan></text>
+
+  <!-- LEVER 1 CARD (Left: x: 24..472, y: 434..582) -->
+  <g transform="translate(24, 434)">
+    <rect width="448" height="148" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.4"/>
+    <rect width="6" height="148" rx="3" fill="#0D7A5F"/>
+    <text x="20" y="23" font-size="11.5" font-weight="700" fill="#0D7A5F">交易杠杆 ① · 中长期分时带曲线锁仓</text>
+    <rect x="292" y="9" width="144" height="21" rx="3" fill="#0D7A5F"/>
+    <text x="364" y="23" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Q<tspan baseline-shift="sub" font-size="72%">C</tspan> · (P<tspan baseline-shift="sub" font-size="72%">C</tspan> − P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)</text>
+
+    <text x="20" y="45" class="body-dk">核心策略：预判午间现货深谷（P<tspan baseline-shift="sub" font-size="72%">C</tspan> &gt; P<tspan baseline-shift="sub" font-size="72%">DA</tspan>）高比例锁仓；晚峰稀缺适度留敞口</text>
+
+    <!-- Visual Contrast Bars inside Lever 1 -->
+    <rect x="20" y="57" width="416" height="78" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="32" y="74" font-size="9" font-weight="700" fill="#575B5F">同发 90 MWh 遇现货暴跌（P<tspan baseline-shift="sub" font-size="72%">C</tspan>=400，P<tspan baseline-shift="sub" font-size="72%">DA</tspan>=120，P<tspan baseline-shift="sub" font-size="72%">RT</tspan>=100 元/MWh）：</text>
+
+    <!-- Bar 1: 80% locked -->
+    <text x="32" y="96" font-size="9.2" font-weight="700" fill="#0D7A5F">场景① 80% 锁仓</text>
+    <rect x="128" y="85" width="212" height="14" rx="2" fill="#0D7A5F"/>
+    <text x="348" y="96" font-size="9.5" font-weight="700" fill="#0D7A5F">368.9 元/MWh</text>
+
+    <!-- Bar 2: 20% bare -->
+    <text x="32" y="120" font-size="9.2" font-weight="700" fill="#C26D00">场景② 20% 裸奔</text>
+    <rect x="128" y="109" width="105" height="14" rx="2" fill="#E8A24A"/>
+    <text x="242" y="120" font-size="9.5" font-weight="700" fill="#C26D00">182.2 元/MWh（单小时少赚 16,800 元！）</text>
+  </g>
+
+  <!-- LEVER 2 CARD (Right: x: 488..936, y: 434..582) -->
+  <g transform="translate(488, 434)">
+    <rect width="448" height="148" rx="5" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.4"/>
+    <rect width="6" height="148" rx="3" fill="#D9480F"/>
+    <text x="20" y="23" font-size="11.5" font-weight="700" fill="#D9480F">交易杠杆 ② · 日前/实时量价偏差预测与风控</text>
+    <rect x="276" y="9" width="160" height="21" rx="3" fill="#D9480F"/>
+    <text x="356" y="23" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">(Q<tspan baseline-shift="sub" font-size="72%">RT</tspan>−Q<tspan baseline-shift="sub" font-size="72%">DA</tspan>)·(P<tspan baseline-shift="sub" font-size="72%">RT</tspan>−P<tspan baseline-shift="sub" font-size="72%">DA</tspan>)</text>
+
+    <text x="20" y="45" class="body-dk">核心策略：严防“高报欠发遇高价买回”踩雷；合规捕捉 P<tspan baseline-shift="sub" font-size="72%">DA</tspan>−P<tspan baseline-shift="sub" font-size="72%">RT</tspan> 价差 Alpha</text>
+
+    <!-- Visual Contrast Bars inside Lever 2 -->
+    <rect x="20" y="57" width="416" height="78" rx="4" fill="#FFFFFF" stroke="#F0C6B4" stroke-width="1"/>
+    <text x="32" y="74" font-size="9" font-weight="700" fill="#575B5F">100 MW 新能源预测误差 vs AI 价差策略（均锁仓 60 MWh @ 380 元）：</text>
+
+    <!-- Bar 1: Blowup -->
+    <text x="32" y="96" font-size="9.2" font-weight="700" fill="#D9480F">场景③ 高报踩雷</text>
+    <rect x="128" y="85" width="16" height="14" rx="2" fill="#D9480F"/>
+    <text x="152" y="96" font-size="9.3" font-weight="700" fill="#D9480F">20.0 元/MWh（欠发 30 MWh 按 900 元买回！）</text>
+
+    <!-- Bar 2: Alpha -->
+    <text x="32" y="120" font-size="9.2" font-weight="700" fill="#0F52BA">场景④ 价差优化</text>
+    <rect x="128" y="109" width="212" height="14" rx="2" fill="#0F52BA"/>
+    <text x="348" y="120" font-size="9.5" font-weight="700" fill="#0F52BA">469.3 元/MWh</text>
+  </g>
+</svg>
+</body>
+</html>

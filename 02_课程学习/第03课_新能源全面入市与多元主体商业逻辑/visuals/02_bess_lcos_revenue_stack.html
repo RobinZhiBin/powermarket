@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>100 MW 独立储能（2h / 4h）三层复合收益栈、盈亏平衡价差与 RTE 敏感性</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .subtitle { font-size: 9.7px; font-weight: 400; fill: #575B5F; }
+  .sec-title { font-size: 10.8px; font-weight: 700; fill: #0F294A; }
+  .axis-lbl { font-size: 8.5px; font-weight: 500; fill: #575B5F; }
+  .tick { font-size: 8.4px; font-weight: 500; fill: #575B5F; }
+  .legend { font-size: 8.6px; font-weight: 500; fill: #4E5256; }
+  .val { font-size: 9.2px; font-weight: 700; fill: #111111; }
+  .val-sm { font-size: 8.1px; font-weight: 500; fill: #575B5F; }
+  .val-w { font-size: 8.3px; font-weight: 700; fill: #FFFFFF; }
+  .col-hd { font-size: 9.2px; font-weight: 700; fill: #1F2328; }
+  .callout { font-size: 8.3px; font-weight: 600; }
+  .sub { font-size: 72%; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 3.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-up-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+    <marker id="arr-dn-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="24" y="27" class="title">100 MW 独立储能（2h / 4h）三层复合收益栈、盈亏平衡价差与 RTE 敏感性</text>
+  <text x="24" y="43" class="subtitle">LFP 基准：2h 1.00 元/Wh（2.00 亿）· 4h 0.85 元/Wh（3.40 亿）· RTE 86% · DoD 90% · 运维 2%/年 · WACC 6% · 15 年 · H<tspan baseline-shift="sub" class="sub">peak</tspan> = 6h · 可用率 95%</text>
+  <line x1="24" y1="52" x2="936" y2="52" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LEFT COLUMN: B1..B4 REVENUE STACK + IRR LEAP ==================== -->
+  <text x="24" y="70" class="sec-title">① 100 MW 储能四情景三层年收益堆叠</text>
+
+  <!-- Legend cleanly separated (x=254..534) -->
+  <g transform="translate(262, 67)">
+    <rect x="0" y="-6.5" width="9" height="7.5" rx="1" fill="#0F52BA"/>
+    <text x="12" y="0" class="legend">① 能量套利</text>
+    <rect x="74" y="-6.5" width="9" height="7.5" rx="1" fill="#C26D00"/>
+    <text x="86" y="0" class="legend">② AGC 调频 K<tspan baseline-shift="sub" class="sub">p</tspan></text>
+    <rect x="168" y="-6.5" width="9" height="7.5" rx="1" fill="#0D7A5F"/>
+    <text x="180" y="0" class="legend">③ 114 容量电价</text>
+  </g>
+
+  <g stroke="#EBEEF2" stroke-width="0.9">
+    <line x1="62" y1="112.5" x2="528" y2="112.5"/>
+    <line x1="62" y1="178.3" x2="528" y2="178.3"/>
+    <line x1="62" y1="244.2" x2="528" y2="244.2"/>
+    <line x1="62" y1="310.0" x2="528" y2="310.0" stroke="#C5CBD3"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="56" y="115.5">6,000</text>
+    <text x="56" y="181.3">4,000</text>
+    <text x="56" y="247.2">2,000</text>
+    <text x="56" y="313.0">0</text>
+  </g>
+  <text x="24" y="92" class="axis-lbl">万元/年</text>
+
+  <!-- B1 -->
+  <g>
+    <rect x="88" y="252.7" width="68" height="57.3" fill="#0F52BA"/>
+    <rect x="88" y="215.2" width="68" height="37.5" fill="#C26D00"/>
+    <rect x="88" y="198.0" width="68" height="17.2" rx="1.5" fill="#0D7A5F"/>
+    <text x="122" y="280" text-anchor="middle" class="val-w">1,739</text>
+    <text x="122" y="291" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">51.1%</text>
+    <text x="122" y="233" text-anchor="middle" class="val-w">1,140</text>
+    <text x="122" y="243" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">33.5%</text>
+    <text x="122" y="209.5" text-anchor="middle" class="val-w" style="font-size:7.8px;">523 · 15%</text>
+    <text x="122" y="191" text-anchor="middle" class="val">3,402.2 万</text>
+    <text x="122" y="180" text-anchor="middle" class="val-sm">LCOS 621 元</text>
+  </g>
+
+  <!-- B2 -->
+  <g>
+    <rect x="202" y="228.8" width="68" height="81.2" fill="#0F52BA"/>
+    <rect x="202" y="191.3" width="68" height="37.5" fill="#C26D00"/>
+    <rect x="202" y="174.1" width="68" height="17.2" rx="1.5" fill="#0D7A5F"/>
+    <text x="236" y="268" text-anchor="middle" class="val-w">2,468</text>
+    <text x="236" y="279" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">59.7%</text>
+    <text x="236" y="209" text-anchor="middle" class="val-w">1,140</text>
+    <text x="236" y="219" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">27.6%</text>
+    <text x="236" y="185.5" text-anchor="middle" class="val-w" style="font-size:7.8px;">523 · 13%</text>
+    <text x="236" y="167" text-anchor="middle" class="val">4,130.8 万</text>
+    <text x="236" y="156" text-anchor="middle" class="val-sm">LCOS 469 元</text>
+  </g>
+
+  <!-- B3 -->
+  <g>
+    <rect x="316" y="195.5" width="68" height="114.5" fill="#0F52BA"/>
+    <rect x="316" y="158.0" width="68" height="37.5" fill="#C26D00"/>
+    <rect x="316" y="123.6" width="68" height="34.4" rx="1.5" fill="#0D7A5F"/>
+    <text x="350" y="250" text-anchor="middle" class="val-w">3,478</text>
+    <text x="350" y="261" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">61.4%</text>
+    <text x="350" y="176" text-anchor="middle" class="val-w">1,140</text>
+    <text x="350" y="186" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">20.1%</text>
+    <text x="350" y="140" text-anchor="middle" class="val-w">1,045</text>
+    <text x="350" y="150" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">18.5%</text>
+    <text x="350" y="116" text-anchor="middle" class="val">5,663.9 万</text>
+    <text x="350" y="105" text-anchor="middle" class="val-sm">LCOS 549 元</text>
+  </g>
+
+  <!-- B4 -->
+  <g>
+    <rect x="430" y="214.6" width="68" height="95.4" fill="#0F52BA"/>
+    <rect x="430" y="185.0" width="68" height="29.6" fill="#C26D00"/>
+    <rect x="430" y="116.2" width="68" height="68.8" rx="1.5" fill="#0D7A5F"/>
+    <text x="464" y="260" text-anchor="middle" class="val-w">2,899</text>
+    <text x="464" y="271" text-anchor="middle" class="val-w" style="font-size:7.6px; opacity:0.9;">49.2%</text>
+    <text x="464" y="203" text-anchor="middle" class="val-w">900 · 15%</text>
+    <text x="464" y="149" text-anchor="middle" class="val-w">2,090</text>
+    <text x="464" y="160" text-anchor="middle" class="val-w" style="font-size:7.8px; opacity:0.95;">35.5% 底薪</text>
+    <text x="464" y="109" text-anchor="middle" class="val">5,888.7 万</text>
+    <text x="464" y="98" text-anchor="middle" class="val-sm">LCOS 525 元</text>
+  </g>
+
+  <!-- ==================== LEFT-BOTTOM: ALIGNED IRR JUMP + ΔP_BE DROP ==================== -->
+  <text x="24" y="336" class="sec-title">② 15 年税前 IRR 跃升（纯套利 → 三层复合）与 ΔP<tspan baseline-shift="sub" class="sub">BE</tspan> 门槛降幅</text>
+  <g transform="translate(362, 333)">
+    <circle cx="0" cy="-3" r="3.2" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.6"/>
+    <text x="7" y="0" class="legend">纯套利 IRR</text>
+    <circle cx="72" cy="-3" r="3.4" fill="#D9480F"/>
+    <text x="79" y="0" class="legend">三层复合 IRR</text>
+  </g>
+
+  <g stroke="#EBEEF2" stroke-width="0.9">
+    <line x1="62" y1="358" x2="528" y2="358"/>
+    <line x1="62" y1="394" x2="528" y2="394"/>
+    <line x1="62" y1="430" x2="528" y2="430" stroke="#8C959F" stroke-dasharray="3,2"/>
+    <line x1="62" y1="466" x2="528" y2="466" stroke="#8C959F" stroke-width="1"/>
+    <line x1="62" y1="478" x2="528" y2="478"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="56" y="361">18%</text>
+    <text x="56" y="397">12%</text>
+    <text x="56" y="433">6%</text>
+    <text x="56" y="469">0%</text>
+  </g>
+  <text x="526" y="426" text-anchor="end" class="callout" fill="#575B5F" style="font-size:7.6px;">WACC 6%</text>
+
+  <polyline fill="none" stroke="#9AA2AC" stroke-width="1.3" stroke-dasharray="3,2.5"
+            points="122,465.6 236,429.6 350,449.4 464,467.6"/>
+  <polyline fill="none" stroke="#D9480F" stroke-width="1.8" stroke-opacity="0.35"
+            points="122,391.5 236,364.9 350,394.2 464,389.1"/>
+
+  <!-- B1 -->
+  <line x1="122" y1="461" x2="122" y2="399" stroke="#D9480F" stroke-width="2" marker-end="url(#arr-up-red)"/>
+  <circle cx="122" cy="465.6" r="3.6" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.8"/>
+  <circle cx="122" cy="391.5" r="4.2" fill="#D9480F"/>
+  <text x="122" y="383" text-anchor="middle" class="val halo" fill="#D9480F">12.42%</text>
+  <text x="131" y="476" class="callout halo" fill="#575B5F">0.06%</text>
+
+  <!-- B2 -->
+  <line x1="236" y1="425" x2="236" y2="372" stroke="#D9480F" stroke-width="2" marker-end="url(#arr-up-red)"/>
+  <circle cx="236" cy="429.6" r="3.6" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.8"/>
+  <circle cx="236" cy="364.9" r="4.2" fill="#D9480F"/>
+  <text x="236" y="356" text-anchor="middle" class="val halo" fill="#D9480F">16.85%</text>
+  <text x="245" y="439" class="callout halo" fill="#575B5F">6.06%</text>
+
+  <!-- B3 -->
+  <line x1="350" y1="445" x2="350" y2="402" stroke="#D9480F" stroke-width="2" marker-end="url(#arr-up-red)"/>
+  <circle cx="350" cy="449.4" r="3.6" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.8"/>
+  <circle cx="350" cy="394.2" r="4.2" fill="#D9480F"/>
+  <text x="350" y="385" text-anchor="middle" class="val halo" fill="#D9480F">11.97%</text>
+  <text x="359" y="459" class="callout halo" fill="#575B5F">2.76%</text>
+
+  <!-- B4 -->
+  <line x1="464" y1="463" x2="464" y2="397" stroke="#D9480F" stroke-width="2" marker-end="url(#arr-up-red)"/>
+  <circle cx="464" cy="467.6" r="3.6" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.8"/>
+  <circle cx="464" cy="389.1" r="4.2" fill="#D9480F"/>
+  <text x="464" y="380" text-anchor="middle" class="val halo" fill="#D9480F">12.81%</text>
+  <text x="473" y="476" class="callout halo" fill="#D9480F">−0.27%</text>
+
+  <!-- Aligned Scenario Spec Strip -->
+  <line x1="62" y1="489" x2="528" y2="489" stroke="#D8DCE0" stroke-width="0.9"/>
+  <text x="56" y="505" text-anchor="end" class="val-sm">配置</text>
+  <text x="56" y="520" text-anchor="end" class="val-sm">循环/价差</text>
+  <text x="56" y="536" text-anchor="end" class="val-sm">ΔP<tspan baseline-shift="sub" class="sub">BE</tspan>(纯)</text>
+  <text x="56" y="552" text-anchor="end" class="val-sm">ΔP<tspan baseline-shift="sub" class="sub">BE</tspan>(复)</text>
+  <text x="56" y="568" text-anchor="end" class="val-sm">静态回收</text>
+
+  <g text-anchor="middle">
+    <text x="122" y="505" class="col-hd">B1 · 2h 基准</text>
+    <text x="122" y="520" class="val-sm">330次 · 360 元</text>
+    <text x="122" y="536" class="callout" fill="#575B5F">500.95 元</text>
+    <text x="122" y="552" class="callout" fill="#0D7A5F">175.41 元</text>
+    <text x="122" y="568" class="val-sm">6.66 年</text>
+
+    <text x="236" y="505" class="col-hd">B2 · 2h 高周转</text>
+    <text x="236" y="520" class="val-sm">500次 · 340 元</text>
+    <text x="236" y="536" class="callout" fill="#575B5F">338.90 元</text>
+    <text x="236" y="552" class="callout" fill="#0D7A5F">124.04 元</text>
+    <text x="236" y="568" class="val-sm">5.36 年</text>
+
+    <text x="350" y="505" class="col-hd">B3 · 4h 主流省</text>
+    <text x="350" y="520" class="val-sm">330次 · 360 元</text>
+    <text x="350" y="536" class="callout" fill="#575B5F">428.74 元</text>
+    <text x="350" y="552" class="callout" fill="#0D7A5F">214.83 元</text>
+    <text x="350" y="568" class="val-sm">6.82 年</text>
+
+    <text x="464" y="505" class="col-hd">B4 · 4h 高容补</text>
+    <text x="464" y="520" class="val-sm">330次 · 300 元</text>
+    <text x="464" y="536" class="callout" fill="#575B5F">425.48 元</text>
+    <text x="464" y="552" class="callout" fill="#0D7A5F">132.83 元</text>
+    <text x="464" y="568" class="val-sm">6.53 年</text>
+  </g>
+
+  <!-- ==================== VERTICAL DIVIDER ==================== -->
+  <line x1="548" y1="60" x2="548" y2="580" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== RIGHT COLUMN: B1 RTE SENSITIVITY (x:564..936) ==================== -->
+  <text x="564" y="70" class="sec-title">③ RTE 往返效率 vs 盈亏平衡价差 ΔP<tspan baseline-shift="sub" class="sub">BE</tspan>（基于 B1 2h 基准）</text>
+  <text x="564" y="85" class="axis-lbl">元/MWh（充电价 120 · 放电价 480 · 现实峰谷价差 360 元/MWh）</text>
+
+  <!-- Shifted Right X-scale so left row headers never touch 80% data: 80%->634, 84%->746, 86%->802, 88%->858, 90%->914 (28 px per 1%) -->
+  <g stroke="#EBEEF2" stroke-width="0.9">
+    <line x1="612" y1="96.0" x2="930" y2="96.0"/>
+    <line x1="612" y1="138.8" x2="930" y2="138.8"/>
+    <line x1="612" y1="181.6" x2="930" y2="181.6"/>
+    <line x1="612" y1="224.4" x2="930" y2="224.4"/>
+    <line x1="612" y1="267.2" x2="930" y2="267.2"/>
+    <line x1="612" y1="310.0" x2="930" y2="310.0" stroke="#C5CBD3"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="606" y="99">600</text>
+    <text x="606" y="142">500</text>
+    <text x="606" y="185">400</text>
+    <text x="606" y="227">300</text>
+    <text x="606" y="270">200</text>
+    <text x="606" y="313">100</text>
+  </g>
+
+  <!-- Profit Safety Cushion Band between 360 (y=198.7) and 175.41 (y=277.7) -->
+  <rect x="612" y="198.7" width="318" height="79.0" fill="#0D7A5F" fill-opacity="0.07"/>
+  <line x1="612" y1="198.7" x2="930" y2="198.7" stroke="#D9480F" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <!-- Split labels left and right of the vertical arrow at x=802 so ZERO overlap! -->
+  <text x="618" y="193" class="callout halo" fill="#D9480F">现实峰谷价差 360 元/MWh</text>
+  <text x="926" y="193" text-anchor="end" class="callout halo" fill="#D9480F">纯套利全区间亏损</text>
+
+  <line x1="612" y1="277.7" x2="930" y2="277.7" stroke="#0D7A5F" stroke-width="1.6"/>
+  <text x="618" y="291" class="callout halo" fill="#0D7A5F">三层叠加后 ΔP<tspan baseline-shift="sub" class="sub">BE</tspan> = 175.41 元/MWh（86% 基准）</text>
+  <text x="926" y="241" text-anchor="end" class="callout" fill="#0D7A5F" style="font-size:8.2px;">盈利安全垫</text>
+  <text x="926" y="253" text-anchor="end" class="callout" fill="#0D7A5F" style="font-size:8.2px;">+184.59 元/MWh</text>
+
+  <line x1="802" y1="96" x2="802" y2="310" stroke="#D8DCE0" stroke-width="0.9" stroke-dasharray="2,2"/>
+
+  <!-- Pure Break-Even Curve -->
+  <polyline fill="none" stroke="#0F294A" stroke-width="2.2"
+            points="634,118.5 746,132.1 802,138.4 858,144.4 914,150.2"/>
+  <g fill="#0F294A">
+    <circle cx="634" cy="118.5" r="2.9"/>
+    <circle cx="746" cy="132.1" r="2.9"/>
+    <circle cx="802" cy="138.4" r="4.2" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.2"/>
+    <circle cx="858" cy="144.4" r="2.9"/>
+    <circle cx="914" cy="150.2" r="2.9"/>
+  </g>
+  <text x="634" y="111" text-anchor="middle" class="callout halo" fill="#0F294A">547.52</text>
+  <text x="746" y="124" text-anchor="middle" class="callout halo" fill="#0F294A">515.73</text>
+  <text x="802" y="129" text-anchor="middle" class="val halo" fill="#0F294A">500.95</text>
+  <text x="858" y="137" text-anchor="middle" class="callout halo" fill="#0F294A">486.84</text>
+  <text x="914" y="143" text-anchor="middle" class="callout halo" fill="#0F294A">473.35</text>
+
+  <!-- Vertical Compression Bridge Arrow at 86% (x=802) -->
+  <line x1="802" y1="145" x2="802" y2="272" stroke="#0D7A5F" stroke-width="2" marker-end="url(#arr-dn-green)"/>
+  <text x="794" y="232" text-anchor="end" class="callout halo" fill="#0D7A5F">调频+容量压降</text>
+  <text x="794" y="244" text-anchor="end" class="val halo" fill="#0D7A5F">−325.54 元</text>
+
+  <!-- ==================== RIGHT-BOTTOM: RTE vs STACKED IRR & ARB REVENUE ==================== -->
+  <text x="564" y="336" class="sec-title">④ RTE 效率 vs 三层复合 IRR 与年套利净收益</text>
+
+  <g stroke="#EBEEF2" stroke-width="0.9">
+    <line x1="612" y1="362" x2="930" y2="362"/>
+    <line x1="612" y1="406" x2="930" y2="406"/>
+    <line x1="612" y1="450" x2="930" y2="450"/>
+    <line x1="612" y1="494" x2="930" y2="494" stroke="#C5CBD3"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="606" y="365">13.5%</text>
+    <text x="606" y="409">12.5%</text>
+    <text x="606" y="453">11.5%</text>
+    <text x="606" y="497">10.5%</text>
+  </g>
+
+  <line x1="802" y1="362" x2="802" y2="494" stroke="#D8DCE0" stroke-width="0.9" stroke-dasharray="2,2"/>
+
+  <polygon points="634,457.9 746,425.4 802,409.5 858,393.7 914,378.3 914,494 634,494"
+           fill="#D9480F" fill-opacity="0.06"/>
+  <polyline fill="none" stroke="#D9480F" stroke-width="2.3"
+            points="634,457.9 746,425.4 802,409.5 858,393.7 914,378.3"/>
+  <g fill="#D9480F">
+    <circle cx="634" cy="457.9" r="3.1"/>
+    <circle cx="746" cy="425.4" r="3.1"/>
+    <circle cx="802" cy="409.5" r="4.5" fill="#FFFFFF" stroke="#D9480F" stroke-width="2.3"/>
+    <circle cx="858" cy="393.7" r="3.1"/>
+    <circle cx="914" cy="378.3" r="3.1"/>
+  </g>
+
+  <text x="634" y="449" text-anchor="middle" class="callout halo" fill="#D9480F">11.32%</text>
+  <text x="746" y="416" text-anchor="middle" class="callout halo" fill="#D9480F">12.06%</text>
+  <text x="802" y="399" text-anchor="middle" class="val halo" fill="#D9480F">12.42%</text>
+  <text x="858" y="384" text-anchor="middle" class="callout halo" fill="#D9480F">12.78%</text>
+  <text x="914" y="369" text-anchor="middle" class="callout halo" fill="#D9480F">13.13%</text>
+
+  <text x="926" y="468" text-anchor="end" class="callout" fill="#0F294A">RTE 每提高 +2pp</text>
+  <text x="926" y="482" text-anchor="end" class="val-sm" fill="#4E5256">复合 IRR +0.36pp · 套利 +57 万/年</text>
+
+  <!-- Aligned RTE X-axis & Data Strip (spacious gap between x=606 label and x=634 data!) -->
+  <g text-anchor="middle">
+    <text x="634" y="510" class="col-hd" style="font-size:8.6px;">80%</text>
+    <text x="746" y="510" class="col-hd" style="font-size:8.6px;">84%</text>
+    <text x="802" y="510" class="col-hd" fill="#D9480F" style="font-size:8.8px;">86%基准</text>
+    <text x="858" y="510" class="col-hd" style="font-size:8.6px;">88%</text>
+    <text x="914" y="510" class="col-hd" style="font-size:8.6px;">90%</text>
+
+    <text x="606" y="534" text-anchor="end" class="val-sm">套利(万)</text>
+    <text x="634" y="534" class="callout" fill="#0F52BA">1,568</text>
+    <text x="746" y="534" class="callout" fill="#0F52BA">1,682</text>
+    <text x="802" y="534" class="val" fill="#0F52BA">1,739</text>
+    <text x="858" y="534" class="callout" fill="#0F52BA">1,796</text>
+    <text x="914" y="534" class="callout" fill="#0F52BA">1,853</text>
+
+    <text x="606" y="551" text-anchor="end" class="val-sm">放电(MWh)</text>
+    <text x="634" y="551" class="val-sm">47,520</text>
+    <text x="746" y="551" class="val-sm">49,896</text>
+    <text x="802" y="551" class="val-sm" style="font-weight:700; fill:#1F2328;">51,084</text>
+    <text x="858" y="551" class="val-sm">52,272</text>
+    <text x="914" y="551" class="val-sm">53,460</text>
+  </g>
+  <text x="774" y="572" text-anchor="middle" class="axis-lbl">交流侧综合往返效率 AC-AC RTE（%）</text>
+</svg>
+</body>
+</html>

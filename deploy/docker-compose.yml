@@ -1,0 +1,47 @@
+services:
+  powermarket-auth:
+    image: python:3.12-slim
+    container_name: powermarket-auth
+    user: "65534:65534"
+    read_only: true
+    env_file:
+      - ./.env
+    volumes:
+      - ./auth_server.py:/app/auth_server.py:ro
+    command: ["python3", "-u", "/app/auth_server.py"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/auth/health', timeout=2)",
+        ]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - powermarket-net
+    restart: unless-stopped
+
+  powermarket-gateway:
+    image: nginx:1.29-alpine
+    container_name: powermarket-gateway
+    depends_on:
+      powermarket-auth:
+        condition: service_healthy
+    ports:
+      - "0.0.0.0:9321:443"
+      - "[::]:9321:443"
+    volumes:
+      - ..:/usr/share/nginx/html:ro
+      - ./nginx-https.conf:/etc/nginx/conf.d/default.conf:ro
+      - /opt/powermarket/tls:/run/tls:ro
+    networks:
+      - powermarket-net
+    restart: unless-stopped
+
+networks:
+  powermarket-net:
+    driver: bridge

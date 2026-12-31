@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中国新型电力市场总体框架图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 17px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 10px; font-weight: 500; fill: #575B5F; }
+  .rail-title { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .rail-sub { font-size: 9px; font-weight: 400; fill: #DCE6F2; }
+  .card-hd { font-size: 11px; font-weight: 700; fill: #111111; }
+  .card-hd-sm { font-size: 10.5px; font-weight: 700; fill: #111111; }
+  .card-tag { font-size: 9px; font-weight: 600; }
+  .body { font-size: 9.2px; font-weight: 400; fill: #575B5F; }
+  .body-dk { font-size: 9.2px; font-weight: 500; fill: #262A2E; }
+  .edge { font-size: 9px; font-weight: 600; fill: #575B5F; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-navy-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-blue-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-green-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+    <marker id="arr-red-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">中国新型电力市场总体框架图</text>
+  <g transform="translate(566, 26)">
+    <rect x="0" y="-7.5" width="10" height="8" rx="1.5" fill="#0F294A"/>
+    <text x="14" y="0" class="legend">制度与底座</text>
+    <rect x="78" y="-7.5" width="10" height="8" rx="1.5" fill="#0F52BA"/>
+    <text x="92" y="0" class="legend">核心电能量</text>
+    <rect x="156" y="-7.5" width="10" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="170" y="0" class="legend">新能源与绿电</text>
+    <rect x="244" y="-7.5" width="10" height="8" rx="1.5" fill="#C26D00"/>
+    <text x="258" y="0" class="legend">容量与结算</text>
+    <rect x="320" y="-7.5" width="10" height="8" rx="1.5" fill="#D9480F"/>
+    <text x="334" y="0" class="legend">安全隔离</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TIER 1: 顶层制度层 (y: 52..152) ==================== -->
+  <rect x="24" y="52" width="912" height="100" rx="5" fill="#F4F7FB" stroke="#B8CCE8" stroke-width="1.2"/>
+  <!-- Left Tier Rail -->
+  <path d="M29,52 H112 V152 H29 Q24,152 24,147 V57 Q24,52 29,52 Z" fill="#0F294A"/>
+  <!-- Scale/Governance Icon -->
+  <g transform="translate(56, 65)" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="2" x2="12" y2="20"/>
+    <line x1="6" y1="20" x2="18" y2="20"/>
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <path d="M3,6 L1,13 Q3,15 5,13 Z"/>
+    <path d="M21,6 L19,13 Q21,15 23,13 Z"/>
+  </g>
+  <text x="68" y="110" text-anchor="middle" class="rail-title">顶层制度层</text>
+  <text x="68" y="125" text-anchor="middle" class="rail-sub">“1+6” 规则体系</text>
+  <text x="68" y="138" text-anchor="middle" class="rail-sub">2023–2026 改革</text>
+
+  <!-- Mother Law Banner -->
+  <rect x="122" y="60" width="804" height="24" rx="3" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+  <rect x="122" y="60" width="84" height="24" rx="3" fill="#0F294A"/>
+  <text x="164" y="75.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">总章程 · 母法</text>
+  <text x="216" y="75.5" font-size="10.5" font-weight="700" fill="#0F294A">国家发改委 2024 年第 20 号令《电力市场运行基本规则》</text>
+  <text x="530" y="75.5" font-size="9.5" fill="#575B5F">确立多元主体（含储能/VPP/聚合商）与中长期、现货、辅助服务、容量统一架构</text>
+
+  <!-- 5 Core Policy Pillars (x: 122..926, width 804, 5 cards x 154.4 + 4*8 gaps) -->
+  <!-- P1: 1217/394 -->
+  <g transform="translate(122, 91)">
+    <rect width="154" height="53" rx="3" fill="#FFFFFF" stroke="#C7D6EE" stroke-width="1"/>
+    <rect width="154" height="3.5" rx="1.5" fill="#0F52BA"/>
+    <text x="8" y="18" class="card-tag" fill="#0F52BA">发改能源规 1217 / 394 号文</text>
+    <text x="8" y="33" class="body-dk">电力现货市场基本规则</text>
+    <text x="8" y="46" class="body">29 省级电网连续结算全覆盖</text>
+  </g>
+  <!-- P2: 136 -->
+  <g transform="translate(284.5, 91)">
+    <rect width="154" height="53" rx="3" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <rect width="154" height="3.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="8" y="18" class="card-tag" fill="#0D7A5F">发改价格〔2025〕136 号文</text>
+    <text x="8" y="33" class="body-dk">新能源电价全面市场化</text>
+    <text x="8" y="46" class="body">取消强制配储 · 机制差价结算</text>
+  </g>
+  <!-- P3: 411 -->
+  <g transform="translate(447, 91)">
+    <rect width="154" height="53" rx="3" fill="#FFFFFF" stroke="#F0C6B4" stroke-width="1"/>
+    <rect width="154" height="3.5" rx="1.5" fill="#D9480F"/>
+    <text x="8" y="18" class="card-tag" fill="#D9480F">发改能源规〔2025〕411 号文</text>
+    <text x="8" y="33" class="body-dk">电力辅助服务基本规则</text>
+    <text x="8" y="46" class="body">调峰入现货 · 费用向用户疏导</text>
+  </g>
+  <!-- P4: 1501/114 -->
+  <g transform="translate(609.5, 91)">
+    <rect width="154" height="53" rx="3" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1"/>
+    <rect width="154" height="3.5" rx="1.5" fill="#C26D00"/>
+    <text x="8" y="18" class="card-tag" fill="#C26D00">发改价格 1501 / 114 号文</text>
+    <text x="8" y="33" class="body-dk">发电侧容量电价机制</text>
+    <text x="8" y="46" class="body">煤电≥50% · 独立储能首纳入</text>
+  </g>
+  <!-- P5: 357 -->
+  <g transform="translate(772, 91)">
+    <rect width="154" height="53" rx="3" fill="#FFFFFF" stroke="#C7D6EE" stroke-width="1"/>
+    <rect width="154" height="3.5" rx="1.5" fill="#0F294A"/>
+    <text x="8" y="18" class="card-tag" fill="#0F294A">发改能源〔2025〕357 号文</text>
+    <text x="8" y="33" class="body-dk">虚拟电厂 VPP 指导意见</text>
+    <text x="8" y="46" class="body">目标 2000万→5000万 kW</text>
+  </g>
+
+  <!-- Tier 1 -> Tier 2 Connectors (y: 152..172) -->
+  <g stroke="#0F294A" stroke-width="1.25">
+    <line x1="199" y1="152" x2="199" y2="169" marker-end="url(#arr-navy)"/>
+    <line x1="361" y1="152" x2="361" y2="169" marker-end="url(#arr-navy)"/>
+    <line x1="686" y1="152" x2="686" y2="169" marker-end="url(#arr-navy)"/>
+    <line x1="849" y1="152" x2="849" y2="169" marker-end="url(#arr-navy)"/>
+  </g>
+  <rect x="424" y="154.5" width="200" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="524" y="164.5" text-anchor="middle" class="edge" fill="#0F294A">制度准入 · 价格上下限 · 结算清分边界</text>
+
+  <!-- ==================== TIER 2: 核心交易市场层 (y: 172..300) ==================== -->
+  <rect x="24" y="172" width="912" height="128" rx="5" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <!-- Left Tier Rail -->
+  <path d="M29,172 H112 V300 H29 Q24,300 24,295 V177 Q24,172 29,172 Z" fill="#0F52BA"/>
+  <!-- Exchange / Market Icon -->
+  <g transform="translate(56, 192)" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="2,18 2,2 22,2"/>
+    <polyline points="5,15 10,9 14,12 20,5"/>
+    <polyline points="16,5 20,5 20,9"/>
+  </g>
+  <text x="68" y="238" text-anchor="middle" class="rail-title">核心交易层</text>
+  <text x="68" y="253" text-anchor="middle" class="rail-sub">五大市场拼图</text>
+  <text x="68" y="266" text-anchor="middle" class="rail-sub">多时间尺度耦合</text>
+
+  <!-- 5 Market Pillars (x: 122..926, width 804, 5 cards x 151 + 4*12.25 gaps) -->
+  <!-- M1: 中长期市场 -->
+  <g transform="translate(122, 182)">
+    <rect width="150" height="108" rx="4" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.2"/>
+    <!-- Contract icon -->
+    <g transform="translate(10, 10)" stroke="#0F52BA" stroke-width="1.35" fill="none">
+      <rect x="1" y="1" width="13" height="16" rx="1.5"/>
+      <line x1="4" y1="6" x2="11" y2="6"/>
+      <line x1="4" y1="10" x2="11" y2="10"/>
+      <line x1="4" y1="14" x2="8" y2="14"/>
+    </g>
+    <text x="31" y="19" class="card-hd" fill="#0F52BA">中长期市场</text>
+    <text x="31" y="31" font-size="8.8" font-weight="600" fill="#575B5F">年 / 季 / 月 / D-2 连续</text>
+    <line x1="10" y1="39" x2="140" y2="39" stroke="#D5E0F0" stroke-width="1"/>
+    <text x="10" y="53" class="body-dk">定位：压舱石 · 金融避险</text>
+    <text x="10" y="67" class="body">带曲线差价合约（CfD）</text>
+    <text x="10" y="81" class="body">2025 成交 6.35 万亿 kWh</text>
+    <text x="10" y="96" font-size="9" font-weight="700" fill="#0F52BA">占市场化电量 95.7%</text>
+  </g>
+
+  <!-- M2: 现货市场 (Focal Hub) -->
+  <g transform="translate(285.5, 180)">
+    <rect width="152" height="112" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="2"/>
+    <rect width="152" height="26" rx="3" fill="#0F294A"/>
+    <!-- Bolt/Pulse icon -->
+    <g transform="translate(9, 5)" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linejoin="round">
+      <polygon points="8,1 2,9 7,9 6,15 13,7 8,7"/>
+    </g>
+    <text x="27" y="17" font-size="11" font-weight="700" fill="#FFFFFF">电力现货市场（中枢）</text>
+    <text x="10" y="40" font-size="9" font-weight="700" fill="#0F52BA">D-1 日前 · 15 / 5 min 实时</text>
+    <line x1="10" y1="46" x2="142" y2="46" stroke="#E2E6EC" stroke-width="1"/>
+    <text x="10" y="60" class="body-dk">定位：时空价格发现中枢</text>
+    <text x="10" y="74" class="body">SCUC/SCED 全电量出清</text>
+    <text x="10" y="88" class="body">节点边际电价 LMP 信号</text>
+    <text x="10" y="102" font-size="9" font-weight="700" fill="#0F294A">7+2 省正式 · 29 地区连续</text>
+  </g>
+
+  <!-- M3: 辅助服务市场 -->
+  <g transform="translate(451, 182)">
+    <rect width="150" height="108" rx="4" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.2"/>
+    <!-- Pulse wave icon -->
+    <g transform="translate(10, 10)" stroke="#D9480F" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="0,9 4,9 6,3 9,15 12,7 14,9 17,9"/>
+    </g>
+    <text x="33" y="19" class="card-hd" fill="#D9480F">辅助服务市场</text>
+    <text x="33" y="31" font-size="8.8" font-weight="600" fill="#575B5F">秒级 / 分钟级响应</text>
+    <line x1="10" y1="39" x2="140" y2="39" stroke="#F0D0C0" stroke-width="1"/>
+    <text x="10" y="53" class="body-dk">定位：安全与灵活调节</text>
+    <text x="10" y="67" class="body">调频 · 备用 · 爬坡 · 惯量</text>
+    <text x="10" y="81" class="body">调峰融入现货不再重复设市</text>
+    <text x="10" y="96" font-size="9" font-weight="700" fill="#D9480F">30 地区方案获批疏导</text>
+  </g>
+
+  <!-- M4: 容量补偿机制 -->
+  <g transform="translate(614.5, 182)">
+    <rect width="150" height="108" rx="4" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.2"/>
+    <!-- Shield/Pillar icon -->
+    <g transform="translate(10, 10)" stroke="#C26D00" stroke-width="1.35" fill="none" stroke-linejoin="round">
+      <path d="M8,1 L15,4 V9 C15,13 12,16 8,17 C4,16 1,13 1,9 V4 Z"/>
+      <line x1="8" y1="5" x2="8" y2="12"/>
+      <line x1="5" y1="8.5" x2="11" y2="8.5"/>
+    </g>
+    <text x="31" y="19" class="card-hd" fill="#C26D00">容量补偿机制</text>
+    <text x="31" y="31" font-size="8.8" font-weight="600" fill="#575B5F">多年 / 年度投资回收</text>
+    <line x1="10" y1="39" x2="140" y2="39" stroke="#ECD7B8" stroke-width="1"/>
+    <text x="10" y="53" class="body-dk">定位：装机充裕度底薪</text>
+    <text x="10" y="67" class="body">弥补电能量市场缺钱问题</text>
+    <text x="10" y="81" class="body">2026 煤电 ≥165 元/kW·年</text>
+    <text x="10" y="96" font-size="9" font-weight="700" fill="#C26D00">独立储能按峰时长折算</text>
+  </g>
+
+  <!-- M5: 绿电与绿证市场 -->
+  <g transform="translate(778, 182)">
+    <rect width="148" height="108" rx="4" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.2"/>
+    <!-- Leaf icon -->
+    <g transform="translate(10, 10)" stroke="#0D7A5F" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2,15 C2,7 8,2 15,2 C15,9 10,15 2,15 Z"/>
+      <path d="M2,15 L10,7"/>
+    </g>
+    <text x="31" y="19" class="card-hd" fill="#0D7A5F">绿电与绿证市场</text>
+    <text x="31" y="31" font-size="8.8" font-weight="600" fill="#575B5F">PPA / 月度 / 环境权属</text>
+    <line x1="10" y1="39" x2="138" y2="39" stroke="#C5E5D8" stroke-width="1"/>
+    <text x="10" y="53" class="body-dk">定位：低碳环境价值定价</text>
+    <text x="10" y="67" class="body">136号文机制差价多退少补</text>
+    <text x="10" y="81" class="body">审批 84 个绿电直连项目</text>
+    <text x="10" y="96" font-size="9" font-weight="700" fill="#0D7A5F">2025 绿电 3285 亿 kWh</text>
+  </g>
+
+  <!-- Coupling double-arrows inside Tier 2 gaps -->
+  <line x1="273" y1="236" x2="284" y2="236" stroke="#0F52BA" stroke-width="1.4" marker-start="url(#arr-blue-start)" marker-end="url(#arr-blue)"/>
+  <line x1="438.5" y1="236" x2="449.5" y2="236" stroke="#D9480F" stroke-width="1.4" marker-start="url(#arr-red-start)" marker-end="url(#arr-red)"/>
+  <line x1="602" y1="236" x2="613" y2="236" stroke="#575B5F" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <line x1="765.5" y1="236" x2="776.5" y2="236" stroke="#575B5F" stroke-width="1.1" stroke-dasharray="2,2"/>
+
+  <!-- Tier 2 <-> Tier 3 Connectors (y: 300..324) -->
+  <g stroke="#0D7A5F" stroke-width="1.25">
+    <line x1="190" y1="303" x2="190" y2="321" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+    <line x1="362" y1="303" x2="362" y2="321" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+    <line x1="690" y1="303" x2="690" y2="321" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+    <line x1="854" y1="303" x2="854" y2="321" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+  </g>
+  <rect x="412" y="305" width="228" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="526" y="315.5" text-anchor="middle" class="edge" fill="#0D7A5F">报量报价 · 中标曲线 · 差价避险 · 系统运行费疏导</text>
+
+  <!-- ==================== TIER 3: 经营主体生态层 (y: 324..444) ==================== -->
+  <rect x="24" y="324" width="912" height="120" rx="5" fill="#F2FAF7" stroke="#B9E0D2" stroke-width="1.2"/>
+  <!-- Left Tier Rail -->
+  <path d="M29,324 H112 V444 H29 Q24,444 24,439 V329 Q24,324 29,324 Z" fill="#0D7A5F"/>
+  <!-- Ecosystem Nodes Icon -->
+  <g transform="translate(56, 342)" stroke="#FFFFFF" stroke-width="1.4" fill="none">
+    <circle cx="12" cy="5" r="3"/>
+    <circle cx="4" cy="17" r="3"/>
+    <circle cx="20" cy="17" r="3"/>
+    <line x1="10" y1="7.5" x2="5.5" y2="14.5"/>
+    <line x1="14" y1="7.5" x2="18.5" y2="14.5"/>
+    <line x1="7" y1="17" x2="17" y2="17"/>
+  </g>
+  <text x="68" y="388" text-anchor="middle" class="rail-title">主体生态层</text>
+  <text x="68" y="403" text-anchor="middle" class="rail-sub">源—网—荷—储</text>
+  <text x="68" y="416" text-anchor="middle" class="rail-sub">多元经营主体</text>
+
+  <!-- 6 Entity Cards (x: 122..926, width 804: 6 cards x 127 + 5*8.4 gaps) -->
+  <!-- E1: 风光新能源 -->
+  <g transform="translate(122, 334)">
+    <rect width="127" height="100" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.1"/>
+    <!-- Wind turbine + Sun mini icon -->
+    <g transform="translate(49, 8)" stroke="#0D7A5F" stroke-width="1.35" fill="none" stroke-linecap="round">
+      <line x1="10" y1="10" x2="10" y2="24"/>
+      <line x1="6" y1="24" x2="14" y2="24"/>
+      <line x1="10" y1="10" x2="10" y2="2"/>
+      <line x1="10" y1="10" x2="17" y2="14"/>
+      <line x1="10" y1="10" x2="3" y2="14"/>
+      <circle cx="23" cy="6" r="3" fill="#E8F6F1"/>
+      <path d="M18,24 L20,16 H28 L26,24 Z"/>
+    </g>
+    <text x="63.5" y="49" text-anchor="middle" class="card-hd-sm" fill="#0D7A5F">风光新能源</text>
+    <text x="63.5" y="64" text-anchor="middle" class="body-dk">装机 18.42 亿 kW</text>
+    <text x="63.5" y="77" text-anchor="middle" class="body">占 47.3% · 电量 21.8%</text>
+    <text x="63.5" y="90" text-anchor="middle" class="body">报量报价 · 机制差价</text>
+  </g>
+
+  <!-- E2: 传统煤电/气电 -->
+  <g transform="translate(257.4, 334)">
+    <rect width="127" height="100" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1.1"/>
+    <!-- Thermal plant icon -->
+    <g transform="translate(50, 8)" stroke="#C26D00" stroke-width="1.35" fill="none" stroke-linejoin="round">
+      <path d="M4,24 L6,10 H12 L14,24 Z"/>
+      <path d="M16,24 L17.5,14 H22.5 L24,24 Z"/>
+      <line x1="2" y1="24" x2="26" y2="24"/>
+      <path d="M8,7 C9,4 13,5 14,3" stroke-linecap="round"/>
+    </g>
+    <text x="63.5" y="49" text-anchor="middle" class="card-hd-sm" fill="#C26D00">传统煤电 / 气电</text>
+    <text x="63.5" y="64" text-anchor="middle" class="body-dk">39.6% 扛 59.8% 电量</text>
+    <text x="63.5" y="77" text-anchor="middle" class="body">深调压荷 · 晚峰顶峰</text>
+    <text x="63.5" y="90" text-anchor="middle" class="body">电量 + 容量 + 辅助三收</text>
+  </g>
+
+  <!-- E3: 独立储能 -->
+  <g transform="translate(392.8, 334)">
+    <rect width="127" height="100" rx="4" fill="#FFFFFF" stroke="#C7D6EE" stroke-width="1.1"/>
+    <!-- Battery storage rack icon -->
+    <g transform="translate(51, 8)" stroke="#0F52BA" stroke-width="1.35" fill="none" stroke-linejoin="round">
+      <rect x="4" y="5" width="18" height="19" rx="2"/>
+      <line x1="9" y1="5" x2="9" y2="2.5"/>
+      <line x1="17" y1="5" x2="17" y2="2.5"/>
+      <polygon points="14,9 10,15 13,15 12,20 16,14 13,14" fill="#0F52BA" stroke="none"/>
+    </g>
+    <text x="63.5" y="49" text-anchor="middle" class="card-hd-sm" fill="#0F52BA">独立新型储能</text>
+    <text x="63.5" y="64" text-anchor="middle" class="body-dk">1.36 亿 kW / 2.58 h</text>
+    <text x="63.5" y="77" text-anchor="middle" class="body">午间低充 · 晚峰高放</text>
+    <text x="63.5" y="90" text-anchor="middle" class="body">套利 + 调频 + 容量电价</text>
+  </g>
+
+  <!-- E4: 虚拟电厂 VPP -->
+  <g transform="translate(528.2, 334)">
+    <rect width="127" height="100" rx="4" fill="#FFFFFF" stroke="#C7D6EE" stroke-width="1.1"/>
+    <!-- VPP Cloud/Nodes icon -->
+    <g transform="translate(49, 8)" stroke="#0F52BA" stroke-width="1.35" fill="none" stroke-linecap="round">
+      <path d="M6,15 C3,15 2,12 4,10 C4,6 9,4 13,6 C16,4 22,6 22,10 C25,11 24,15 21,15 Z"/>
+      <line x1="8" y1="15" x2="6" y2="22"/>
+      <line x1="14" y1="15" x2="14" y2="22"/>
+      <line x1="20" y1="15" x2="22" y2="22"/>
+      <circle cx="6" cy="23" r="1.5" fill="#0F52BA"/>
+      <circle cx="14" cy="23" r="1.5" fill="#0F52BA"/>
+      <circle cx="22" cy="23" r="1.5" fill="#0F52BA"/>
+    </g>
+    <text x="63.5" y="49" text-anchor="middle" class="card-hd-sm" fill="#0F52BA">虚拟电厂 VPP</text>
+    <text x="63.5" y="64" text-anchor="middle" class="body-dk">调节能力 &gt;1600 万 kW</text>
+    <text x="63.5" y="77" text-anchor="middle" class="body">聚合分布式 / 车网互动</text>
+    <text x="63.5" y="90" text-anchor="middle" class="body">参与现货与需求响应</text>
+  </g>
+
+  <!-- E5: 售电公司 -->
+  <g transform="translate(663.6, 334)">
+    <rect width="127" height="100" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1.1"/>
+    <!-- Retail / Trading icon -->
+    <g transform="translate(51, 8)" stroke="#C26D00" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="22" height="17" rx="2"/>
+      <line x1="2" y1="9" x2="24" y2="9"/>
+      <polyline points="6,17 10,13 14,15 19,11"/>
+    </g>
+    <text x="63.5" y="49" text-anchor="middle" class="card-hd-sm" fill="#C26D00">售电公司</text>
+    <text x="63.5" y="64" text-anchor="middle" class="body-dk">零售 3.98 万亿 kWh</text>
+    <text x="63.5" y="77" text-anchor="middle" class="body">批发购电 · 零售套餐</text>
+    <text x="63.5" y="90" text-anchor="middle" class="body">负荷预测与偏差风控</text>
+  </g>
+
+  <!-- E6: 工商业大用户 -->
+  <g transform="translate(799, 334)">
+    <rect width="127" height="100" rx="4" fill="#FFFFFF" stroke="#B8CCE8" stroke-width="1.1"/>
+    <!-- Factory icon -->
+    <g transform="translate(50, 8)" stroke="#0F294A" stroke-width="1.35" fill="none" stroke-linejoin="round">
+      <path d="M2,23 V12 L9,16 V12 L16,16 V11 H24 V23 Z"/>
+      <line x1="19" y1="11" x2="19" y2="5"/>
+      <line x1="22" y1="11" x2="22" y2="5"/>
+      <line x1="18.5" y1="5" x2="22.5" y2="5"/>
+    </g>
+    <text x="63.5" y="49" text-anchor="middle" class="card-hd-sm" fill="#0F294A">工商业大用户</text>
+    <text x="63.5" y="64" text-anchor="middle" class="body-dk">全社会市场化 64.0%</text>
+    <text x="63.5" y="77" text-anchor="middle" class="body">移峰填谷 · 报量报价</text>
+    <text x="63.5" y="90" text-anchor="middle" class="body">承担系统运行费疏导</text>
+  </g>
+
+  <!-- Tier 3 <-> Tier 4 Connectors (y: 444..468) -->
+  <g stroke="#0F294A" stroke-width="1.25">
+    <line x1="168" y1="447" x2="168" y2="465" marker-start="url(#arr-navy-start)" marker-end="url(#arr-navy)"/>
+    <line x1="452" y1="447" x2="452" y2="465" marker-start="url(#arr-navy-start)" marker-end="url(#arr-navy)"/>
+    <line x1="726" y1="447" x2="726" y2="465" marker-start="url(#arr-navy-start)" marker-end="url(#arr-navy)"/>
+  </g>
+  <text x="178" y="459.5" text-anchor="start" class="edge" fill="#0F294A">物理并网潮流与 50Hz 平衡</text>
+  <text x="462" y="459.5" text-anchor="start" class="edge" fill="#0F294A">合同注册 · 申报与计量结算</text>
+  <text x="736" y="459.5" text-anchor="start" class="edge" fill="#0F294A">SCUC/SCED 计划与 AGC 控制</text>
+
+  <!-- ==================== TIER 4: 物理与运营底座 (y: 468..582) ==================== -->
+  <rect x="24" y="468" width="912" height="114" rx="5" fill="#F4F7FB" stroke="#0F294A" stroke-width="1.4"/>
+  <!-- Left Tier Rail -->
+  <path d="M29,468 H112 V582 H29 Q24,582 24,577 V473 Q24,468 29,468 Z" fill="#0F294A"/>
+  <!-- Transmission Pylon Icon -->
+  <g transform="translate(56, 484)" stroke="#FFFFFF" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,2 L6,23 M12,2 L18,23"/>
+    <line x1="3" y1="8" x2="21" y2="8"/>
+    <line x1="5" y1="14" x2="19" y2="14"/>
+    <line x1="7" y1="19" x2="17" y2="19"/>
+  </g>
+  <text x="68" y="528" text-anchor="middle" class="rail-title">物理运营底座</text>
+  <text x="68" y="543" text-anchor="middle" class="rail-sub">网架 · 交易 · 调度</text>
+  <text x="68" y="556" text-anchor="middle" class="rail-sub">三位一体支撑</text>
+
+  <!-- Base Pillar 1: 物理网架 (x: 122..384) -->
+  <g transform="translate(122, 478)">
+    <rect width="262" height="94" rx="4" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.2"/>
+    <g transform="translate(12, 12)" stroke="#0F294A" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11,1 L5,21 M11,1 L17,21"/>
+      <line x1="2" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="13" x2="18" y2="13"/>
+    </g>
+    <text x="40" y="22" class="card-hd" fill="#0F294A">国家电网 / 南方电网物理网架</text>
+    <text x="40" y="35" font-size="9" font-weight="600" fill="#0D7A5F">50.00 Hz 毫秒级瞬时有功平衡底座</text>
+    <line x1="12" y1="43" x2="250" y2="43" stroke="#E2E6EC" stroke-width="1"/>
+    <text x="12" y="57" class="body-dk">• 特高压交直流混联主网 + 城乡配电网 + 关口计量</text>
+    <text x="12" y="71" class="body">• 2025.7 批复国网—南网跨经营区常态化交易</text>
+    <text x="12" y="85" class="body">• 自然垄断输配过网，核定准许收入，不参与市场盈亏</text>
+  </g>
+
+  <!-- Base Pillar 2: 电力交易中心 (x: 396..646) -->
+  <g transform="translate(396, 478)">
+    <rect width="248" height="94" rx="4" fill="#FFFFFF" stroke="#C26D00" stroke-width="1.2"/>
+    <g transform="translate(12, 12)" stroke="#C26D00" stroke-width="1.4" fill="none" stroke-linejoin="round">
+      <rect x="2" y="3" width="18" height="16" rx="2"/>
+      <line x1="2" y1="8" x2="20" y2="8"/>
+      <line x1="7" y1="12" x2="16" y2="12"/>
+      <line x1="7" y1="15.5" x2="13" y2="15.5"/>
+    </g>
+    <text x="38" y="22" class="card-hd" fill="#C26D00">电力交易中心（安全 III 区）</text>
+    <text x="38" y="35" font-size="9" font-weight="600" fill="#575B5F">一地注册、全国共享 · 市场组织与清分</text>
+    <line x1="12" y1="43" x2="236" y2="43" stroke="#EEDBC0" stroke-width="1"/>
+    <text x="12" y="57" class="body-dk">• 市场注册管理 · 中长期挂牌/撮合 · 信息披露</text>
+    <text x="12" y="71" class="body">• 采集发用现货量价申报并开展合规校核</text>
+    <text x="12" y="85" class="body">• 对接 TMR 15min 计量完成 D+1 日清 / M+1 月结</text>
+  </g>
+
+  <!-- Isolation Firewall Connector between Pillar 2 and Pillar 3 (x: 646..678) -->
+  <g transform="translate(646, 488)">
+    <line x1="16" y1="0" x2="16" y2="76" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <rect x="2" y="21" width="28" height="32" rx="3" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.2"/>
+    <text x="16" y="34" text-anchor="middle" font-size="8.2" font-weight="700" fill="#D9480F">物理</text>
+    <text x="16" y="46" text-anchor="middle" font-size="8.2" font-weight="700" fill="#D9480F">隔离</text>
+  </g>
+
+  <!-- Base Pillar 3: 电力调度控制中心 (x: 678..926) -->
+  <g transform="translate(678, 478)">
+    <rect width="248" height="94" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.4"/>
+    <g transform="translate(12, 12)" stroke="#0F52BA" stroke-width="1.4" fill="none" stroke-linejoin="round">
+      <rect x="1" y="2" width="20" height="14" rx="1.5"/>
+      <line x1="7" y1="20" x2="15" y2="20"/>
+      <line x1="11" y1="16" x2="11" y2="20"/>
+      <polyline points="4,11 8,7 12,10 17,5"/>
+    </g>
+    <text x="38" y="22" class="card-hd" fill="#0F52BA">电力调度控制中心（安全 I/II 区）</text>
+    <text x="38" y="35" font-size="9" font-weight="600" fill="#575B5F">D5000 / 新一代调度 · 物理安全与出清</text>
+    <line x1="12" y1="43" x2="236" y2="43" stroke="#D5E0F0" stroke-width="1"/>
+    <text x="12" y="57" class="body-dk">• 安全 II 区：SCUC/SCED 优化 + AC N-1 校核</text>
+    <text x="12" y="71" class="body">• 形成 96 点/288 点安全发电计划与节点 LMP</text>
+    <text x="12" y="85" class="body">• 安全 I 区：SCADA/AGC 秒级下发电厂控制指令</text>
+  </g>
+</svg>
+</body>
+</html>

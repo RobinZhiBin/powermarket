@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>“多源气象大模型 + 物理机理代理 + AI 残差 + 运筹决策”混合交易 AI 架构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px; height: 600px; overflow: hidden; background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.8px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.2px; font-weight: 500; fill: #575B5F; }
+  .col-hd { font-size: 10.6px; font-weight: 700; fill: #FFFFFF; }
+  .col-sub { font-size: 8.2px; font-weight: 500; fill: #DCE8FA; }
+  .card-hd { font-size: 9.8px; font-weight: 700; fill: #111111; }
+  .body { font-size: 8.5px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 8.7px; font-weight: 600; fill: #1F2328; }
+  .tag { font-size: 8.2px; font-weight: 700; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="29" class="title">“多源气象大模型 + 物理机理代理 + AI 残差 + 运筹决策”混合交易 AI 架构图</text>
+  <g transform="translate(684, 25)">
+    <rect x="0" y="-7" width="9" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="13" y="0" class="legend">概率AI/优化</text>
+    <line x1="80" y1="-3" x2="96" y2="-3" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="3.5,2"/>
+    <text x="100" y="0" class="legend">安全隔离/护栏</text>
+    <rect x="176" y="-7" width="9" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="189" y="0" class="legend">物理机理底座</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== COL 1: 多源感知与信息结构化层 (x: 24..228, w=204) ==================== -->
+  <rect x="24" y="52" width="204" height="422" rx="5" fill="#F6F8FB" stroke="#C5D2E3" stroke-width="1.2"/>
+  <path d="M29,52 H223 Q228,52 228,57 V86 H24 V57 Q24,52 29,52 Z" fill="#0F294A"/>
+  <text x="126" y="68" text-anchor="middle" class="col-hd">① 多源感知与信息结构化</text>
+  <text x="126" y="80" text-anchor="middle" class="col-sub">外生气象 + 电网披露 + 规则监控</text>
+
+  <!-- Card 1.1: AI Weather Models -->
+  <g transform="translate(33, 96)">
+    <rect width="186" height="122" rx="4" fill="#FFFFFF" stroke="#B8CCE8" stroke-width="1.2"/>
+    <rect width="4" height="122" rx="2" fill="#0F294A"/>
+    <!-- Cloud/Globe icon -->
+    <g transform="translate(12, 10)" stroke="#0F294A" stroke-width="1.35" fill="none">
+      <circle cx="8" cy="8" r="6.2"/>
+      <ellipse cx="8" cy="8" rx="2.8" ry="6.2"/>
+      <line x1="2" y1="8" x2="14" y2="8"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F294A">多源 AI 气象大模型集合</text>
+    <text x="12" y="38" class="body-dk">物理 NWP + AI 大模型融合驱动</text>
+    <text x="12" y="53" class="body">• ECMWF IFS 物理集合基准</text>
+    <text x="12" y="67" class="body">• ECMWF AIFS（2025 业务化）</text>
+    <text x="12" y="81" class="body">• 盘古气象 / 风乌 / GraphCast</text>
+    <text x="12" y="96" class="body">• 推理提速 10³–10⁴×，低成本</text>
+    <text x="12" y="109" class="body">  生成 50–100 成员扰动集合</text>
+  </g>
+
+  <!-- Card 1.2: SCADA & Grid Disclosure -->
+  <g transform="translate(33, 228)">
+    <rect width="186" height="114" rx="4" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1.2"/>
+    <rect width="4" height="114" rx="2" fill="#0D7A5F"/>
+    <!-- Signal / Sensor icon -->
+    <g transform="translate(12, 10)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <path d="M3,13 L8,3 L13,13"/>
+      <line x1="5" y1="9" x2="11" y2="9"/>
+      <circle cx="8" cy="2.5" r="1" fill="#0D7A5F"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0D7A5F">实测态势与市场信息披露</text>
+    <text x="12" y="38" class="body-dk">0–4h 超短期量测 + D-1 公开边界</text>
+    <text x="12" y="53" class="body">• 场站 SCADA / 测风塔 / 全天空云图</text>
+    <text x="12" y="67" class="body">• 关键输电断面检修与限额</text>
+    <text x="12" y="81" class="body">• 省间联络线刚性送受电计划</text>
+    <text x="12" y="95" class="body">• 必开供热煤电/核电/径流水电</text>
+  </g>
+
+  <!-- Card 1.3: Policy & Disclosure Agent -->
+  <g transform="translate(33, 352)">
+    <rect width="186" height="110" rx="4" fill="#FFFFFF" stroke="#EBD2AE" stroke-width="1.2"/>
+    <rect width="4" height="110" rx="2" fill="#C26D00"/>
+    <!-- Doc/Agent icon -->
+    <g transform="translate(12, 10)" stroke="#C26D00" stroke-width="1.35" fill="none">
+      <rect x="2" y="2" width="11" height="13" rx="1.5"/>
+      <line x1="4.5" y1="6" x2="10.5" y2="6"/>
+      <line x1="4.5" y1="9.5" x2="10.5" y2="9.5"/>
+      <line x1="4.5" y1="12.5" x2="8.5" y2="12.5"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#C26D00">信息披露与规则监控 Agent</text>
+    <text x="12" y="38" class="body-dk">交易中心公告结构化与异常诊断</text>
+    <text x="12" y="53" class="body">• 规则/限价变更自动 diff 预警</text>
+    <text x="12" y="67" class="body">• 175 项信息披露知识图谱校验</text>
+    <text x="12" y="81" class="body">• 历史未见检修组合触发人工复核</text>
+    <text x="12" y="96" class="tag" fill="#C26D00">锚定：国能发科技〔2025〕73 号文</text>
+  </g>
+
+  <!-- Corridor 1 -> 2 Arrows (x: 228..252) -->
+  <line x1="228" y1="157" x2="250" y2="157" stroke="#0F294A" stroke-width="1.7" marker-end="url(#arr-navy)"/>
+  <line x1="228" y1="285" x2="250" y2="285" stroke="#0D7A5F" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+  <line x1="228" y1="407" x2="250" y2="407" stroke="#0F294A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+
+  <!-- ==================== COL 2: 物理机理底座与快速代理层 (x: 252..460, w=208) ==================== -->
+  <rect x="252" y="52" width="208" height="422" rx="5" fill="#F2FAF7" stroke="#9ED3BF" stroke-width="1.3"/>
+  <path d="M257,52 H455 Q460,52 460,57 V86 H252 V57 Q252,52 257,52 Z" fill="#0D7A5F"/>
+  <text x="356" y="68" text-anchor="middle" class="col-hd">② 物理机理底座与快速代理</text>
+  <text x="356" y="80" text-anchor="middle" class="col-sub" fill="#D5F1E6">守住外推泛化与电网物理守恒</text>
+
+  <!-- Card 2.1: Physical Downscaling -->
+  <g transform="translate(261, 96)">
+    <rect width="190" height="106" rx="4" fill="#FFFFFF" stroke="#9ED3BF" stroke-width="1.2"/>
+    <rect width="4" height="106" rx="2" fill="#0D7A5F"/>
+    <!-- Terrain/Wind icon -->
+    <g transform="translate(12, 10)" stroke="#0D7A5F" stroke-width="1.35" fill="none">
+      <polyline points="1,13 6,5 10,10 13,6 16,13"/>
+    </g>
+    <text x="33" y="21" class="card-hd" fill="#0D7A5F">微尺度物理降尺度代理</text>
+    <text x="12" y="38" class="body-dk">消除粗网格插值与山地尾流误差</text>
+    <text x="12" y="53" class="body">• WRF / CFD 离线微地形代理</text>
+    <text x="12" y="67" class="body">• 风机尾流与海陆风切变修正</text>
+    <text x="12" y="81" class="body">• 实时测风塔与云图光流同化</text>
+    <text x="12" y="95" class="body">• 将集合成员映射至机位级功率</text>
+  </g>
+
+  <!-- Card 2.2: Residual Load Feature -->
+  <g transform="translate(261, 212)">
+    <rect width="190" height="118" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.5"/>
+    <rect width="190" height="22" rx="3" fill="#E3F5EE"/>
+    <text x="95" y="14.5" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0D7A5F">第一性物理特征：竞价空间 R<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
+    <text x="12" y="38" font-size="8.6" font-weight="700" fill="#0F294A">R<tspan baseline-shift="sub" font-size="72%">t</tspan> = L<tspan baseline-shift="sub" font-size="72%">sys</tspan> − P<tspan baseline-shift="sub" font-size="72%">wind</tspan> − P<tspan baseline-shift="sub" font-size="72%">pv</tspan> − P<tspan baseline-shift="sub" font-size="72%">ext</tspan> − P<tspan baseline-shift="sub" font-size="72%">must</tspan></text>
+    <text x="12" y="55" class="body">• 净负荷一阶爬坡率 ΔR<tspan baseline-shift="sub" font-size="72%">t</tspan> = R<tspan baseline-shift="sub" font-size="72%">t</tspan> − R<tspan baseline-shift="sub" font-size="72%">t−1</tspan></text>
+    <text x="12" y="69" class="body">• 市场化火电有效开机裕度</text>
+    <text x="12" y="83" class="body">• 关键断面负载率与阻塞标志 C<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
+    <text x="12" y="99" class="tag" fill="#0D7A5F">打通 95% 电价方差物理骨架！</text>
+  </g>
+
+  <!-- Card 2.3: Surrogate Merit-Order & DC-OPF -->
+  <g transform="translate(261, 340)">
+    <rect width="190" height="122" rx="4" fill="#FFFFFF" stroke="#9ED3BF" stroke-width="1.2"/>
+    <rect width="4" height="122" rx="2" fill="#0F294A"/>
+    <!-- Pylon/Matrix icon -->
+    <g transform="translate(12, 10)" stroke="#0F294A" stroke-width="1.35" fill="none">
+      <path d="M8,1 L4,15 M8,1 L12,15"/>
+      <line x1="2" y1="6" x2="14" y2="6"/>
+      <line x1="4" y1="11" x2="12" y2="11"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F294A">快速机理出清代理 P̂<tspan baseline-shift="sup" font-size="72%">phys</tspan></text>
+    <text x="12" y="38" class="body-dk">电网仿真工程师核心主场</text>
+    <text x="12" y="53" class="body">• 省级：分段非线性 S 曲线代理</text>
+    <text x="12" y="67" class="body">  （煤电深调断崖 / 平台 / 气电尖峰）</text>
+    <text x="12" y="82" class="body">• 母线：PTDF 矩阵 + 快速 DC-OPF</text>
+    <text x="12" y="96" class="body">• 极端未见天气下 100% 物理外推，</text>
+    <text x="12" y="109" class="body">  彻底杜绝纯黑箱模型外推崩溃</text>
+  </g>
+
+  <!-- Corridor 2 -> 3 Arrows (x: 460..484) -->
+  <line x1="460" y1="149" x2="482" y2="149" stroke="#0D7A5F" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+  <line x1="460" y1="271" x2="482" y2="271" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="460" y1="401" x2="482" y2="401" stroke="#0F52BA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== COL 3: 概率 AI 与行为残差学习层 (x: 484..694, w=210) ==================== -->
+  <rect x="484" y="52" width="210" height="422" rx="5" fill="#F0F6FF" stroke="#9BBCEB" stroke-width="1.4"/>
+  <path d="M489,52 H689 Q694,52 694,57 V86 H484 V57 Q484,52 489,52 Z" fill="#0F52BA"/>
+  <text x="589" y="68" text-anchor="middle" class="col-hd">③ 概率 AI 与行为残差学习</text>
+  <text x="589" y="80" text-anchor="middle" class="col-sub">决策对齐损失函数 + 博弈残差修正</text>
+
+  <!-- Card 3.1: Probabilistic Power Forecast -->
+  <g transform="translate(493, 96)">
+    <rect width="192" height="122" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.4"/>
+    <rect width="4" height="122" rx="2" fill="#0F52BA"/>
+    <!-- Bell curve icon -->
+    <g transform="translate(12, 10)" stroke="#0F52BA" stroke-width="1.4" fill="none">
+      <path d="M1,13 C4,13 5,3 8,3 C11,3 12,13 15,13"/>
+      <line x1="6" y1="5" x2="6" y2="13" stroke="#D9480F" stroke-dasharray="2,1"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F52BA">新能源功率概率分布引擎</text>
+    <text x="12" y="38" class="body-dk">告别 MSE 点预测 → 校准分位数带</text>
+    <text x="12" y="53" class="body">• Pinball Loss（与报童损失同构）</text>
+    <text x="12" y="67" class="body">• CRPS 严格正常评分规则校准</text>
+    <text x="12" y="81" class="body">• 输出完整分布 [P₀₅, P₂₅, P₅₀…P₉₅]</text>
+    <rect x="10" y="91" width="172" height="22" rx="3" fill="#F0F6FF"/>
+    <text x="96" y="105" text-anchor="middle" class="tag" fill="#0F52BA">基准 #5A：σ 降 28% · 偏差损失 −42.7%</text>
+  </g>
+
+  <!-- Card 3.2: GBDT / ST-GNN Residual -->
+  <g transform="translate(493, 228)">
+    <rect width="192" height="128" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.4"/>
+    <rect width="4" height="128" rx="2" fill="#0F52BA"/>
+    <!-- Graph/Tree icon -->
+    <g transform="translate(12, 10)" stroke="#0F52BA" stroke-width="1.35" fill="none">
+      <circle cx="8" cy="3" r="2"/>
+      <circle cx="3" cy="12" r="2"/>
+      <circle cx="13" cy="12" r="2"/>
+      <line x1="7" y1="5" x2="4" y2="10"/>
+      <line x1="9" y1="5" x2="12" y2="10"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F52BA">GBDT / ST-GNN 行为残差修正</text>
+    <text x="12" y="38" class="body-dk">P̂<tspan baseline-shift="sup" font-size="72%">hybrid</tspan> = clip(P̂<tspan baseline-shift="sup" font-size="72%">phys</tspan> + f̂<tspan baseline-shift="sub" font-size="72%">AI</tspan>(ε), 下限, 上限)</text>
+    <text x="12" y="53" class="body">• 专学有界行为残差 ε = P<tspan baseline-shift="sub" font-size="72%">act</tspan> − P̂<tspan baseline-shift="sup" font-size="72%">phys</tspan>：</text>
+    <text x="12" y="70" class="body">  紧缺策略溢价 · 连续负价心理滞后</text>
+    <text x="12" y="85" class="body">• ST-GNN 嵌入母线导纳/PTDF 边权</text>
+    <rect x="10" y="96" width="172" height="22" rx="3" fill="#F0F6FF"/>
+    <text x="96" y="110" text-anchor="middle" class="tag" fill="#0F52BA">基准 #5B：MAE 37.17 · 尖峰 F1 0.909</text>
+  </g>
+
+  <!-- Card 3.3: Joint Scenario Generator -->
+  <g transform="translate(493, 366)">
+    <rect width="192" height="96" rx="4" fill="#FFFFFF" stroke="#9BBCEB" stroke-width="1.2"/>
+    <rect width="4" height="96" rx="2" fill="#0F294A"/>
+    <!-- Tree branches icon -->
+    <g transform="translate(12, 10)" stroke="#0F294A" stroke-width="1.35" fill="none">
+      <line x1="2" y1="8" x2="7" y2="8"/>
+      <polyline points="7,8 14,3"/>
+      <polyline points="7,8 14,8"/>
+      <polyline points="7,8 14,13"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F294A">多情景联合轨迹生成器</text>
+    <text x="12" y="38" class="body">• 耦合量价空间负相关（全网同风/光）</text>
+    <text x="12" y="52" class="body">• 输出 S 条带权电价与出力情景树</text>
+    <text x="12" y="66" class="body">• 显式保留大风暴跌/厚云尾部情景</text>
+    <text x="12" y="82" class="tag" fill="#0F294A">直供下游随机规划与 ABM 沙盘</text>
+  </g>
+
+  <!-- Corridor 3 -> 4 Arrows (x: 694..718) -->
+  <line x1="694" y1="157" x2="716" y2="157" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="694" y1="292" x2="716" y2="292" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="694" y1="414" x2="716" y2="414" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
+
+  <!-- ==================== COL 4: 运筹决策与四重合规护栏层 (x: 718..936, w=218) ==================== -->
+  <rect x="718" y="52" width="218" height="422" rx="5" fill="#FFF9F2" stroke="#E5C192" stroke-width="1.3"/>
+  <path d="M723,52 H931 Q936,52 936,57 V86 H718 V57 Q718,52 723,52 Z" fill="#C26D00"/>
+  <text x="827" y="68" text-anchor="middle" class="col-hd">④ 运筹决策与四重安全护栏</text>
+  <text x="827" y="80" text-anchor="middle" class="col-sub" fill="#FFF0D6">收益最大化 × 尾险控制 × 合规底线</text>
+
+  <!-- Card 4.1: Newsvendor Engine -->
+  <g transform="translate(727, 96)">
+    <rect width="200" height="96" rx="4" fill="#FFFFFF" stroke="#E5C192" stroke-width="1.2"/>
+    <rect width="4" height="96" rx="2" fill="#C26D00"/>
+    <text x="12" y="19" class="card-hd" fill="#C26D00">报童模型最优分位数申报</text>
+    <text x="12" y="35" class="body-dk">Q*<tspan baseline-shift="sub" font-size="72%">DA</tspan> = F⁻¹(τ*), τ* = c<tspan baseline-shift="sub" font-size="72%">u</tspan>/(c<tspan baseline-shift="sub" font-size="72%">u</tspan>+c<tspan baseline-shift="sub" font-size="72%">o</tspan>)</text>
+    <text x="12" y="50" class="body">• 动态注入分时非对称考核成本</text>
+    <text x="12" y="64" class="body">• 协同中长期仓位与 136 机制电量</text>
+    <text x="12" y="82" class="tag" fill="#0F52BA">基准 #5A：+17,282 元/天 (+630.8 万/年)</text>
+  </g>
+
+  <!-- Card 4.2: Stochastic MPC + CVaR -->
+  <g transform="translate(727, 202)">
+    <rect width="200" height="100" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.3"/>
+    <rect width="4" height="100" rx="2" fill="#0F52BA"/>
+    <text x="12" y="19" class="card-hd" fill="#0F52BA">独立储能随机 LP / MPC + CVaR</text>
+    <text x="12" y="35" class="body-dk">max (1−β)·E[Π] + β·CVaR<tspan baseline-shift="sub" font-size="72%">α</tspan>(Π)</text>
+    <text x="12" y="50" class="body">• 兼顾循环折旧 c<tspan baseline-shift="sub" font-size="72%">deg</tspan> 与 411/114 叠加</text>
+    <text x="12" y="64" class="body">• 仅执行首步，15 min/1h 滚动重算</text>
+    <text x="12" y="82" class="tag" fill="#0D7A5F">基准 #5C：捕获 93.5% · 尾损 −95.3%</text>
+  </g>
+
+  <!-- Card 4.3: 4 HARD SAFETY GUARDRAILS (Red Dashed Frame!) -->
+  <g transform="translate(727, 312)">
+    <rect width="200" height="150" rx="4" fill="#FFF4EE" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="4,2"/>
+    <rect width="200" height="24" rx="3" fill="#D9480F"/>
+    <!-- Shield icon -->
+    <g transform="translate(9, 4)" stroke="#FFFFFF" stroke-width="1.35" fill="none">
+      <path d="M7,1 L13,3.5 V8 C13,11 10.5,13.5 7,15 C3.5,13.5 1,11 1,8 V3.5 Z"/>
+      <polyline points="4.5,7.8 6.5,9.8 10,6" stroke-linecap="round"/>
+    </g>
+    <text x="27" y="15.5" font-size="9.4" font-weight="700" fill="#FFFFFF">交易 Agent 四重安全合规护栏</text>
+    <text x="10" y="40" font-size="8.6" font-weight="700" fill="#D9480F">① 安全 III 区单向物理隔离（27 号令）</text>
+    <text x="10" y="52" class="body">   严禁 AI 绕过隔离直控 I/II 区 PCS/机组</text>
+    <text x="10" y="68" font-size="8.6" font-weight="700" fill="#1F2328">② 人类在环审批签发（Human-in-Loop）</text>
+    <text x="10" y="80" class="body">   D-1 报价单须交易员签发 + 一键保守回退</text>
+    <text x="10" y="96" font-size="8.6" font-weight="700" fill="#1F2328">③ 代码级硬风控熔断（非 LLM 软约束）</text>
+    <text x="10" y="108" class="body">   限价校验 · 日止损红线 · SoC/温控联锁</text>
+    <text x="10" y="124" font-size="8.6" font-weight="700" fill="#D9480F">④ 严禁算法合谋（反垄断 20 号令）</text>
+    <text x="10" y="136" class="body">   ABM 仅限合规推演，杜绝跨主体协同定价</text>
+  </g>
+
+  <!-- ==================== BOTTOM CLOSED-LOOP FEEDBACK BAR (y: 498..584) ==================== -->
+  <!-- Feedback downward arrow from Col 4 bottom to bottom bar -->
+  <line x1="827" y1="474" x2="827" y2="496" stroke="#0F294A" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+
+  <rect x="24" y="498" width="912" height="86" rx="5" fill="#F7F8FA" stroke="#0F294A" stroke-width="1.3"/>
+  <rect x="24" y="498" width="166" height="86" rx="4" fill="#0F294A"/>
+  <text x="107" y="526" text-anchor="middle" font-size="10.4" font-weight="700" fill="#FFFFFF">D+1 / M+1 复盘闭环</text>
+  <text x="107" y="543" text-anchor="middle" font-size="8.8" font-weight="500" fill="#DCE8FA">交易 Copilot Agent</text>
+  <text x="107" y="558" text-anchor="middle" font-size="8.4" font-weight="500" fill="#B8CCE8">自动结算归因 &amp; 模型迭代</text>
+  <text x="107" y="573" text-anchor="middle" font-size="8.0" font-weight="600" fill="#9ED3BF">（借鉴湖南 23 项 AI 审核实践）</text>
+
+  <!-- Five PnL Attribution Waterfall Pills -->
+  <text x="206" y="517" font-size="9.4" font-weight="700" fill="#0F294A">五大 PnL 盈亏归因瀑布（自动拆解每日结算账单，驱动参数在线纠偏）：</text>
+  <g transform="translate(206, 526)">
+    <rect x="0" y="0" width="134" height="24" rx="3" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1"/>
+    <text x="67" y="15.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F52BA">① 中长期合约锁仓损益</text>
+
+    <rect x="142" y="0" width="134" height="24" rx="3" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1"/>
+    <text x="209" y="15.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F52BA">② 日前—实时价差策略</text>
+
+    <rect x="284" y="0" width="134" height="24" rx="3" fill="#FFFFFF" stroke="#D9480F" stroke-width="1"/>
+    <text x="351" y="15.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#D9480F">③ 预测偏差（量差）损失</text>
+
+    <rect x="426" y="0" width="134" height="24" rx="3" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1"/>
+    <text x="493" y="15.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7A5F">④ 节点阻塞基差损益</text>
+
+    <rect x="568" y="0" width="146" height="24" rx="3" fill="#FFFFFF" stroke="#C26D00" stroke-width="1"/>
+    <text x="641" y="15.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#C26D00">⑤ 136 机制/容量/考核项</text>
+  </g>
+  <text x="206" y="571" font-size="8.7" font-weight="500" fill="#4E5256">反馈路径：将真实结算残差回灌至 <tspan font-weight="700" fill="#0F52BA">③ 行为残差模型</tspan> 重训练、更新 <tspan font-weight="700" fill="#0D7A5F">② PTDF 断面代理</tspan> 并校准 <tspan font-weight="700" fill="#C26D00">ABM 多智能体博弈沙盘</tspan> 参数。</text>
+
+  <!-- Upward Feedback Arrows from Bottom Bar back to Col 2 & Col 3 (cleanly routed in y=474..498 gutter) -->
+  <line x1="589" y1="498" x2="589" y2="476" stroke="#0F52BA" stroke-width="1.6" stroke-dasharray="3.5,2" marker-end="url(#arr-blue)"/>
+  <line x1="356" y1="498" x2="356" y2="476" stroke="#0D7A5F" stroke-width="1.5" stroke-dasharray="3.5,2" marker-end="url(#arr-teal)"/>
+  <text x="472" y="489" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F52BA" class="halo">真实结算误差与残差回灌修正（闭环自进化）</text>
+</svg>
+</body>
+</html>

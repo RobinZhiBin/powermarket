@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>15 分钟关口计量缺数修复对比：表底总量守恒仍致 4,167 元虚假电费</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .title { font-size: 15.6px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .sub { font-size: 9.0px; font-weight: 400; fill: #575B5F; }
+  .sec { font-size: 10.8px; font-weight: 700; fill: #0F294A; }
+  .th { font-size: 8.6px; font-weight: 700; fill: #575B5F; }
+  .lbl { font-size: 9.2px; font-weight: 700; fill: #111111; }
+  .lbl-sub { font-size: 7.9px; font-weight: 500; fill: #575B5F; }
+  .val { font-size: 9.1px; font-weight: 700; fill: #111111; }
+  .val-sm { font-size: 8.4px; font-weight: 600; fill: #33383E; }
+  .tick { font-size: 7.9px; font-weight: 500; fill: #666C72; }
+  .annot { font-size: 8.0px; font-weight: 600; fill: #33383E; }
+  .legend { font-size: 8.0px; font-weight: 500; fill: #4E5256; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.2px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <text x="24" y="27" class="title">15 分钟关口计量缺数修复对比：表底总量守恒仍致 4,167 元虚假电费</text>
+  <text x="24" y="43" class="sub">100 MW 风光混合场站 96 点实测（真实总电量 1,050.000 MWh · 真实实时电费 247,231.23 元 · 注入 F1/F2/F3 共 19 点断采故障）</text>
+  <line x1="24" y1="52" x2="936" y2="52" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TOP LEFT: ALIGNED 96-PT ENERGY & PRICE ==================== -->
+  <text x="24" y="69" class="sec">① 96 点（15 min）真实电量与实时电价对齐曲线（高亮 3 处断采故障段）</text>
+
+  <!-- Fault bands spanning both aligned strips (y: 84..302) -->
+  <!-- F1: 03:30 (1 pt), x around 137.1 -->
+  <rect x="133.5" y="84" width="7.2" height="218" fill="#FDECE8" stroke="#D9480F" stroke-width="0.7" stroke-dasharray="2,2"/>
+  <!-- F2: 11:30-13:15 (8 pts), x: 322.3..362.8 -->
+  <rect x="322.3" y="84" width="40.5" height="218" fill="#EEF4FD" stroke="#0F52BA" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <!-- F3: 16:00-18:15 (10 pts), x: 426.5..478.6 -->
+  <rect x="426.5" y="84" width="52.1" height="218" fill="#FEF4E5" stroke="#C26D00" stroke-width="1.1"/>
+
+  <!-- Fault labels at top of strip -->
+  <text x="137.1" y="80" class="annot" fill="#D9480F" text-anchor="middle">F1 (1点)</text>
+  <text x="342.5" y="80" class="annot" fill="#0F52BA" text-anchor="middle">F2 负价 (8点)</text>
+  <text x="452.5" y="80" class="annot" fill="#C26D00" text-anchor="middle">F3 晚峰 (10点)</text>
+
+  <!-- UPPER STRIP: Q_RT (0..24 MWh/15m, y: 186 down to 84) -->
+  <text x="24" y="80" class="tick" font-weight="700" fill="#0F52BA">电量 (MWh/15m)</text>
+  <g stroke="#ECEFF2" stroke-width="0.8">
+    <line x1="56" y1="84" x2="606" y2="84"/>
+    <line x1="56" y1="118" x2="606" y2="118"/>
+    <line x1="56" y1="152" x2="606" y2="152"/>
+    <line x1="56" y1="186" x2="606" y2="186" stroke="#CBD2D9"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="51" y="87">24</text>
+    <text x="51" y="121">16</text>
+    <text x="51" y="155">8</text>
+    <text x="51" y="189">0</text>
+  </g>
+
+  <polygon fill="#0F52BA" fill-opacity="0.11" points="56.0,186.0 56.0,154.0 61.8,154.0 67.6,154.1 73.4,154.4 79.2,154.8 84.9,155.1 90.7,155.3 96.5,155.6 102.3,155.9 108.1,156.1 113.9,156.4 119.7,156.6 125.5,156.9 131.3,157.2 137.1,157.4 142.8,157.7 148.6,158.4 154.4,158.6 160.2,158.5 166.0,158.0 171.8,157.6 177.6,157.0 183.4,156.0 189.2,154.4 194.9,152.8 200.7,151.2 206.5,149.1 212.3,146.5 218.1,143.5 223.9,140.8 229.7,137.9 235.5,134.8 241.3,131.3 247.1,128.1 252.8,124.9 258.6,121.7 264.4,118.0 270.2,114.8 276.0,112.1 281.8,110.0 287.6,108.2 293.4,106.0 299.2,104.2 304.9,102.6 310.7,100.7 316.5,99.1 322.3,98.1 328.1,97.5 333.9,97.0 339.7,96.5 345.5,96.5 351.3,97.0 357.1,97.5 362.8,98.1 368.6,99.1 374.4,100.7 380.2,102.0 386.0,103.6 391.8,106.1 397.6,109.3 403.4,112.6 409.2,115.9 414.9,119.6 420.7,123.9 426.5,128.6 432.3,132.9 438.1,137.1 443.9,141.4 449.7,146.5 455.5,150.7 461.3,154.1 467.1,156.7 472.8,160.1 478.6,162.6 484.4,163.9 490.2,163.9 496.0,162.8 501.8,162.8 507.6,162.6 513.4,162.4 519.2,161.8 524.9,161.6 530.7,161.4 536.5,161.4 542.3,161.6 548.1,161.6 553.9,161.6 559.7,161.6 565.5,161.6 571.3,161.6 577.1,161.6 582.8,161.6 588.6,161.6 594.4,161.6 600.2,161.6 606.0,161.6 606.0,186.0"/>
+  <polyline fill="none" stroke="#0F52BA" stroke-width="1.9" points="56.0,154.0 61.8,154.0 67.6,154.1 73.4,154.4 79.2,154.8 84.9,155.1 90.7,155.3 96.5,155.6 102.3,155.9 108.1,156.1 113.9,156.4 119.7,156.6 125.5,156.9 131.3,157.2 137.1,157.4 142.8,157.7 148.6,158.4 154.4,158.6 160.2,158.5 166.0,158.0 171.8,157.6 177.6,157.0 183.4,156.0 189.2,154.4 194.9,152.8 200.7,151.2 206.5,149.1 212.3,146.5 218.1,143.5 223.9,140.8 229.7,137.9 235.5,134.8 241.3,131.3 247.1,128.1 252.8,124.9 258.6,121.7 264.4,118.0 270.2,114.8 276.0,112.1 281.8,110.0 287.6,108.2 293.4,106.0 299.2,104.2 304.9,102.6 310.7,100.7 316.5,99.1 322.3,98.1 328.1,97.5 333.9,97.0 339.7,96.5 345.5,96.5 351.3,97.0 357.1,97.5 362.8,98.1 368.6,99.1 374.4,100.7 380.2,102.0 386.0,103.6 391.8,106.1 397.6,109.3 403.4,112.6 409.2,115.9 414.9,119.6 420.7,123.9 426.5,128.6 432.3,132.9 438.1,137.1 443.9,141.4 449.7,146.5 455.5,150.7 461.3,154.1 467.1,156.7 472.8,160.1 478.6,162.6 484.4,163.9 490.2,163.9 496.0,162.8 501.8,162.8 507.6,162.6 513.4,162.4 519.2,161.8 524.9,161.6 530.7,161.4 536.5,161.4 542.3,161.6 548.1,161.6 553.9,161.6 559.7,161.6 565.5,161.6 571.3,161.6 577.1,161.6 582.8,161.6 588.6,161.6 594.4,161.6 600.2,161.6 606.0,161.6"/>
+  <text x="342" y="114" class="annot halo" fill="#0F52BA" text-anchor="middle">午间峰值 21.1 MWh/15m</text>
+  <text x="488" y="142" class="annot halo" fill="#C26D00">日落陡降</text>
+
+  <!-- LOWER STRIP: P_RT (-100..900 CNY/MWh, y: 302 down to 204, zero line y=292.2) -->
+  <text x="24" y="199" class="tick" font-weight="700" fill="#0F294A">实时电价 (元/MWh)</text>
+  <g stroke="#ECEFF2" stroke-width="0.8">
+    <line x1="56" y1="204" x2="606" y2="204"/>
+    <line x1="56" y1="233.4" x2="606" y2="233.4"/>
+    <line x1="56" y1="262.8" x2="606" y2="262.8"/>
+    <line x1="56" y1="302" x2="606" y2="302" stroke="#CBD2D9"/>
+  </g>
+  <!-- Zero price line -->
+  <line x1="56" y1="292.2" x2="606" y2="292.2" stroke="#D9480F" stroke-width="1" stroke-dasharray="3,2"/>
+  <g class="tick" text-anchor="end">
+    <text x="51" y="207">900</text>
+    <text x="51" y="236.4">600</text>
+    <text x="51" y="265.8">300</text>
+    <text x="51" y="295.2" fill="#D9480F" font-weight="700">0</text>
+  </g>
+
+  <!-- Negative price fill below zero -->
+  <polygon fill="#D9480F" fill-opacity="0.28" points="312.9,292.2 316.5,294.1 322.3,296.1 328.1,296.9 333.9,297.8 339.7,298.6 345.5,299.1 351.3,299.2 357.1,299.4 362.8,299.5 368.6,298.9 374.4,297.7 380.2,296.5 386.0,295.3 391.8,292.4 392.0,292.2"/>
+  <polyline fill="none" stroke="#0F294A" stroke-width="1.8" points="56.0,262.3 61.8,262.3 67.6,262.5 73.4,262.9 79.2,263.2 84.9,263.6 90.7,264.0 96.5,264.3 102.3,264.7 108.1,265.1 113.9,265.4 119.7,265.6 125.5,265.9 131.3,266.1 137.1,266.0 142.8,265.5 148.6,265.0 154.4,264.5 160.2,263.9 166.0,263.2 171.8,262.4 177.6,261.7 183.4,260.6 189.2,259.1 194.9,257.7 200.7,256.2 206.5,254.6 212.3,252.9 218.1,251.2 223.9,249.4 229.7,249.1 235.5,250.2 241.3,251.3 247.1,252.4 252.8,254.5 258.6,257.4 264.4,260.4 270.2,263.3 276.0,267.1 281.8,271.7 287.6,276.4 293.4,281.1 299.2,284.9 304.9,288.0 310.7,291.0 316.5,294.1 322.3,296.1 328.1,296.9 333.9,297.8 339.7,298.6 345.5,299.1 351.3,299.2 357.1,299.4 362.8,299.5 368.6,298.9 374.4,297.7 380.2,296.5 386.0,295.3 391.8,292.4 397.6,287.9 403.4,283.3 409.2,278.8 414.9,272.8 420.7,265.5 426.5,258.1 432.3,250.8 438.1,243.6 443.9,236.5 449.7,229.4 455.5,222.3 461.3,217.8 467.1,216.1 472.8,214.4 478.6,212.7 484.4,212.2 490.2,212.9 496.0,213.7 501.8,214.4 507.6,216.2 513.4,219.2 519.2,222.1 524.9,225.1 530.7,228.5 536.5,232.4 542.3,236.3 548.1,240.3 553.9,243.6 559.7,246.3 565.5,249.0 571.3,251.7 577.1,253.9 582.8,255.6 588.6,257.3 594.4,259.0 600.2,259.9 606.0,259.9"/>
+  <text x="352" y="285" class="annot halo" fill="#D9480F" text-anchor="middle">午间深负 −75 元</text>
+  <text x="488" y="209" class="annot halo" fill="#0F294A">晚峰飙升 820 元/MWh</text>
+
+  <!-- Shared 24h X-Axis ticks -->
+  <g class="tick" text-anchor="middle">
+    <text x="56" y="314">00:00</text>
+    <text x="148.6" y="314">04:00</text>
+    <text x="241.3" y="314">08:00</text>
+    <text x="333.9" y="314">12:00</text>
+    <text x="426.5" y="314">16:00</text>
+    <text x="519.2" y="314">20:00</text>
+    <text x="606" y="314">23:45</text>
+  </g>
+
+  <!-- Connector arrow from F3 band to Zoom Inset -->
+  <path d="M478.6,112 H618 L636,112" fill="none" stroke="#C26D00" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- ==================== TOP RIGHT: F3 ZOOM INSET ==================== -->
+  <text x="642" y="69" class="sec">② F3 日落晚峰（16:00–18:15）失真机理放大</text>
+
+  <!-- Zoom frame (clean minimal border, white ground) -->
+  <rect x="642" y="80" width="294" height="238" rx="4" fill="#FFFFFF" stroke="#E2E6EA" stroke-width="1"/>
+
+  <!-- Mini Legend inside Zoom -->
+  <g transform="translate(652, 95)">
+    <line x1="0" y1="-3" x2="14" y2="-3" stroke="#0F294A" stroke-width="2.2"/>
+    <text x="17" y="0" class="legend">真实/M4 主副表</text>
+    <line x1="92" y1="-3" x2="106" y2="-3" stroke="#C26D00" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="109" y="0" class="legend">M2 表底均分</text>
+    <line x1="176" y1="-3" x2="190" y2="-3" stroke="#0D7A5F" stroke-width="2" stroke-dasharray="2,2"/>
+    <text x="193" y="0" class="legend">M3 历史占比</text>
+  </g>
+
+  <!-- Zoom Grid (x: 674..922, y: 108..296 for 0..16 MWh/15m) -->
+  <g stroke="#F0F2F5" stroke-width="0.9">
+    <line x1="674" y1="108" x2="922" y2="108"/>
+    <line x1="674" y1="155" x2="922" y2="155"/>
+    <line x1="674" y1="202" x2="922" y2="202"/>
+    <line x1="674" y1="249" x2="922" y2="249"/>
+    <line x1="674" y1="296" x2="922" y2="296" stroke="#CBD2D9"/>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="669" y="111">16</text>
+    <text x="669" y="158">12</text>
+    <text x="669" y="205">8</text>
+    <text x="669" y="252">4</text>
+    <text x="669" y="299">0</text>
+  </g>
+
+  <!-- Shaded over-allocation wedge where M2 > True in high-price late evening -->
+  <polygon fill="#C26D00" fill-opacity="0.22" points="789.6,188.4 809.3,188.4 831.8,188.4 854.4,188.4 876.9,188.4 899.5,188.4 899.5,231.4 876.9,224.4 854.4,214.9 831.8,207.7 809.3,198.4"/>
+
+  <!-- M1 Endpoint Linear (light dashed gray) -->
+  <line x1="674.0" y1="124.3" x2="922.0" y2="234.8" stroke="#9AA5B1" stroke-width="1.3" stroke-dasharray="3,3"/>
+
+  <!-- True Curve (thick Navy) -->
+  <polyline fill="none" stroke="#0F294A" stroke-width="2.3" points="674.0,124.3 696.5,137.4 719.1,149.1 741.6,160.9 764.2,172.6 786.7,186.9 809.3,198.4 831.8,207.7 854.4,214.9 876.9,224.4 899.5,231.4 922.0,234.8"/>
+
+  <!-- M3 Historical Ratio (crisp Emerald dotted hugging truth) -->
+  <polyline fill="none" stroke="#0D7A5F" stroke-width="1.8" stroke-dasharray="2.5,2" points="674.0,124.3 696.5,137.4 719.1,147.8 741.6,159.3 764.2,171.9 786.7,187.7 809.3,200.0 831.8,209.0 854.4,214.9 876.9,223.1 899.5,229.8 922.0,234.8"/>
+
+  <!-- M2 Flat Mean Line (Amber bold dashed) -->
+  <line x1="696.5" y1="188.4" x2="899.5" y2="188.4" stroke="#C26D00" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="696.5" cy="188.4" r="2.6" fill="#C26D00"/>
+  <circle cx="899.5" cy="188.4" r="2.6" fill="#C26D00"/>
+
+  <!-- Clear annotations inside zoom -->
+  <text x="919" y="124" class="annot" fill="#D9480F" text-anchor="end">同期电价：400 → 820 元/MWh</text>
+  <text x="696" y="181" class="annot halo" fill="#C26D00">M2 均分线 9.16</text>
+  <text x="862" y="154" class="annot halo" fill="#C26D00" text-anchor="middle">高价段凭空多摊电量</text>
+  <text x="862" y="167" class="annot halo" fill="#D9480F" text-anchor="middle" font-weight="700">F3 虚增 +4,162.12 元</text>
+  <line x1="862" y1="171" x2="862" y2="201" stroke="#D9480F" stroke-width="1" stroke-dasharray="2,2"/>
+  <circle cx="862" cy="202" r="2.2" fill="#D9480F"/>
+  <text x="828" y="264" class="annot" fill="#0D7A5F" text-anchor="middle">M3 紧贴真实斜率 (+27.24 元)</text>
+
+  <!-- Zoom X ticks -->
+  <g class="tick" text-anchor="middle">
+    <text x="696.5" y="309">16:00</text>
+    <text x="764.2" y="309">16:45</text>
+    <text x="831.8" y="309">17:30</text>
+    <text x="899.5" y="309">18:15</text>
+  </g>
+
+  <!-- SECTION DIVIDER -->
+  <line x1="24" y1="330" x2="936" y2="330" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== BOTTOM PANEL: 5-METHOD RECONCILIATION COMPARISON ==================== -->
+  <text x="24" y="349" class="sec">③ 五种缺数修复算法全指标结算对账对照（Dataset #4B · 精准揭示“总量守恒 ≠ 电费无误”）</text>
+
+  <!-- Column Headers (y=369) -->
+  <text x="24" y="370" class="th">修复策略与规则层级</text>
+  <text x="412" y="370" class="th" text-anchor="middle">全天结算电费总误差（元，0 = 物理真值；左侧含断轴）</text>
+  <text x="694" y="370" class="th" text-anchor="end">总电量误差 ΔE</text>
+  <text x="772" y="370" class="th" text-anchor="end">缺数点 RMSE</text>
+  <text x="936" y="370" class="th" text-anchor="end">关键误差结论</text>
+  <line x1="24" y1="377" x2="936" y2="377" stroke="#CBD2D9" stroke-width="1"/>
+
+  <!-- Diverging chart axis background:
+       x=264..564: Zero at x=412. Right: 16px per 1000 CNY (+8000 = 540). Left: 0..-4000 = 412..348, break // at 340, broken bar to 274 -->
+  <line x1="412" y1="378" x2="412" y2="562" stroke="#111111" stroke-width="1.2"/>
+  <g stroke="#ECEFF2" stroke-width="0.9">
+    <line x1="348" y1="378" x2="348" y2="562"/>
+    <line x1="476" y1="378" x2="476" y2="562"/>
+    <line x1="540" y1="378" x2="540" y2="562"/>
+  </g>
+
+  <!-- Row 1: M0 Zero-fill (y_mid = 398) -->
+  <text x="24" y="395" class="lbl" fill="#D9480F">M0 未修复（缺数置零）</text>
+  <text x="24" y="408" class="lbl-sub">直接丢失 19 点电量（784.720 MWh）</text>
+  <!-- Broken crimson bar: 274..412 with white diagonal axis break at x=336..344 -->
+  <rect x="274" y="388" width="138" height="18" rx="2" fill="#D9480F"/>
+  <polygon points="333,386 341,386 336,408 328,408" fill="#FFFFFF"/>
+  <line x1="333" y1="386" x2="328" y2="408" stroke="#D9480F" stroke-width="1.3"/>
+  <line x1="341" y1="386" x2="336" y2="408" stroke="#D9480F" stroke-width="1.3"/>
+  <text x="345" y="400.5" fill="#FFFFFF" font-size="8.4px" font-weight="700">−45,609.96 元</text>
+  <text x="278" y="400.5" fill="#FFFFFF" font-size="7.6px" font-weight="700">断轴</text>
+  <text x="694" y="401" class="val" fill="#D9480F" text-anchor="end">−265.280 MWh</text>
+  <text x="772" y="401" class="val-sm" text-anchor="end">15.2812 MWh</text>
+  <text x="936" y="401" class="annot" fill="#D9480F" text-anchor="end">F3 漏计 −55,121 元 · 不可用</text>
+  <line x1="24" y1="416" x2="936" y2="416" stroke="#F0F2F5" stroke-width="1"/>
+
+  <!-- Row 2: M1 Linear Interp (y_mid = 434) -->
+  <text x="24" y="431" class="lbl">M1 端点线性插值</text>
+  <text x="24" y="444" class="lbl-sub">不守恒表底（总电量虚增至 1,054.930 MWh）</text>
+  <!-- +6,331.48 => w = 101.3px (412..513.3) -->
+  <rect x="412" y="424" width="101.3" height="18" rx="2" fill="#E07A5F"/>
+  <text x="519" y="436.5" class="val" fill="#C4452B">+6,331.48 元</text>
+  <text x="694" y="437" class="val" fill="#C26D00" text-anchor="end">+4.930 MWh</text>
+  <text x="772" y="437" class="val-sm" text-anchor="end">0.7566 MWh</text>
+  <text x="936" y="437" class="annot" text-anchor="end">违背表底守恒 · F3 错 +6,061 元</text>
+  <line x1="24" y1="452" x2="936" y2="452" stroke="#F0F2F5" stroke-width="1"/>
+
+  <!-- Row 3: M2 Equal Split (FOCAL HIGHLIGHT ROW, y_mid = 470) -->
+  <rect x="20" y="453" width="920" height="35" rx="3" fill="#FFF9F0"/>
+  <text x="24" y="467" class="lbl" fill="#C26D00">M2 表底守恒等值均分</text>
+  <text x="24" y="480" class="lbl-sub" fill="#9A5600">传统固定电价无误，现货价差强耦合下严重扭曲!</text>
+  <!-- +4,167.05 => w = 66.7px (412..478.7) -->
+  <rect x="412" y="460" width="66.7" height="18" rx="2" fill="#C26D00"/>
+  <text x="485" y="472.5" class="val" fill="#C26D00">+4,167.05 元</text>
+  <text x="694" y="473" class="val" fill="#C26D00" text-anchor="end">0.000 MWh</text>
+  <text x="772" y="473" class="val-sm" fill="#C26D00" text-anchor="end">1.8934 MWh</text>
+  <text x="936" y="473" class="annot" fill="#C26D00" font-weight="700" text-anchor="end">电量零误差却虚增 +4,167 元!</text>
+  <line x1="24" y1="488" x2="936" y2="488" stroke="#F0D09A" stroke-width="1"/>
+
+  <!-- Row 4: M3 Shandong App 3 (y_mid = 506) -->
+  <text x="24" y="503" class="lbl" fill="#0D7A5F">M3 山东附件 3 历史同期占比拟合</text>
+  <text x="24" y="516" class="lbl-sub">表底守恒 + 历史同期 / SCADA 出力曲线分解</text>
+  <!-- +36.92 => crisp 3px emerald sliver -->
+  <rect x="412" y="496" width="3.2" height="18" rx="1" fill="#0D7A5F"/>
+  <text x="421" y="508.5" class="val" fill="#0D7A5F">+36.92 元</text>
+  <text x="694" y="509" class="val" fill="#0D7A5F" text-anchor="end">0.000 MWh</text>
+  <text x="772" y="509" class="val-sm" fill="#0D7A5F" text-anchor="end">0.0732 MWh</text>
+  <text x="936" y="509" class="annot" fill="#0D7A5F" font-weight="700" text-anchor="end">较 M2 误差压缩 −99.1%（首选拟合）</text>
+  <line x1="24" y1="524" x2="936" y2="524" stroke="#F0F2F5" stroke-width="1"/>
+
+  <!-- Row 5: M4 0.2S Backup Meter (y_mid = 542) -->
+  <text x="24" y="539" class="lbl" fill="#0F294A">M4 0.2S 级主副表自动切换（Tier 1）</text>
+  <text x="24" y="552" class="lbl-sub">DL/T 448 同关口同精度副表热替换（1,049.989 MWh）</text>
+  <circle cx="412" cy="541" r="3.6" fill="#0F294A"/>
+  <text x="421" y="544.5" class="val" fill="#0F294A">+0.23 元</text>
+  <text x="694" y="545" class="val" fill="#0F294A" text-anchor="end">−0.011 MWh</text>
+  <text x="772" y="545" class="val-sm" fill="#0F294A" text-anchor="end">0.0055 MWh</text>
+  <text x="936" y="545" class="annot" fill="#0F294A" font-weight="700" text-anchor="end">逼近物理真值（最高法定优先级）</text>
+
+  <!-- Bottom X-axis for Error Bars -->
+  <line x1="274" y1="562" x2="554" y2="562" stroke="#CBD2D9" stroke-width="1"/>
+  <g class="tick" text-anchor="middle">
+    <text x="292" y="574" fill="#D9480F">−45,610 (断轴)</text>
+    <text x="348" y="574">−4,000</text>
+    <text x="412" y="574" fill="#111111" font-weight="700">0 元</text>
+    <text x="476" y="574">+4,000</text>
+    <text x="540" y="574">+8,000</text>
+  </g>
+  <text x="936" y="574" class="lbl-sub" text-anchor="end">F1=03:30 · F2=11:30–13:15 · F3=16:00–18:15（全天 19/96 点缺数）</text>
+</svg>
+</body>
+</html>

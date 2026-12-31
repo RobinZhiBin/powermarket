@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>多源气象概率预测与报童最优分位数申报（Dataset #5A）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px; height: 600px; overflow: hidden; background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .t-title { font-size: 16px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .t-meta { font-size: 9.6px; font-weight: 500; fill: #575B5F; }
+  .t-panel { font-size: 12px; font-weight: 700; fill: #111111; }
+  .t-sub { font-size: 9.3px; font-weight: 400; fill: #575B5F; }
+  .t-axis { font-size: 9px; font-weight: 400; fill: #575B5F; }
+  .t-axis-b { font-size: 9.5px; font-weight: 700; fill: #0F52BA; }
+  .t-lbl { font-size: 9.2px; font-weight: 600; fill: #111111; }
+  .t-strat { font-size: 9.3px; font-weight: 600; fill: #1F2328; }
+  .t-strat-best { font-size: 9.5px; font-weight: 700; fill: #0F52BA; }
+  .t-val { font-size: 9.3px; font-weight: 500; fill: #1F2328; }
+  .t-val-best { font-size: 9.5px; font-weight: 700; fill: #0F52BA; }
+  .t-colhd { font-size: 8.6px; font-weight: 600; fill: #575B5F; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="29" class="t-title">多源气象概率预测与报童最优分位数申报（100 MW 风电 · 机理基准 #5A）</text>
+  <text x="936" y="28" text-anchor="end" class="t-meta">c<tspan baseline-shift="sub" font-size="72%">u</tspan>=80 / c<tspan baseline-shift="sub" font-size="72%">o</tspan>=240 元/MWh · τ* = P25 · 20,000 路径共源 MC</text>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Center vertical divider -->
+  <line x1="486" y1="52" x2="486" y2="584" stroke="#E4E8EC" stroke-width="1"/>
+
+  <!-- ================= PANEL A: 24h Probabilistic Fan & Cold Front ================= -->
+  <text x="24" y="64" class="t-panel">A. 24h 多源气象概率扇形带与寒潮风速骤降避险</text>
+  <text x="24" y="79" class="t-sub">16:00–20:00 锋面过境 σ<tspan baseline-shift="sub" font-size="72%">ens</tspan> 升至 13.7 MW，报童 P25 自动下压 8.5–9.2 MW 安全垫</text>
+
+  <!-- Cold front band spanning both top & bottom subplots -->
+  <rect x="341.8" y="102.0" width="71.0" height="260.0" fill="#FFF3ED"/>
+  <rect x="341.8" y="400.0" width="71.0" height="92.0" fill="#FFF3ED"/>
+
+  <!-- Gridlines -->
+  <line x1="58.0" y1="362.0" x2="466.0" y2="362.0" stroke="#111111" stroke-width="1"/><text x="52.0" y="365.2" text-anchor="end" class="t-axis">0</text><line x1="58.0" y1="310.0" x2="466.0" y2="310.0" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="313.2" text-anchor="end" class="t-axis">20</text><line x1="58.0" y1="258.0" x2="466.0" y2="258.0" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="261.2" text-anchor="end" class="t-axis">40</text><line x1="58.0" y1="206.0" x2="466.0" y2="206.0" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="209.2" text-anchor="end" class="t-axis">60</text><line x1="58.0" y1="154.0" x2="466.0" y2="154.0" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="157.2" text-anchor="end" class="t-axis">80</text><line x1="58.0" y1="102.0" x2="466.0" y2="102.0" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="105.2" text-anchor="end" class="t-axis">100</text>
+  <text x="52.0" y="94.0" text-anchor="end" class="t-axis" style="font-weight:600;fill:#111111">出力 MW</text>
+
+  <!-- Probabilistic fans -->
+  <polygon points="58.0,174.5 93.5,165.2 129.0,174.3 164.4,199.2 199.9,229.1 235.4,247.3 270.9,242.1 306.3,207.8 341.8,158.9 359.6,144.9 377.3,140.7 395.0,145.9 412.8,161.0 448.3,181.3 466.0,178.4 466.0,233.6 448.3,241.1 412.8,235.4 395.0,229.7 377.3,229.7 359.6,235.9 341.8,247.9 306.3,282.2 270.9,299.9 235.4,299.9 199.9,286.9 164.4,254.4 129.0,222.1 93.5,215.6 58.0,227.1" fill="#DCE8FA" fill-opacity="0.72"/>
+  <polygon points="58.0,187.0 93.5,177.1 129.0,185.5 164.4,212.2 199.9,242.9 235.4,259.8 270.9,255.9 306.3,225.5 341.8,180.0 359.6,166.5 377.3,161.8 395.0,165.7 412.8,178.7 448.3,195.3 466.0,191.4 466.0,220.6 448.3,227.1 412.8,217.7 395.0,209.9 377.3,208.6 359.6,214.3 341.8,226.8 306.3,264.5 270.9,286.1 235.4,287.4 199.9,273.1 164.4,241.4 129.0,210.9 93.5,203.7 58.0,214.6" fill="#A9C8F2" fill-opacity="0.62"/>
+
+  <!-- Lines -->
+  <polyline points="58.0,200.8 93.5,190.4 129.0,198.2 164.4,226.8 199.9,258.0 235.4,273.6 270.9,271.0 306.3,245.0 341.8,203.4 359.6,190.4 377.3,185.2 395.0,187.8 412.8,198.2 448.3,211.2 466.0,206.0" fill="none" stroke="#575B5F" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polyline points="58.0,214.6 93.5,203.7 129.0,210.9 164.4,241.4 199.9,273.1 235.4,287.4 270.9,286.1 306.3,264.5 341.8,226.8 359.6,214.3 377.3,208.6 395.0,209.9 412.8,217.7 448.3,227.1 466.0,220.6" fill="none" stroke="#0F52BA" stroke-width="2.4"/>
+  <polyline points="58.0,213.3 93.5,205.0 129.0,220.8 164.4,243.2 199.9,284.0 235.4,298.0 270.9,267.6 306.3,227.6 341.8,238.8 359.6,239.5 377.3,240.8 395.0,245.0 412.8,253.3 448.3,234.6 466.0,197.2" fill="none" stroke="#D9480F" stroke-width="2.0"/>
+  <circle cx="341.8" cy="238.8" r="3.2" fill="#D9480F" stroke="#FFFFFF" stroke-width="1"/><circle cx="359.6" cy="239.5" r="3.2" fill="#D9480F" stroke="#FFFFFF" stroke-width="1"/><circle cx="377.3" cy="240.8" r="3.2" fill="#D9480F" stroke="#FFFFFF" stroke-width="1"/><circle cx="395.0" cy="245.0" r="3.2" fill="#D9480F" stroke="#FFFFFF" stroke-width="1"/><circle cx="412.8" cy="253.3" r="3.2" fill="#D9480F" stroke="#FFFFFF" stroke-width="1"/>
+
+  <!-- Cold front top annotation & 19:00 gap callout -->
+  <text x="377.3" y="114" text-anchor="middle" font-size="8.8" font-weight="700" fill="#D9480F" class="halo">寒潮锋面骤降区</text>
+  <text x="377.3" y="125" text-anchor="middle" font-size="8.3" font-weight="600" fill="#D9480F" class="halo">16:00–20:00</text>
+
+  <!-- Gap bracket at 19:00: P50=67.0, P25=58.5, Act=45.0 -->
+  <line x1="395.0" y1="187.8" x2="395.0" y2="245.0" stroke="#D9480F" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+  <circle cx="395.0" cy="187.8" r="2.6" fill="#575B5F"/>
+  <circle cx="395.0" cy="209.9" r="3.0" fill="#0F52BA" stroke="#FFFFFF" stroke-width="0.8"/>
+
+  <!-- Callouts cleanly placed in open space left of 16:00 -->
+  <line x1="377.3" y1="185.2" x2="314" y2="150" stroke="#575B5F" stroke-width="0.9"/>
+  <text x="310" y="148" text-anchor="end" font-size="8.7" font-weight="600" fill="#575B5F" class="halo">P50 报 67–68 MW（高估 22 MW 踩高价雷）</text>
+
+  <line x1="377.3" y1="208.6" x2="306" y2="206" stroke="#0F52BA" stroke-width="0.9"/>
+  <text x="302" y="204" text-anchor="end" font-size="8.8" font-weight="700" fill="#0F52BA" class="halo">P25 报童最优申报（58.5–59.0 MW）</text>
+
+  <line x1="395.0" y1="245.0" x2="312" y2="308" stroke="#D9480F" stroke-width="0.9"/>
+  <text x="308" y="311" text-anchor="end" font-size="8.8" font-weight="700" fill="#D9480F" class="halo">实测骤降至 45.0 MW（20h 仅 41.8）</text>
+
+  <!-- Direct fan band labels in open left valley (10h) -->
+  <text x="235.4" y="241.1" text-anchor="middle" font-size="8.3" font-weight="600" fill="#3B69B5" class="halo">P10–P90</text>
+  <text x="235.4" y="299.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1E4A96" class="halo">P25–P75</text>
+
+  <!-- Panel A bottom aligned small multiple: Day-Ahead Price -->
+  <text x="58" y="391" font-size="9.5" font-weight="700" fill="#C26D00">日前出清电价 P<tspan baseline-shift="sub" font-size="72%">DA</tspan>（元/MWh）— 晚峰高价放大缺口违约代价</text>
+  <line x1="58.0" y1="492.0" x2="466.0" y2="492.0" stroke="#111111" stroke-width="1"/><text x="52.0" y="495.2" text-anchor="end" class="t-axis">0</text><line x1="58.0" y1="465.7" x2="466.0" y2="465.7" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="468.9" text-anchor="end" class="t-axis">200</text><line x1="58.0" y1="439.4" x2="466.0" y2="439.4" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="442.6" text-anchor="end" class="t-axis">400</text><line x1="58.0" y1="413.1" x2="466.0" y2="413.1" stroke="#ECEFF2" stroke-width="1"/><text x="52.0" y="416.3" text-anchor="end" class="t-axis">600</text>
+  <polygon points="58.0,492.0 58.0,457.2 93.5,460.5 129.0,459.8 164.4,451.3 199.9,447.3 235.4,464.4 270.9,477.5 306.3,466.4 341.8,440.1 359.6,425.0 377.3,410.5 395.0,405.3 412.8,415.8 448.3,446.7 466.0,453.9 466.0,492.0" fill="#FBE8CC" fill-opacity="0.72"/>
+  <polyline points="58.0,457.2 93.5,460.5 129.0,459.8 164.4,451.3 199.9,447.3 235.4,464.4 270.9,477.5 306.3,466.4 341.8,440.1 359.6,425.0 377.3,410.5 395.0,405.3 412.8,415.8 448.3,446.7 466.0,453.9" fill="none" stroke="#C26D00" stroke-width="1.8"/>
+  <circle cx="270.9" cy="477.5" r="2.8" fill="#C26D00"/>
+  <text x="270.9" y="470.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C26D00" class="halo">110</text>
+  <circle cx="395.0" cy="405.3" r="3.2" fill="#D9480F"/>
+  <text x="389.0" y="408.3" text-anchor="end" font-size="8.8" font-weight="700" fill="#D9480F" class="halo">19h 尖峰 660 元</text>
+  <line x1="58.0" y1="362.0" x2="58.0" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="58.0" y1="492.0" x2="58.0" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="58.0" y="507.0" text-anchor="middle" class="t-axis">00:00</text><line x1="129.0" y1="362.0" x2="129.0" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="129.0" y1="492.0" x2="129.0" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="129.0" y="507.0" text-anchor="middle" class="t-axis">04:00</text><line x1="199.9" y1="362.0" x2="199.9" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="199.9" y1="492.0" x2="199.9" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="199.9" y="507.0" text-anchor="middle" class="t-axis">08:00</text><line x1="270.9" y1="362.0" x2="270.9" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="270.9" y1="492.0" x2="270.9" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="270.9" y="507.0" text-anchor="middle" class="t-axis">12:00</text><line x1="341.8" y1="362.0" x2="341.8" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="341.8" y1="492.0" x2="341.8" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="341.8" y="507.0" text-anchor="middle" class="t-axis">16:00</text><line x1="412.8" y1="362.0" x2="412.8" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="412.8" y1="492.0" x2="412.8" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="412.8" y="507.0" text-anchor="middle" class="t-axis">20:00</text><line x1="466.0" y1="362.0" x2="466.0" y2="366.0" stroke="#8C959F" stroke-width="1"/><line x1="466.0" y1="492.0" x2="466.0" y2="496.0" stroke="#8C959F" stroke-width="1"/><text x="466.0" y="507.0" text-anchor="middle" class="t-axis">23:00</text>
+
+  <!-- Panel A compact inline legend & analytical note -->
+  <g transform="translate(26, 530)">
+    <rect x="0" y="-7.5" width="12" height="8" fill="#DCE8FA"/>
+    <text x="16" y="0" class="t-sub">P10–P90</text>
+    <rect x="64" y="-7.5" width="12" height="8" fill="#A9C8F2"/>
+    <text x="80" y="0" class="t-sub">P25–P75</text>
+    <line x1="128" y1="-3.5" x2="146" y2="-3.5" stroke="#575B5F" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <text x="150" y="0" class="t-sub">P50 均值</text>
+    <line x1="202" y1="-3.5" x2="220" y2="-3.5" stroke="#0F52BA" stroke-width="2.4"/>
+    <text x="224" y="0" class="t-sub" style="fill:#0F52BA;font-weight:700">P25 报童最优</text>
+    <line x1="296" y1="-3.5" x2="314" y2="-3.5" stroke="#D9480F" stroke-width="2"/>
+    <text x="318" y="0" class="t-sub" style="fill:#D9480F;font-weight:600">样本日实测</text>
+  </g>
+  <rect x="24" y="546" width="444" height="36" rx="3" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="34" y="561" font-size="9" font-weight="700" fill="#0F294A">解析闭式定理闭合校验：<tspan font-weight="500" fill="#4E5256">仅切换 P50→P25 理论减损 1 − φ(z₀.₂₅)/φ(0) = </tspan><tspan fill="#0F52BA">20.35%</tspan></text>
+  <text x="34" y="575" font-size="8.8" font-weight="400" fill="#4E5256">20,000 路径实证减损 20.38%–20.42%（零新增气象采购即多赚 +5,927 元/天）</text>
+
+  <!-- ================= PANEL B (TOP RIGHT): Quantile Sweep P05..P95 ================= -->
+  <text x="504" y="64" class="t-panel">B. 分位数扫描凸曲线（P05–P95 · 多源集合）</text>
+  <text x="504" y="79" class="t-sub">报高 3:1 重罚驱动总损失呈非对称 U 型，全局最低点严格落于 τ* = P25</text>
+
+  <line x1="550.0" y1="294.0" x2="926.0" y2="294.0" stroke="#111111" stroke-width="1"/><text x="544.0" y="297.2" text-anchor="end" class="t-axis">0万</text><line x1="550.0" y1="255.6" x2="926.0" y2="255.6" stroke="#ECEFF2" stroke-width="1"/><text x="544.0" y="258.8" text-anchor="end" class="t-axis">2万</text><line x1="550.0" y1="217.2" x2="926.0" y2="217.2" stroke="#ECEFF2" stroke-width="1"/><text x="544.0" y="220.4" text-anchor="end" class="t-axis">4万</text><line x1="550.0" y1="178.8" x2="926.0" y2="178.8" stroke="#ECEFF2" stroke-width="1"/><text x="544.0" y="182.0" text-anchor="end" class="t-axis">6万</text><line x1="550.0" y1="140.4" x2="926.0" y2="140.4" stroke="#ECEFF2" stroke-width="1"/><text x="544.0" y="143.6" text-anchor="end" class="t-axis">8万</text><line x1="550.0" y1="102.0" x2="926.0" y2="102.0" stroke="#ECEFF2" stroke-width="1"/><text x="544.0" y="105.2" text-anchor="end" class="t-axis">10万</text>
+  <text x="544.0" y="94.0" text-anchor="end" class="t-axis" style="font-weight:600;fill:#111111">偏差损失</text>
+  <line x1="550.0" y1="294.0" x2="550.0" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="550.0" y="309.0" text-anchor="middle" class="t-axis">P05</text><line x1="591.8" y1="294.0" x2="591.8" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="591.8" y="309.0" text-anchor="middle" class="t-axis">P15</text><line x1="633.6" y1="294.0" x2="633.6" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="633.6" y="309.0" text-anchor="middle" class="t-axis-b">P25</text><line x1="696.2" y1="294.0" x2="696.2" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="696.2" y="309.0" text-anchor="middle" class="t-axis">P40</text><line x1="738.0" y1="294.0" x2="738.0" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="738.0" y="309.0" text-anchor="middle" class="t-axis">P50</text><line x1="779.8" y1="294.0" x2="779.8" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="779.8" y="309.0" text-anchor="middle" class="t-axis">P60</text><line x1="842.4" y1="294.0" x2="842.4" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="842.4" y="309.0" text-anchor="middle" class="t-axis">P75</text><line x1="926.0" y1="294.0" x2="926.0" y2="298.0" stroke="#8C959F" stroke-width="1"/><text x="926.0" y="309.0" text-anchor="middle" class="t-axis">P95</text>
+
+  <!-- Vertical optimum guide at P25 (drawn strictly below callout box so zero line crosses box!) -->
+  <line x1="633.6" y1="249.6" x2="633.6" y2="294.0" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="738.0" y1="238.2" x2="738.0" y2="294.0" stroke="#8C959F" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Curves -->
+  <polyline points="550.0,291.8 570.9,289.0 591.8,285.8 612.7,282.3 633.6,278.3 654.4,274.0 696.2,264.0 738.0,252.0 779.8,237.4 842.4,207.4 905.1,154.9 926.0,120.4" fill="none" stroke="#D9480F" stroke-width="1.6" stroke-dasharray="4,2.5"/>
+  <polyline points="550.0,235.7 570.9,247.5 591.8,255.0 612.7,260.7 633.6,265.2 654.4,269.1 696.2,275.2 738.0,280.1 779.8,284.1 842.4,288.9 905.1,292.4 926.0,293.3" fill="none" stroke="#0D7A5F" stroke-width="1.6" stroke-dasharray="2,2"/>
+  <polyline points="550.0,233.5 570.9,242.5 591.8,246.9 612.7,248.9 633.6,249.6 654.4,249.0 696.2,245.3 738.0,238.2 779.8,227.5 842.4,202.3 905.1,153.3 926.0,119.8" fill="none" stroke="#0F294A" stroke-width="2.5"/>
+
+  <!-- P25 and P50 key points -->
+  <circle cx="633.6" cy="249.6" r="5.2" fill="#0F52BA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="738.0" cy="238.2" r="4.0" fill="#575B5F" stroke="#FFFFFF" stroke-width="1.2"/>
+
+  <!-- Direct labels on Panel B (cleanly placed in open white space, zero curve crossings!) -->
+  <line x1="633.6" y1="243.6" x2="633.6" y2="148" stroke="#0F52BA" stroke-width="1.1"/>
+  <rect x="572" y="108" width="184" height="40" rx="3.5" fill="#F0F6FF" stroke="#0F52BA" stroke-width="1.1"/>
+  <text x="581" y="124" font-size="9.2" font-weight="700" fill="#0F52BA">★ τ* = P25 全局最优</text>
+  <text x="581" y="139" font-size="8.7" font-weight="600" fill="#111111">总损失 23,150 元/天（322.28 元/MWh）</text>
+
+  <line x1="738.0" y1="233.2" x2="734.0" y2="206.2" stroke="#575B5F" stroke-width="0.9"/>
+  <text x="734.0" y="191.2" text-anchor="middle" font-size="8.8" font-weight="600" fill="#575B5F" class="halo">P50: 29,077 元/天</text>
+  <text x="734.0" y="203.2" text-anchor="middle" font-size="8.4" font-weight="700" fill="#D9480F" class="halo">(+5,927 元冤枉损失)</text>
+
+  <!-- Direct curve end labels -->
+  <text x="920" y="114" text-anchor="end" font-size="8.6" font-weight="700" fill="#0F294A" class="halo">总偏差损失 90,750</text>
+  <text x="892" y="182" text-anchor="end" font-size="8.5" font-weight="600" fill="#D9480F" class="halo">报高亏赔 (cₒ=240)</text>
+  <text x="862" y="278" text-anchor="end" font-size="8.5" font-weight="600" fill="#0D7A5F" class="halo">报低少赚 (cᵤ=80)</text>
+
+  <!-- Horizontal divider between Panel B and Panel C -->
+  <line x1="502" y1="324" x2="936" y2="324" stroke="#E4E8EC" stroke-width="1"/>
+
+  <!-- ================= PANEL C (BOTTOM RIGHT): 4-Strategy Accounting ================= -->
+  <text x="504" y="344" class="t-panel">C. 四策略预期偏差损失分解与净收益（完美上界 439,882.5 元/天）</text>
+
+  <!-- Mini legend for stacked bars -->
+  <g transform="translate(504, 360)">
+    <rect x="0" y="-7.5" width="9" height="7.5" fill="#D9480F" rx="1"/>
+    <text x="12" y="0" class="t-colhd">报高亏赔</text>
+    <rect x="58" y="-7.5" width="9" height="7.5" fill="#0D7A5F" rx="1"/>
+    <text x="70" y="0" class="t-colhd">报低少赚</text>
+    <text x="126" y="0" class="t-colhd">总偏差损失 (元/天)</text>
+    <text x="270" y="0" text-anchor="end" class="t-colhd">损失降幅</text>
+    <text x="358" y="0" text-anchor="end" class="t-colhd">日净收益 (元/天)</text>
+    <text x="424" y="0" text-anchor="end" class="t-colhd">元/MWh</text>
+  </g>
+
+  <line x1="508.0" y1="388.0" x2="508.0" y2="518.0" stroke="#C5CDD6" stroke-width="1"/><text x="508.0" y="531.0" text-anchor="middle" class="t-axis">0万</text><line x1="554.7" y1="388.0" x2="554.7" y2="518.0" stroke="#ECEFF2" stroke-width="1"/><text x="554.7" y="531.0" text-anchor="middle" class="t-axis">1万</text><line x1="601.3" y1="388.0" x2="601.3" y2="518.0" stroke="#ECEFF2" stroke-width="1"/><text x="601.3" y="531.0" text-anchor="middle" class="t-axis">2万</text><line x1="648.0" y1="388.0" x2="648.0" y2="518.0" stroke="#ECEFF2" stroke-width="1"/><text x="648.0" y="531.0" text-anchor="middle" class="t-axis">3万</text><line x1="694.7" y1="388.0" x2="694.7" y2="518.0" stroke="#ECEFF2" stroke-width="1"/><text x="694.7" y="531.0" text-anchor="middle" class="t-axis">4万</text><text x="508.0" y="385.0" class="t-strat halo">单源 NWP · P50（传统基线）</text><rect x="508.0" y="389.5" width="141.8" height="12.5" fill="#D9480F" rx="1"/><rect x="649.8" y="389.5" width="46.9" height="12.5" fill="#0D7A5F" rx="1"/><text x="700.7" y="399.5" class="t-val halo">40,432</text><text x="774" y="399.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#575B5F">基准</text><text x="862" y="399.0" text-anchor="end" class="t-val">399,450.9</text><text x="928" y="399.0" text-anchor="end" class="t-val">308.91</text><text x="508.0" y="421.0" class="t-strat halo">单源 NWP + 报童 P25（仅调分位）</text><rect x="508.0" y="425.5" width="52.9" height="12.5" fill="#D9480F" rx="1"/><rect x="560.9" y="425.5" width="97.2" height="12.5" fill="#0D7A5F" rx="1"/><text x="662.2" y="435.5" class="t-val halo">32,175</text><text x="774" y="435.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#0D7A5F">−20.4%</text><text x="862" y="435.0" text-anchor="end" class="t-val">407,707.3</text><text x="928" y="435.0" text-anchor="end" class="t-val">315.30</text><text x="508.0" y="457.0" class="t-strat halo">多源气象 · P50（仅降 σ）</text><rect x="508.0" y="461.5" width="102.0" height="12.5" fill="#D9480F" rx="1"/><rect x="610.0" y="461.5" width="33.7" height="12.5" fill="#0D7A5F" rx="1"/><text x="647.7" y="471.5" class="t-val halo">29,077</text><text x="774" y="471.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#0D7A5F">−28.1%</text><text x="862" y="471.0" text-anchor="end" class="t-val">410,805.9</text><text x="928" y="471.0" text-anchor="end" class="t-val">317.70</text><rect x="502" y="482.0" width="434" height="33" rx="3" fill="#F0F6FF" stroke="#0F52BA" stroke-width="1"/><text x="508.0" y="493.0" class="t-strat-best halo">多源概率 + 报童 P25（双引擎最优）</text><rect x="508.0" y="497.5" width="38.1" height="12.5" fill="#D9480F" rx="1"/><rect x="546.1" y="497.5" width="69.9" height="12.5" fill="#0D7A5F" rx="1"/><text x="620.0" y="507.5" class="t-val-best halo">23,150</text><text x="774" y="507.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#0F52BA">−42.7%</text><text x="862" y="507.0" text-anchor="end" class="t-val-best">416,732.9</text><text x="928" y="507.0" text-anchor="end" class="t-val-best">322.28</text>
+
+  <!-- Bottom Hero Takeaway Strip -->
+  <rect x="502" y="544" width="434" height="38" rx="4" fill="#0F294A"/>
+  <text x="514" y="560" font-size="9.6" font-weight="700" fill="#FFFFFF">双引擎最优净增收：+17,281.9 元/天（+13.36 元/MWh · 损失 −42.7%）</text>
+  <text x="514" y="574" font-size="8.8" font-weight="500" fill="#DCE8FA">100 MW 单场年化增收 +630.79 万元/年（1 GW 省公司场群 ≈ +6,308 万元/年纯利）</text>
+</svg>
+</body>
+</html>

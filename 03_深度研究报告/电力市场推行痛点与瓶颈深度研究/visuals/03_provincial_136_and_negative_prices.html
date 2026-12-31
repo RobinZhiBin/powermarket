@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>136号文增量机制电价分化与现货负电价折价实证</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 760px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 1200px;
+    height: 760px;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .title { font-size: 21px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .panel-title { font-size: 13px; font-weight: 700; fill: #111111; }
+  .prov-name { font-size: 11.5px; font-weight: 600; fill: #111111; }
+  .prov-sub { font-size: 9.5px; fill: #6B7177; }
+  .tier-tag { font-size: 10px; font-weight: 700; fill: #575B5F; }
+  .tick-label { font-size: 10px; fill: #575B5F; }
+  .val-sm { font-size: 10.5px; font-weight: 600; fill: #111111; }
+  .val-red { font-size: 11px; font-weight: 700; fill: #C2412D; }
+  .val-blue { font-size: 11px; font-weight: 700; fill: #0F5CA8; }
+  .price-col { font-size: 10.5px; fill: #3E4348; }
+  .muted { font-size: 10.5px; fill: #575B5F; }
+  .muted-sm { font-size: 9.8px; fill: #6B7177; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Diagonal terracotta hatch for 2026 partial 8-month bar -->
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C2412D" stroke-width="1.6" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Pure White Ground -->
+  <rect x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+
+  <!-- Single Declarative Heading -->
+  <text x="48" y="45" class="title">136号文增量机制电价呈三极分化，山东负电价超1500小时致光伏现货折价49.5%</text>
+  <line x1="48" y1="60" x2="1152" y2="60" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- ====================================================================== -->
+  <!-- LEFT PANEL: 16-PROVINCE 136 MECHANISM PRICE VS COAL BENCHMARK (%)      -->
+  <!-- x = 48 to 694                                                          -->
+  <!-- ====================================================================== -->
+  <text x="48" y="86" class="panel-title">16省区136号文增量机制电价占煤电基准价比例（截至2026年11月末最新批次）</text>
+
+  <!-- Minimal Direct Inline Legend -->
+  <circle cx="54" cy="105" r="4.5" fill="#C2412D"/>
+  <text x="64" y="109" class="muted" style="fill:#C2412D; font-weight:600">光伏占比</text>
+  <circle cx="136" cy="105" r="4.5" fill="#0F5CA8"/>
+  <text x="146" y="109" class="muted" style="fill:#0F5CA8; font-weight:600">风电占比</text>
+  <!-- Split marker legend for equal ratio -->
+  <g transform="translate(218,105)">
+    <path d="M 0,-4.5 A 4.5,4.5 0 0,0 0,4.5 Z" fill="#C2412D"/>
+    <path d="M 0,-4.5 A 4.5,4.5 0 0,1 0,4.5 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="228" y="109" class="muted">风光同比例</text>
+
+  <!-- Right Price Column Header -->
+  <text x="580" y="109" class="muted" style="font-weight:600">光 / 风机制价（元/kWh）</text>
+
+  <!-- Plot Coordinate System:
+       X: 0% at x=204, 100% at x=534 => width = 330px (3.30 px per 1%)
+       Ticks: 0%(204), 20%(270), 40%(336), 60%(402), 80%(468), 100%(534)
+       Y rows: 16 provinces with tier dividers, from y=132 to y=682 -->
+
+  <!-- Vertical Gridlines -->
+  <line x1="204" y1="122" x2="204" y2="684" stroke="#D8DCE0" stroke-width="1"/>
+  <line x1="270" y1="122" x2="270" y2="684" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="336" y1="122" x2="336" y2="684" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="402" y1="122" x2="402" y2="684" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="468" y1="122" x2="468" y2="684" stroke="#F0F2F4" stroke-width="1"/>
+  <!-- 100% Coal Benchmark Reference Line -->
+  <line x1="534" y1="122" x2="534" y2="684" stroke="#8A949E" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- X-axis ticks at bottom of Left Panel -->
+  <line x1="204" y1="684" x2="534" y2="684" stroke="#111111" stroke-width="1"/>
+  <text x="204" y="699" text-anchor="middle" class="tick-label">0%</text>
+  <text x="270" y="699" text-anchor="middle" class="tick-label">20%</text>
+  <text x="336" y="699" text-anchor="middle" class="tick-label">40%</text>
+  <text x="402" y="699" text-anchor="middle" class="tick-label">60%</text>
+  <text x="468" y="699" text-anchor="middle" class="tick-label">80%</text>
+  <text x="534" y="699" text-anchor="middle" class="tick-label" style="font-weight:700; fill:#111111">100%</text>
+
+  <!-- TIER 1: 顶格托底 (≥95%) -->
+  <text x="48" y="134" class="tier-tag">第一梯队 · 顶格托底 ≥95%</text>
+
+  <!-- Helper row layout:
+       x(pct) = 204 + pct * 3.30
+       100% = 534.0, 99% = 530.7, 98% = 527.4, 93% = 510.9, 92% = 507.6,
+       89% = 497.7, 80% = 468.0, 79% = 464.7, 76% = 454.8, 66% = 421.8, 61% = 405.3, 0% = 204.0 -->
+
+  <!-- Row 1: 上海 (y=154) 100% / 100% -->
+  <line x1="204" y1="154" x2="534" y2="154" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="158" text-anchor="end" class="prov-name">上海</text>
+  <g transform="translate(534,154)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="546" y="158" class="val-sm">100%</text>
+  <text x="586" y="158" class="price-col">0.4155 / 0.4155</text>
+
+  <!-- Row 2: 重庆 (y=184) 100% / 100% -->
+  <line x1="204" y1="184" x2="534" y2="184" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="188" text-anchor="end" class="prov-name">重庆</text>
+  <g transform="translate(534,184)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="546" y="188" class="val-sm">100%</text>
+  <text x="586" y="188" class="price-col">0.3963 / 0.3961</text>
+
+  <!-- Row 3: 安徽 (y=214) 100% / 100% -->
+  <line x1="204" y1="214" x2="534" y2="214" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="218" text-anchor="end" class="prov-name">安徽</text>
+  <g transform="translate(534,214)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="546" y="218" class="val-sm">100%</text>
+  <text x="586" y="218" class="price-col">0.3840 / 0.3840</text>
+
+  <!-- Row 4: 北京 (y=244) 100% / 100% -->
+  <line x1="204" y1="244" x2="534" y2="244" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="248" text-anchor="end" class="prov-name">北京</text>
+  <g transform="translate(534,244)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="546" y="248" class="val-sm">100%</text>
+  <text x="586" y="248" class="price-col">0.3598 / 0.3598</text>
+
+  <!-- Row 5: 宁夏 (y=274) 100% / 100% -->
+  <line x1="204" y1="274" x2="534" y2="274" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="278" text-anchor="end" class="prov-name">宁夏</text>
+  <g transform="translate(534,274)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="546" y="278" class="val-sm">100%</text>
+  <text x="586" y="278" class="price-col">0.2595 / 0.2595</text>
+
+  <!-- Row 6: 云南 2027一批 (y=304) 光99%(530.7) / 风100%(534.0) -->
+  <line x1="204" y1="304" x2="534" y2="304" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="308" text-anchor="end" class="prov-name">云南 <tspan class="prov-sub">2027一批</tspan></text>
+  <circle cx="534.0" cy="304" r="4.5" fill="#0F5CA8"/>
+  <circle cx="529.0" cy="304" r="4.5" fill="#C2412D" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="520" y="308" text-anchor="end" class="val-red halo" style="font-size:10px">99%</text>
+  <text x="544" y="308" class="val-blue" style="font-size:10px">100%</text>
+  <text x="586" y="308" class="price-col">0.3310 / 0.3351</text>
+
+  <!-- Row 7: 陕西 (y=334) 99% / 99% -->
+  <line x1="204" y1="334" x2="530.7" y2="334" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="338" text-anchor="end" class="prov-name">陕西</text>
+  <g transform="translate(530.7,334)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="544" y="338" class="val-sm">99%</text>
+  <text x="586" y="338" class="price-col">0.3500 / 0.3520</text>
+
+  <!-- Tier 1/2 Divider -->
+  <line x1="48" y1="354" x2="684" y2="354" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="48" y="370" class="tier-tag">第二梯队 · 温和折价 85%至95%</text>
+
+  <!-- Row 8: 四川 (y=390) 光93%(510.9) / 风98%(527.4) -->
+  <line x1="204" y1="390" x2="510.9" y2="390" stroke="#E6EAEE" stroke-width="1"/>
+  <line x1="510.9" y1="390" x2="527.4" y2="390" stroke="#111111" stroke-width="1.8"/>
+  <text x="192" y="394" text-anchor="end" class="prov-name">四川</text>
+  <circle cx="510.9" cy="390" r="4.6" fill="#C2412D"/>
+  <circle cx="527.4" cy="390" r="4.6" fill="#0F5CA8"/>
+  <text x="502" y="394" text-anchor="end" class="val-red halo" style="font-size:10px">93%</text>
+  <text x="540" y="394" class="val-blue halo" style="font-size:10px">98%</text>
+  <text x="586" y="394" class="price-col">0.3730 / 0.3930</text>
+
+  <!-- Row 9: 江苏 (y=420) 92% / 92% -->
+  <line x1="204" y1="420" x2="507.6" y2="420" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="424" text-anchor="end" class="prov-name">江苏</text>
+  <g transform="translate(507.6,420)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="518" y="424" class="val-sm halo">92%</text>
+  <text x="586" y="424" class="price-col">0.3600 / 0.3600</text>
+
+  <!-- Row 10: 福建 (y=450) 89% / 89% -->
+  <line x1="204" y1="450" x2="497.7" y2="450" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="454" text-anchor="end" class="prov-name">福建</text>
+  <g transform="translate(497.7,450)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="508" y="454" class="val-sm halo">89%</text>
+  <text x="586" y="454" class="price-col">0.3500 / 0.3500</text>
+
+  <!-- Tier 2/3 Divider -->
+  <line x1="48" y1="470" x2="684" y2="470" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="48" y="486" class="tier-tag" style="fill:#C2412D">第三梯队 · 深度折价 &lt;85%</text>
+
+  <!-- Row 11: 湖北 (y=506) 光80%(468.0) / 风93%(510.9) -->
+  <line x1="204" y1="506" x2="468.0" y2="506" stroke="#E6EAEE" stroke-width="1"/>
+  <line x1="468.0" y1="506" x2="510.9" y2="506" stroke="#111111" stroke-width="1.8"/>
+  <text x="192" y="510" text-anchor="end" class="prov-name">湖北</text>
+  <circle cx="468.0" cy="506" r="4.8" fill="#C2412D"/>
+  <circle cx="510.9" cy="506" r="4.8" fill="#0F5CA8"/>
+  <text x="459" y="510" text-anchor="end" class="val-red halo" style="font-size:10.5px">80%</text>
+  <text x="520" y="510" class="val-blue halo" style="font-size:10.5px">93%</text>
+  <text x="586" y="510" class="price-col">0.3330 / 0.3870</text>
+
+  <!-- Row 12: 甘肃 2027上 (y=536) 79% / 79% (464.7) -->
+  <line x1="204" y1="536" x2="464.7" y2="536" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="540" text-anchor="end" class="prov-name">甘肃 <tspan class="prov-sub">2027上</tspan></text>
+  <g transform="translate(464.7,536)">
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,0 0,4.8 Z" fill="#C2412D"/>
+    <path d="M 0,-4.8 A 4.8,4.8 0 0,1 0,4.8 Z" fill="#0F5CA8"/>
+  </g>
+  <text x="476" y="540" class="val-sm halo">79%</text>
+  <text x="586" y="540" class="price-col">0.2447 / 0.2440</text>
+
+  <!-- Row 13: 山东 2026批 (y=566) 光66%(421.8) / 风79%(464.7) -->
+  <line x1="204" y1="566" x2="421.8" y2="566" stroke="#E6EAEE" stroke-width="1"/>
+  <line x1="421.8" y1="566" x2="464.7" y2="566" stroke="#111111" stroke-width="1.8"/>
+  <text x="192" y="570" text-anchor="end" class="prov-name">山东 <tspan class="prov-sub">2026批</tspan></text>
+  <circle cx="421.8" cy="566" r="5" fill="#C2412D"/>
+  <circle cx="464.7" cy="566" r="4.8" fill="#0F5CA8"/>
+  <text x="412" y="570" text-anchor="end" class="val-red halo">66%</text>
+  <text x="474" y="570" class="val-blue halo">79%</text>
+  <text x="586" y="570" class="price-col">0.2610 / 0.3100</text>
+
+  <!-- Row 14: 广东 最新批 (y=596) 光66%(421.8) / 风未竞价 -->
+  <line x1="204" y1="596" x2="421.8" y2="596" stroke="#E6EAEE" stroke-width="1"/>
+  <text x="192" y="600" text-anchor="end" class="prov-name">广东 <tspan class="prov-sub">最新批</tspan></text>
+  <circle cx="421.8" cy="596" r="5" fill="#C2412D"/>
+  <text x="432" y="600" class="val-red halo">66%</text>
+  <text x="462" y="600" class="muted-sm">风电未竞价</text>
+  <text x="586" y="600" class="price-col">0.3000 / 未竞价</text>
+
+  <!-- Row 15: 黑龙江 (y=626) 光61%(405.3) / 风76%(454.8) -->
+  <line x1="204" y1="626" x2="405.3" y2="626" stroke="#E6EAEE" stroke-width="1"/>
+  <line x1="405.3" y1="626" x2="454.8" y2="626" stroke="#111111" stroke-width="1.8"/>
+  <text x="192" y="630" text-anchor="end" class="prov-name">黑龙江</text>
+  <circle cx="405.3" cy="626" r="5" fill="#C2412D"/>
+  <circle cx="454.8" cy="626" r="4.8" fill="#0F5CA8"/>
+  <text x="395" y="630" text-anchor="end" class="val-red halo">61%</text>
+  <text x="464" y="630" class="val-blue halo">76%</text>
+  <text x="586" y="630" class="price-col">0.2281 / 0.2845</text>
+
+  <!-- Tier 3/4 Divider -->
+  <line x1="48" y1="646" x2="684" y2="646" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Row 16: 蒙西 / 蒙东 (y=666) 0% pure market -->
+  <text x="48" y="670" class="tier-tag" style="fill:#C2412D">纯市场化</text>
+  <text x="192" y="670" text-anchor="end" class="prov-name" style="fill:#C2412D">蒙西 / 蒙东</text>
+  <circle cx="204.0" cy="666" r="5.2" fill="#C2412D"/>
+  <text x="216" y="670" class="val-red">0% 增量无机制电量，100%直接市场出清</text>
+  <text x="586" y="670" class="price-col" style="fill:#C2412D">无机制电量</text>
+
+  <!-- Cross-batch footnote at very bottom of Left Panel -->
+  <text x="48" y="726" class="muted-sm">跨批次演变：山东光伏首批 0.2250 → 2026批 0.2610；甘肃前两批触底 0.1954 → 2027上 0.2447；广东首批 0.3600 → 最新批 0.3000 元/kWh。</text>
+
+  <!-- ====================================================================== -->
+  <!-- VERTICAL DIVIDER BETWEEN LEFT AND RIGHT SMALL MULTIPLES                -->
+  <!-- ====================================================================== -->
+  <line x1="712" y1="76" x2="712" y2="730" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT TOP: SHANDONG NEGATIVE PRICE HOURS SURGE (y = 86 to 292)         -->
+  <!-- ====================================================================== -->
+  <text x="738" y="86" class="panel-title">山东现货负电价小时数跃升与触底占比</text>
+  <text x="738" y="104" class="muted">2025年超1,500小时，2026前8个月即近1,200小时</text>
+
+  <!-- Uniform Y-axis: 0 at y=254, 600 at y=216, 1200 at y=178, 1800 at y=140 => 38/600 = 0.06333 px per hour -->
+  <line x1="778" y1="254" x2="1146" y2="254" stroke="#111111" stroke-width="1"/>
+  <line x1="778" y1="216" x2="1146" y2="216" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="778" y1="178" x2="1146" y2="178" stroke="#EAEDF0" stroke-width="1"/>
+  <line x1="778" y1="140" x2="1146" y2="140" stroke="#EAEDF0" stroke-width="1"/>
+
+  <text x="770" y="258" text-anchor="end" class="tick-label">0</text>
+  <text x="770" y="220" text-anchor="end" class="tick-label">600</text>
+  <text x="770" y="182" text-anchor="end" class="tick-label">1,200</text>
+  <text x="770" y="144" text-anchor="end" class="tick-label">1,800h</text>
+
+  <!-- 3 Bars: centers at 846, 962, 1078; width = 54px
+       2024: ~1000 => h=63.3, y=190.7
+       2025: >1500 => h=95.0, y=159.0
+       2026(1-8): ~1200 => h=76.0, y=178.0 -->
+  <rect x="819"  y="190.7" width="54" height="63.3" fill="#B8C0C8"/>
+  <rect x="935"  y="159.0" width="54" height="95.0" fill="#C2412D"/>
+  <rect x="1051" y="178.0" width="54" height="76.0" fill="url(#hatch-red)" stroke="#C2412D" stroke-width="1.5"/>
+
+  <text x="846"  y="183" text-anchor="middle" class="val-sm halo">近 1,000h</text>
+  <text x="962"  y="151" text-anchor="middle" class="val-red halo">&gt;1,500h</text>
+  <text x="962"  y="135" text-anchor="middle" class="muted-sm halo" style="fill:#C2412D">触底占全年13%</text>
+  <text x="1078" y="170" text-anchor="middle" class="val-red halo">近 1,200h</text>
+  <text x="1078" y="156" text-anchor="middle" class="muted-sm halo" style="fill:#C2412D">触底占14%</text>
+
+  <text x="846"  y="272" text-anchor="middle" class="tick-label">2024全年</text>
+  <text x="962"  y="272" text-anchor="middle" class="tick-label" style="font-weight:700; fill:#C2412D">2025全年</text>
+  <text x="1078" y="272" text-anchor="middle" class="tick-label" style="font-weight:600; fill:#C2412D">2026年1至8月</text>
+
+  <text x="738" y="292" class="muted-sm">2026年9月山东发改委征求意见，拟将申报/出清下限调至 −120 / −140 元/MWh</text>
+
+  <!-- Horizontal Divider -->
+  <line x1="738" y1="308" x2="1152" y2="308" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT MIDDLE: SHANDONG SOLAR VS WIND CAPTURE DISCOUNT (y = 326 to 458) -->
+  <!-- ====================================================================== -->
+  <text x="738" y="330" class="panel-title">山东现货年化曲线折溢价对比（2026年1至9月）</text>
+  <text x="738" y="348" class="muted">光伏午间同步大发遭遇严重价格自噬，风电逆周期微溢价</text>
+
+  <!-- Uniform X-axis: -60% at x=808, -40% at x=888, -20% at x=968, 0% at x=1048, +20% at x=1128 => 4.00 px per 1% -->
+  <line x1="808"  y1="362" x2="808"  y2="434" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="888"  y1="362" x2="888"  y2="434" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="968"  y1="362" x2="968"  y2="434" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="1128" y1="362" x2="1128" y2="434" stroke="#F0F2F4" stroke-width="1"/>
+  <!-- Zero baseline -->
+  <line x1="1048" y1="360" x2="1048" y2="436" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- Wind: +2.6% => w = 10.4px (x=1048 to 1058.4) -->
+  <text x="774" y="383" text-anchor="end" class="prov-name">风电</text>
+  <rect x="1048" y="370" width="10.4" height="18" fill="#0F5CA8"/>
+  <text x="1065" y="383" class="val-blue">+2.6%</text>
+  <text x="1104" y="383" class="muted-sm">晚间溢价</text>
+
+  <!-- Solar: -49.5% => w = 198.0px (x=850.0 to 1048) -->
+  <text x="774" y="417" text-anchor="end" class="prov-name" style="fill:#C2412D">光伏</text>
+  <rect x="850.0" y="404" width="198.0" height="18" fill="#C2412D"/>
+  <text x="842" y="417" text-anchor="end" class="val-red">−49.5%</text>
+  <text x="1056" y="417" class="muted-sm">午间深度自噬</text>
+
+  <!-- X-axis labels -->
+  <text x="808"  y="450" text-anchor="middle" class="tick-label">−60%</text>
+  <text x="888"  y="450" text-anchor="middle" class="tick-label">−40%</text>
+  <text x="968"  y="450" text-anchor="middle" class="tick-label">−20%</text>
+  <text x="1048" y="450" text-anchor="middle" class="tick-label" style="font-weight:700; fill:#111111">0%</text>
+  <text x="1128" y="450" text-anchor="middle" class="tick-label">+20%</text>
+
+  <!-- Horizontal Divider -->
+  <line x1="738" y1="468" x2="1152" y2="468" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT BOTTOM: 4-PROVINCE NEGATIVE PRICE FLOOR BOUNDARIES (元/MWh)      -->
+  <!-- y = 488 to 736                                                         -->
+  <!-- ====================================================================== -->
+  <text x="738" y="489" class="panel-title">四省现货负电价地板边界实证（元/MWh）</text>
+  <text x="738" y="507" class="muted">负价机制向东南沿海与水电大省蔓延，下探至−200元</text>
+
+  <!-- Uniform X-axis: 0 at x=1136, -200 at x=876 => 1.30 px per 1 Yuan/MWh
+       -200 = 876, -150 = 941, -100 = 1006, -50 = 1071, 0 = 1136 -->
+  <line x1="876"  y1="520" x2="876"  y2="710" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="941"  y1="520" x2="941"  y2="710" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="1006" y1="520" x2="1006" y2="710" stroke="#F0F2F4" stroke-width="1"/>
+  <line x1="1071" y1="520" x2="1071" y2="710" stroke="#F0F2F4" stroke-width="1"/>
+  <!-- Zero axis -->
+  <line x1="1136" y1="518" x2="1136" y2="712" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- 1. 浙江: -200 (x=876 to 1136, w=260) -->
+  <text x="774" y="542" text-anchor="end" class="prov-name">浙江</text>
+  <rect x="876" y="528" width="260" height="17" fill="#C2412D"/>
+  <text x="868" y="541" text-anchor="end" class="val-red">−200</text>
+  <text x="1128" y="559" text-anchor="end" class="muted-sm">2025.01.19至20连续两日触底</text>
+
+  <!-- 2. 山东: -100 solid (x=1006 to 1136, w=130) + dashed extension to -140 (x=954 to 1006, w=52) -->
+  <text x="774" y="589" text-anchor="end" class="prov-name">山东</text>
+  <rect x="954"  y="575" width="52"  height="17" fill="#FFFFFF" stroke="#C2412D" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <rect x="1006" y="575" width="130" height="17" fill="#C2412D"/>
+  <text x="946" y="588" text-anchor="end" class="val-red">−140拟</text>
+  <text x="1012" y="588" class="val-sm" style="fill:#FFFFFF">现行 −100</text>
+  <text x="1128" y="606" text-anchor="end" class="muted-sm">出清下限现行−100，征求意见拟下调至−140</text>
+
+  <!-- 3. 四川: -50 (x=1071 to 1136, w=65) -->
+  <text x="774" y="636" text-anchor="end" class="prov-name">四川</text>
+  <rect x="1071" y="622" width="65" height="17" fill="#8C959F"/>
+  <text x="1063" y="635" text-anchor="end" class="val-sm">−50</text>
+  <text x="1128" y="653" text-anchor="end" class="muted-sm">2025.09.20水电大省首现全天24h负价（56时段触底）</text>
+
+  <!-- 4. 蒙西: -50 floor (x=1071 to 1136, light outlined) + actual lowest -4 dot (x=1130.8) -->
+  <text x="774" y="682" text-anchor="end" class="prov-name">蒙西</text>
+  <rect x="1071" y="669" width="65" height="16" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.3"/>
+  <circle cx="1130.8" cy="677" r="4" fill="#0F5CA8"/>
+  <text x="1063" y="681" text-anchor="end" class="val-sm" style="fill:#575B5F">申报下限 −50</text>
+  <line x1="1130.8" y1="683" x2="1130.8" y2="694" stroke="#0F5CA8" stroke-width="1"/>
+  <text x="1126" y="701" text-anchor="end" class="muted-sm" style="fill:#0F5CA8; font-weight:600">2025.04实测最低 −4</text>
+
+  <!-- X-axis labels -->
+  <line x1="876" y1="712" x2="1136" y2="712" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="876"  y="727" text-anchor="middle" class="tick-label">−200</text>
+  <text x="941"  y="727" text-anchor="middle" class="tick-label">−150</text>
+  <text x="1006" y="727" text-anchor="middle" class="tick-label">−100</text>
+  <text x="1071" y="727" text-anchor="middle" class="tick-label">−50</text>
+  <text x="1136" y="727" text-anchor="middle" class="tick-label" style="font-weight:700; fill:#111111">0</text>
+</svg>
+</body>
+</html>

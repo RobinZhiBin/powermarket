@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>独立储能“能量套利 + 辅助服务 + 容量电价”三层收益栈与 LCOS/RTE 闭环结构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 600px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 15.8px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 8.9px; font-weight: 500; fill: #575B5F; }
+  .zone-hd { font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
+  .card-hd { font-size: 9.9px; font-weight: 700; fill: #111111; }
+  .body { font-size: 8.4px; font-weight: 400; fill: #4E5256; }
+  .body-dk { font-size: 8.5px; font-weight: 600; fill: #1F2328; }
+  .val { font-size: 9.7px; font-weight: 700; }
+  .pill { font-size: 8px; font-weight: 700; }
+  .edge { font-size: 8.2px; font-weight: 600; }
+  .sub { font-size: 72%; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 3.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+    <pattern id="stripe-amber" width="7" height="7" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#FFF7EB"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#C26D00" stroke-width="1.5" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="24" y="29" class="title">独立储能“能量套利 + 辅助服务 + 容量电价”三层收益栈与 LCOS/RTE 闭环结构图</text>
+  <g transform="translate(612, 26)">
+    <rect x="0" y="-7" width="9" height="7.5" rx="1.5" fill="#0F52BA"/>
+    <text x="12" y="0" class="legend">能量套利</text>
+    <rect x="64" y="-7" width="9" height="7.5" rx="1.5" fill="#C26D00"/>
+    <text x="76" y="0" class="legend">AGC 调频</text>
+    <rect x="134" y="-7" width="9" height="7.5" rx="1.5" fill="#0D7A5F"/>
+    <text x="146" y="0" class="legend">114 容量电价</text>
+    <rect x="218" y="-7" width="9" height="7.5" rx="1.5" fill="#D9480F"/>
+    <text x="230" y="0" class="legend">损耗/红线</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== COLUMN 1: ENERGY FLOW & RTE FUNNEL (x:24..310) ==================== -->
+  <rect x="24" y="52" width="286" height="458" rx="5" fill="#F7F8FA" stroke="#B6D1F7" stroke-width="1.2"/>
+  <path d="M29,52 H305 Q310,52 310,57 V78 H24 V57 Q24,52 29,52 Z" fill="#0F52BA"/>
+  <text x="167" y="69" text-anchor="middle" class="zone-hd">① 现货充放电能量流与 RTE 损耗漏斗</text>
+
+  <g transform="translate(35, 88)">
+    <rect width="264" height="90" rx="4" fill="#FFFFFF" stroke="#B6D1F7" stroke-width="1.2"/>
+    <rect width="4" height="90" rx="2" fill="#0F52BA"/>
+    <g transform="translate(12, 10)" stroke="#0F52BA" stroke-width="1.4" fill="none">
+      <circle cx="7.5" cy="7.5" r="3"/>
+      <line x1="7.5" y1="1.5" x2="7.5" y2="3"/>
+      <line x1="1.5" y1="7.5" x2="3" y2="7.5"/>
+      <line x1="12" y1="7.5" x2="13.5" y2="7.5"/>
+      <line x1="7.5" y1="11" x2="7.5" y2="15"/>
+      <polyline points="5.5,13 7.5,15 9.5,13"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F52BA">午间低谷 / 负价下网充电</text>
+    <text x="13" y="40" class="body">• 光伏大发午间购电：<tspan class="body-dk">P<tspan baseline-shift="sub" class="sub">chg</tspan> = 120 元/MWh</tspan></text>
+    <text x="13" y="56" class="body">• 年充电量：200 MWh × 90% DoD × 330 次</text>
+    <text x="13" y="72" class="body">• <tspan class="body-dk" fill="#0F52BA">Q<tspan baseline-shift="sub" class="sub">chg</tspan> = 59,400 MWh/年</tspan>（免双收输配电价）</text>
+  </g>
+
+  <g>
+    <line x1="140" y1="178" x2="140" y2="196" stroke="#0F52BA" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="148" y="191" class="edge" fill="#0F52BA">100% 电网侧充电输入</text>
+
+    <polygon points="54,202 226,202 202,322 78,322" fill="#EDF4FF" stroke="#0F52BA" stroke-width="1.35"/>
+    <text x="140" y="225" text-anchor="middle" class="card-hd" fill="#0F294A">AC-AC 综合往返效率</text>
+    <text x="140" y="245" text-anchor="middle" class="val" fill="#0F52BA" style="font-size:13px;">RTE = 86%</text>
+    <text x="140" y="263" text-anchor="middle" class="body">等效放电成本跃升至</text>
+    <text x="140" y="278" text-anchor="middle" class="body-dk" fill="#D9480F">P<tspan baseline-shift="sub" class="sub">chg</tspan> / RTE = 139.53 元/MWh</text>
+    <text x="140" y="297" text-anchor="middle" class="body" style="font-size:7.9px;">损耗价差门槛 = P<tspan baseline-shift="sub" class="sub">chg</tspan>·(1/RTE − 1)</text>
+    <text x="140" y="311" text-anchor="middle" class="body-dk" fill="#0F294A">= +19.53 元/MWh</text>
+
+    <path d="M215,252 H236" fill="none" stroke="#D9480F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+    <rect x="240" y="212" width="61" height="92" rx="3.5" fill="#FFF1EC" stroke="#E9B9A6" stroke-width="1.1"/>
+    <text x="270.5" y="228" text-anchor="middle" class="pill" fill="#D9480F">−14% 损耗</text>
+    <text x="270.5" y="241" text-anchor="middle" class="body" style="font-size:7.6px;" fill="#D9480F">8,316 MWh</text>
+    <line x1="248" y1="248" x2="293" y2="248" stroke="#F0C6B8" stroke-width="0.8"/>
+    <text x="270.5" y="261" text-anchor="middle" class="body" style="font-size:7.6px;">电芯内阻</text>
+    <text x="270.5" y="273" text-anchor="middle" class="body" style="font-size:7.6px;">PCS 变流</text>
+    <text x="270.5" y="285" text-anchor="middle" class="body" style="font-size:7.6px;">升压变损耗</text>
+    <text x="270.5" y="297" text-anchor="middle" class="body" style="font-size:7.6px;">液冷温控</text>
+
+    <line x1="140" y1="322" x2="140" y2="346" stroke="#0F52BA" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="148" y="339" class="edge" fill="#0F52BA">86% 有效上网放电 Q<tspan baseline-shift="sub" class="sub">dis</tspan></text>
+  </g>
+
+  <g transform="translate(35, 352)">
+    <rect width="264" height="146" rx="4" fill="#FFFFFF" stroke="#0F52BA" stroke-width="1.2"/>
+    <rect width="4" height="146" rx="2" fill="#0F52BA"/>
+    <g transform="translate(12, 10)" stroke="#0F52BA" stroke-width="1.4" fill="none">
+      <polygon points="8.5,1.5 3.5,8.5 8,8.5 6.5,14.5 12.5,6.5 8,6.5"/>
+    </g>
+    <text x="32" y="21" class="card-hd" fill="#0F52BA">晚峰高价上网放电变现</text>
+    <text x="13" y="40" class="body">• 净负荷陡坡尖峰：<tspan class="body-dk">P<tspan baseline-shift="sub" class="sub">dis</tspan> = 480 元/MWh</tspan></text>
+    <text x="13" y="56" class="body">• 年有效放电量：<tspan class="body-dk">Q<tspan baseline-shift="sub" class="sub">dis</tspan> = 51,084 MWh/年</tspan></text>
+    <text x="13" y="72" class="body">• 现实峰谷价差：<tspan class="body-dk">ΔP = 360 元/MWh</tspan></text>
+    <rect x="13" y="83" width="239" height="51" rx="3" fill="#EDF4FF" stroke="#B6D1F7" stroke-width="1"/>
+    <text x="132" y="99" text-anchor="middle" class="body-dk" fill="#0F294A">纯能量套利年净收益 R<tspan baseline-shift="sub" class="sub">arb</tspan></text>
+    <text x="132" y="114" text-anchor="middle" class="body" style="font-size:8px;">= Q<tspan baseline-shift="sub" class="sub">dis</tspan> · (P<tspan baseline-shift="sub" class="sub">dis</tspan> − P<tspan baseline-shift="sub" class="sub">chg</tspan> / RTE)</text>
+    <text x="132" y="128" text-anchor="middle" class="val" fill="#0F52BA">1,739.23 万元/年（占比 51.1%）</text>
+  </g>
+
+  <line x1="310" y1="248" x2="331" y2="248" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== COLUMN 2: POWER & SOC CROSS-SECTION (x:334..626, w=292) ==================== -->
+  <rect x="334" y="52" width="292" height="458" rx="5" fill="#F7F8FA" stroke="#C2CEDB" stroke-width="1.2"/>
+  <path d="M339,52 H621 Q626,52 626,57 V78 H334 V57 Q334,52 339,52 Z" fill="#0F294A"/>
+  <text x="480" y="69" text-anchor="middle" class="zone-hd">② 100 MW / 200 MWh 功率与 SOC 预留剖面</text>
+
+  <text x="480" y="96" text-anchor="middle" class="body-dk" fill="#0F294A">山东 2026 附件 6：能量套利 × 调频预留 × 顶峰容量协同</text>
+
+  <!-- Widened Battery Shell (x: 374..614, w=240) so embedded 114 box has generous padding! -->
+  <rect x="465" y="104" width="58" height="8" rx="2" fill="#0F294A"/>
+
+  <g class="body" text-anchor="end" style="font-size:7.6px; fill:#575B5F;">
+    <text x="369" y="118">100%</text>
+    <text x="369" y="158">95%</text>
+    <text x="369" y="242">50%</text>
+    <text x="369" y="324">5%</text>
+    <text x="369" y="364">0%</text>
+  </g>
+  <text x="355" y="106" text-anchor="middle" class="pill" fill="#575B5F">SOC</text>
+
+  <rect x="374" y="112" width="240" height="252" rx="5" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.6"/>
+
+  <!-- Top Band: 95%..100% SOC -->
+  <rect x="376" y="114" width="236" height="42" rx="3" fill="url(#stripe-amber)"/>
+  <line x1="374" y1="156" x2="614" y2="156" stroke="#C26D00" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="494" y="131" text-anchor="middle" class="card-hd" fill="#C26D00" style="font-size:9.3px;">上调频 AGC 预留缓冲带</text>
+  <text x="494" y="146" text-anchor="middle" class="body" fill="#8A4D00">预留 ≥10% 额定功率 · 5% SOC（411 号文）</text>
+
+  <!-- Middle Core: 5%..95% SOC -->
+  <rect x="376" y="158" width="236" height="162" fill="#EDF4FF"/>
+  <text x="494" y="179" text-anchor="middle" class="card-hd" fill="#0F52BA" style="font-size:10px;">核心电能量套利与顶峰放电区</text>
+  <text x="494" y="194" text-anchor="middle" class="body-dk" fill="#1F2328">80% 可调功率 · 90% 有效 DoD（180 MWh）</text>
+
+  <!-- Widened Embedded 114 Card (x: 384..604, w=220 — plenty of horizontal breathing room!) -->
+  <rect x="384" y="205" width="220" height="104" rx="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.25"/>
+  <rect x="384" y="205" width="220" height="20" rx="3" fill="#0D7A5F"/>
+  <text x="494" y="218.5" text-anchor="middle" class="pill" fill="#FFFFFF">114 号文可靠容量顶峰折算认证</text>
+  <text x="494" y="239" text-anchor="middle" class="body-dk" fill="#0F294A" style="font-size:8.2px;">P<tspan baseline-shift="sub" class="sub">cap</tspan> = P<tspan baseline-shift="sub" class="sub">煤电</tspan> × min(H<tspan baseline-shift="sub" class="sub">dis</tspan>/H<tspan baseline-shift="sub" class="sub">peak</tspan>, 1) × K<tspan baseline-shift="sub" class="sub">avail</tspan></text>
+  <line x1="396" y1="248" x2="592" y2="248" stroke="#EBEEF2" stroke-width="0.9"/>
+  <text x="494" y="264" text-anchor="middle" class="body" style="font-size:8.1px;">• 2h 基准：165 × (2/6) × 95% = <tspan class="body-dk" fill="#0D7A5F">52.25 元/kW</tspan></text>
+  <text x="494" y="280" text-anchor="middle" class="body" style="font-size:8.1px;">• 4h 主流：165 × (4/6) × 95% = <tspan class="body-dk" fill="#0D7A5F">104.5 元/kW</tspan></text>
+  <text x="494" y="296" text-anchor="middle" class="body" style="font-size:8.1px;">• 甘肃 4h：330 × (4/6) × 95% = <tspan class="body-dk" fill="#0D7A5F">209.0 元/kW</tspan></text>
+
+  <!-- Bottom Band: 0%..5% SOC -->
+  <line x1="374" y1="320" x2="614" y2="320" stroke="#C26D00" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <rect x="376" y="322" width="236" height="40" rx="3" fill="url(#stripe-amber)"/>
+  <text x="494" y="339" text-anchor="middle" class="card-hd" fill="#C26D00" style="font-size:9.3px;">下调频 AGC 预留缓冲带</text>
+  <text x="494" y="354" text-anchor="middle" class="body" fill="#8A4D00">秒级响应 K<tspan baseline-shift="sub" class="sub">p</tspan> = 1.98 · 优先排序价 2.02 元/MW</text>
+
+  <!-- Bottom Engineering Constraints Box -->
+  <g transform="translate(346, 378)">
+    <rect width="268" height="120" rx="4" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.15"/>
+    <rect width="4" height="120" rx="2" fill="#0F294A"/>
+    <text x="14" y="20" class="card-hd" fill="#0F294A">多业务耦合边界与工程风控约束</text>
+    <text x="14" y="38" class="body">• <tspan class="body-dk">容量互斥</tspan>：套利深度放电与调频预留互斥，EMS</text>
+    <text x="21" y="51" class="body">须按小时滚动联优能量与调频竞价策略</text>
+    <text x="14" y="67" class="body">• <tspan class="body-dk">拥挤衰减</tspan>：区域储能占比逼近 60% 时，山东</text>
+    <text x="21" y="80" class="body">替代率 F<tspan baseline-shift="sub" class="sub">m</tspan> 由 1.50 降至 0.80 防过度挤出火电</text>
+    <text x="14" y="96" class="body">• <tspan class="body-dk">循环寿命</tspan>：15 年 / 330 次基准 · 高频循环加速</text>
+    <text x="21" y="109" class="body">电芯衰退（B2 500 次须核算增容/换电准备金）</text>
+  </g>
+
+  <!-- Connectors Col 2 -> Col 3 -->
+  <line x1="626" y1="135" x2="647" y2="135" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="626" y1="210" x2="647" y2="210" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <line x1="626" y1="286" x2="647" y2="286" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== COLUMN 3: THREE-LAYER STACK & LCOS BREAKTHROUGH (x:650..936) ==================== -->
+  <rect x="650" y="52" width="286" height="458" rx="5" fill="#F7F8FA" stroke="#B9E0D2" stroke-width="1.2"/>
+  <path d="M655,52 H931 Q936,52 936,57 V78 H650 V57 Q650,52 655,52 Z" fill="#0D7A5F"/>
+  <text x="793" y="69" text-anchor="middle" class="zone-hd">③ 三层收益栈击穿 LCOS 盈亏门槛</text>
+
+  <g transform="translate(661, 88)">
+    <rect width="264" height="68" rx="4" fill="#EDF9F4" stroke="#0D7A5F" stroke-width="1.3"/>
+    <rect width="5" height="68" rx="2" fill="#0D7A5F"/>
+    <text x="14" y="19" class="card-hd" fill="#0D7A5F">Layer 3 · 114 号文可靠容量“底薪”</text>
+    <text x="254" y="19" text-anchor="end" class="val" fill="#0D7A5F">522.5 万/年</text>
+    <text x="14" y="36" class="body">• 2h 基准占比 <tspan class="body-dk" fill="#0D7A5F">15.4%</tspan> · 稳态旱涝保收现金流</text>
+    <text x="14" y="52" class="body">• 高容补省 4h（甘肃）高达 <tspan class="body-dk" fill="#0D7A5F">2,090 万 (35.5%)</tspan></text>
+  </g>
+
+  <g transform="translate(661, 163)">
+    <rect width="264" height="68" rx="4" fill="#FFF7EB" stroke="#C26D00" stroke-width="1.3"/>
+    <rect width="5" height="68" rx="2" fill="#C26D00"/>
+    <text x="14" y="19" class="card-hd" fill="#C26D00">Layer 2 · 411 号文调频 / 爬坡增值</text>
+    <text x="254" y="19" text-anchor="end" class="val" fill="#C26D00">1,140.5 万/年</text>
+    <text x="14" y="36" class="body">• 计费：C<tspan baseline-shift="sub" class="sub">AGC</tspan> = D · K<tspan baseline-shift="sub" class="sub">p</tspan> · Y<tspan baseline-shift="sub" class="sub">AGC</tspan>（占比 <tspan class="body-dk" fill="#C26D00">33.5%</tspan>）</text>
+    <text x="14" y="52" class="body">• 获容量电费主体原则上须参与辅助服务申报</text>
+  </g>
+
+  <g transform="translate(661, 238)">
+    <rect width="264" height="68" rx="4" fill="#EDF4FF" stroke="#0F52BA" stroke-width="1.3"/>
+    <rect width="5" height="68" rx="2" fill="#0F52BA"/>
+    <text x="14" y="19" class="card-hd" fill="#0F52BA">Layer 1 · 现货峰谷价差能量套利</text>
+    <text x="254" y="19" text-anchor="end" class="val" fill="#0F52BA">1,739.2 万/年</text>
+    <text x="14" y="36" class="body">• 360 元价差基石收益（占比 <tspan class="body-dk" fill="#0F52BA">51.1%</tspan>）</text>
+    <text x="14" y="52" class="body">• 三层合计年收 <tspan class="body-dk">3,402.2 万</tspan> · 净现金流 3,002.2 万</text>
+  </g>
+
+  <!-- Threshold Breakthrough Gauge Panel (ZERO crossing between dashed 360 line and labels!) -->
+  <g transform="translate(661, 318)">
+    <rect width="264" height="180" rx="4" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2"/>
+    <text x="12" y="20" class="card-hd" fill="#0F294A">盈亏平衡价差 ΔP<tspan baseline-shift="sub" class="sub">BE</tspan> 击穿与 IRR 跃迁</text>
+    <text x="12" y="34" class="body" style="font-size:8px;">标尺单位：元/MWh（B1 2h 基准 · 现实价差 360 元）</text>
+
+    <!-- Dashed 360 Reference Line drawn BEHIND bars & haloed labels -->
+    <line x1="154.4" y1="45" x2="154.4" y2="127" stroke="#0F294A" stroke-width="1.3" stroke-dasharray="3.5,2"/>
+    <text x="154.4" y="139" text-anchor="middle" class="pill" fill="#0F294A">现实价差 360 元</text>
+
+    <!-- Pure Arbitrage Bar: 500.95 (w=195.4) -->
+    <text x="14" y="56" class="body-dk halo" fill="#D9480F">仅纯能量套利（LCOS 620.95 元）</text>
+    <rect x="14" y="61" width="195.4" height="18" rx="2" fill="#D9480F"/>
+    <text x="108" y="73.5" text-anchor="middle" class="pill" fill="#FFFFFF">ΔP<tspan baseline-shift="sub" class="sub">BE</tspan> = 500.95 元</text>
+    <text x="214" y="73.5" class="val" fill="#D9480F" style="font-size:8.6px;">0.06%</text>
+
+    <!-- Stacked Bar: 175.41 (w=68.4) — put 175.41 inside bar and IRR cleanly RIGHT of 360 dashed line! -->
+    <text x="14" y="96" class="body-dk halo" fill="#0D7A5F">三层复合叠加（调频 + 114 容量）</text>
+    <rect x="14" y="101" width="68.4" height="18" rx="2" fill="#0D7A5F"/>
+    <text x="48.2" y="113.5" text-anchor="middle" class="pill" fill="#FFFFFF">175.41 元</text>
+    <text x="162" y="113.5" class="val halo" fill="#0D7A5F" style="font-size:8.8px;">→ IRR 12.42%</text>
+
+    <!-- Summary Banner -->
+    <rect x="12" y="147" width="240" height="24" rx="3" fill="#EDF9F4" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="132" y="162.5" text-anchor="middle" class="body-dk" fill="#0D7A5F">门槛骤降 −325.54 元 · 静态回收期 6.66 年</text>
+  </g>
+
+  <!-- ==================== BOTTOM FORMULA & POLICY CLOSED-LOOP STRIP ==================== -->
+  <rect x="24" y="524" width="912" height="58" rx="5" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1.15"/>
+  <rect x="24" y="524" width="5" height="58" rx="2" fill="#0F294A"/>
+  <text x="40" y="544" class="body-dk" fill="#0F294A" style="font-size:9.3px;">闭环数学恒等式：<tspan fill="#0F52BA">ΔP<tspan baseline-shift="sub" class="sub">BE</tspan><tspan baseline-shift="super" class="sub">stacked</tspan> = P<tspan baseline-shift="sub" class="sub">chg</tspan>·(1/RTE − 1) + max(0, c<tspan baseline-shift="sub" class="sub">cap+om</tspan> − (R<tspan baseline-shift="sub" class="sub">AGC</tspan> + R<tspan baseline-shift="sub" class="sub">cap</tspan>) / Q<tspan baseline-shift="sub" class="sub">dis</tspan>)</tspan></text>
+  <text x="40" y="566" class="body" style="font-size:8.7px;">商业演化推论：136 号文取消强制配储 + 114 号文按顶峰时长（H<tspan baseline-shift="sub" class="sub">dis</tspan> / H<tspan baseline-shift="sub" class="sub">peak</tspan>）折算容量电价，使 4h 长时储能在高容补省仅凭容量底薪即覆盖 35.5% 收益、驱动行业迈向高质量独立运营。</text>
+</svg>
+</body>
+</html>

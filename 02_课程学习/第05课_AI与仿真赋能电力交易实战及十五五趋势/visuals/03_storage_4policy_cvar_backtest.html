@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>100 MW/200 MWh 独立储能 7 日 4 策略回测与 CVaR 风险控制（Dataset #5C）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px; height: 600px; overflow: hidden; background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; width: 960px; height: 600px; background: #FFFFFF; }
+  .t-title { font-size: 16px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .t-meta { font-size: 9.4px; font-weight: 500; fill: #575B5F; }
+  .t-panel { font-size: 11.8px; font-weight: 700; fill: #111111; }
+  .t-sub { font-size: 9px; font-weight: 400; fill: #575B5F; }
+  .t-axis { font-size: 8.6px; font-weight: 400; fill: #575B5F; }
+  .t-colhd { font-size: 8.9px; font-weight: 700; fill: #1F2328; }
+  .t-body { font-size: 8.8px; font-weight: 400; fill: #4E5256; }
+  .t-body-b { font-size: 9px; font-weight: 700; fill: #111111; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="29" class="t-title">100 MW / 200 MWh 独立储能 7 日（168h）4 策略回测与 CVaR 风控（#5C）</text>
+  <text x="936" y="28" text-anchor="end" class="t-meta">RTE 86.49% · c<tspan baseline-shift="sub" font-size="72%">deg</tspan> 80 元/MWh · 每日末 SoC=100 MWh 中性 · α=0.80, β=0.45</text>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- Upper vertical divider & horizontal tier divider -->
+  <line x1="474" y1="52" x2="474" y2="332" stroke="#E4E8EC" stroke-width="1"/>
+  <line x1="24" y1="336" x2="936" y2="336" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ================= PANEL A (TOP LEFT): 7d Total & Worst-Day Risk ================= -->
+  <text x="24" y="64" class="t-panel">A. 7 日累计净收益与最差单日尾部回撤对比</text>
+  <text x="122" y="84" class="t-colhd">7 日累计净收益（元）与捕获效率</text>
+  <text x="454" y="84" text-anchor="end" class="t-colhd">最差单日盈亏（元）</text>
+
+  <line x1="122.0" y1="100.0" x2="122.0" y2="268.0" stroke="#111111" stroke-width="1"/><text x="122.0" y="281.0" text-anchor="middle" class="t-axis">0万</text><line x1="198.9" y1="100.0" x2="198.9" y2="268.0" stroke="#ECEFF2" stroke-width="1"/><text x="198.9" y="281.0" text-anchor="middle" class="t-axis">20万</text><line x1="275.8" y1="100.0" x2="275.8" y2="268.0" stroke="#ECEFF2" stroke-width="1"/><text x="275.8" y="281.0" text-anchor="middle" class="t-axis">40万</text><line x1="314.3" y1="100.0" x2="314.3" y2="268.0" stroke="#ECEFF2" stroke-width="1"/><text x="314.3" y="281.0" text-anchor="middle" class="t-axis">50万</text><line x1="368.0" y1="100.0" x2="368.0" y2="268.0" stroke="#ECEFF2" stroke-width="1"/><text x="368.0" y="281.0" text-anchor="middle" class="t-axis">−4万</text><line x1="411.0" y1="100.0" x2="411.0" y2="268.0" stroke="#ECEFF2" stroke-width="1"/><text x="411.0" y="281.0" text-anchor="middle" class="t-axis">−2万</text><line x1="454.0" y1="100.0" x2="454.0" y2="268.0" stroke="#111111" stroke-width="1"/><text x="454.0" y="281.0" text-anchor="middle" class="t-axis">0</text><text x="26" y="117.0" font-size="9.5" font-weight="600" fill="#1F2328">1. 固定定时 TOU</text><text x="26" y="129.0" font-size="8.2" fill="#575B5F">0.93 循环/天</text><rect x="122.0" y="109.0" width="88.3" height="16" fill="#8C959F" rx="1.5"/><text x="214.3" y="120.5" font-size="8.9" font-weight="700" fill="#1F2328">229,531.5 (46.5%)</text><rect x="376.6" y="109.0" width="77.4" height="16" fill="#D9480F" rx="1.2"/><text x="380.6" y="120.5" font-size="8.4" font-weight="700" fill="#FFFFFF">−36,012</text><text x="26" y="159.0" font-size="9.5" font-weight="600" fill="#1F2328">2. 确定性 MPC</text><text x="26" y="171.0" font-size="8.2" fill="#575B5F">1.33 循环/天</text><rect x="122.0" y="151.0" width="163.0" height="16" fill="#C26D00" rx="1.5"/><text x="280.0" y="162.5" text-anchor="end" font-size="9" font-weight="700" fill="#FFFFFF">423,714.7 (85.8%)</text><rect x="419.2" y="151.0" width="34.8" height="16" fill="#D9480F" rx="1.2"/><text x="415.2" y="162.5" text-anchor="end" font-size="8.6" font-weight="700" fill="#D9480F">−16,193</text><rect x="20" y="184.0" width="442" height="36" rx="3" fill="#F0F6FF" stroke="#0F52BA" stroke-width="1.1"/><text x="26" y="201.0" font-size="9.5" font-weight="700" fill="#0F52BA">3. 随机规划 + CVaR</text><text x="26" y="213.0" font-size="8.2" fill="#575B5F">1.25 循环/天</text><rect x="122.0" y="193.0" width="177.7" height="16" fill="#0F52BA" rx="1.5"/><text x="294.7" y="204.5" text-anchor="end" font-size="9" font-weight="700" fill="#FFFFFF">462,108.8 (93.5%)</text><rect x="452.4" y="193.0" width="2.5" height="16" fill="#0D7A5F" rx="1.2"/><text x="448.4" y="204.5" text-anchor="end" font-size="8.9" font-weight="700" fill="#0D7A5F">−758.9 (−95.3%!)</text><text x="26" y="243.0" font-size="9.5" font-weight="600" fill="#1F2328">4. 完美先知 Oracle</text><text x="26" y="255.0" font-size="8.2" fill="#575B5F">1.17 循环/天</text><rect x="122.0" y="235.0" width="190.0" height="16" fill="#E3F5EE" stroke="#0D7A5F" stroke-width="1.3" stroke-dasharray="3,2" rx="1.5"/><text x="307.0" y="246.5" text-anchor="end" font-size="9" font-weight="700" fill="#0D7A5F">494,082.3 (100%)</text><text x="450.0" y="246.5" text-anchor="end" font-size="8.6" font-weight="600" fill="#0D7A5F">0.0 (D4 休眠)</text>
+
+  <!-- Summary note under Panel A -->
+  <rect x="22" y="294" width="440" height="32" rx="3" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="32" y="308" font-size="8.9" font-weight="700" fill="#0F294A">最差 2 日均值 CVaR：<tspan fill="#575B5F" font-weight="500">TOU −23,465 / MPC −11,083 → </tspan><tspan fill="#0F52BA">随机+CVaR +283.5 元</tspan></text>
+  <text x="32" y="321" font-size="8.5" fill="#4E5256">随机规划 + CVaR 较定时 TOU 增收 +101.3%，较 MPC 增收 +9.1% 且减少 6% 循环损耗</text>
+
+  <!-- ================= PANEL B (TOP RIGHT): 7-Day Daily Breakdown ================= -->
+  <text x="490" y="64" class="t-panel">B. 7 天逐日真实结算净收益分解（D1–D7）</text>
+  <!-- Inline legend -->
+  <g transform="translate(490, 81)">
+    <rect x="0" y="-7" width="9" height="7" fill="#9AA2AC" rx="1"/>
+    <text x="12" y="0" class="t-axis">TOU</text>
+    <rect x="44" y="-7" width="9" height="7" fill="#C26D00" rx="1"/>
+    <text x="56" y="0" class="t-axis">确定性 MPC</text>
+    <rect x="118" y="-7" width="9" height="7" fill="#0F52BA" rx="1"/>
+    <text x="130" y="0" class="t-axis" style="fill:#0F52BA;font-weight:700">随机+CVaR</text>
+    <polygon points="196,-3.5 200,-7.5 204,-3.5 200,0.5" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.4"/>
+    <text x="208" y="0" class="t-axis" style="fill:#0D7A5F;font-weight:600">完美先知上界</text>
+    <text x="442" y="0" text-anchor="end" font-size="8.4" font-weight="600" fill="#575B5F">D6/D7 保费仅 0.8%–1.0%</text>
+  </g>
+
+  <line x1="520.0" y1="282.5" x2="932.0" y2="282.5" stroke="#ECEFF2" stroke-width="1"/><text x="514.0" y="285.7" text-anchor="end" class="t-axis">−4万</text><line x1="520.0" y1="244.1" x2="932.0" y2="244.1" stroke="#111111" stroke-width="1"/><text x="514.0" y="247.3" text-anchor="end" class="t-axis">0</text><line x1="520.0" y1="205.6" x2="932.0" y2="205.6" stroke="#ECEFF2" stroke-width="1"/><text x="514.0" y="208.8" text-anchor="end" class="t-axis">4万</text><line x1="520.0" y1="167.2" x2="932.0" y2="167.2" stroke="#ECEFF2" stroke-width="1"/><text x="514.0" y="170.4" text-anchor="end" class="t-axis">8万</text><line x1="520.0" y1="128.8" x2="932.0" y2="128.8" stroke="#ECEFF2" stroke-width="1"/><text x="514.0" y="132.0" text-anchor="end" class="t-axis">12万</text><rect x="530.2" y="196.1" width="11.5" height="47.9" fill="#9AA2AC" rx="1"/><rect x="543.7" y="172.0" width="11.5" height="72.1" fill="#C26D00" rx="1"/><rect x="557.2" y="172.0" width="11.5" height="72.1" fill="#0F52BA" rx="1"/><polygon points="549.4,167.4 553.6,171.6 549.4,175.8 545.2,171.6" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="549.4" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">D1</text><text x="549.4" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">鸭子曲线</text><rect x="589.0" y="168.5" width="11.5" height="75.6" fill="#9AA2AC" rx="1"/><rect x="602.5" y="138.2" width="11.5" height="105.8" fill="#C26D00" rx="1"/><rect x="616.0" y="138.2" width="11.5" height="105.8" fill="#0F52BA" rx="1"/><polygon points="608.3,133.9 612.5,138.1 608.3,142.3 604.1,138.1" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="608.3" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">D2</text><text x="608.3" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">午间负价</text><rect x="640.1" y="100.0" width="54.1" height="194.0" fill="#F6F9FE" rx="2"/><rect x="647.9" y="237.9" width="11.5" height="6.2" fill="#9AA2AC" rx="1"/><rect x="661.4" y="199.8" width="11.5" height="44.2" fill="#C26D00" rx="1"/><rect x="674.9" y="183.1" width="11.5" height="61.0" fill="#0F52BA" rx="1"/><polygon points="667.1,160.9 671.3,165.1 667.1,169.3 662.9,165.1" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="682.1" y="177.1" text-anchor="middle" font-size="8.1" font-weight="700" fill="#0F52BA" class="halo">+17.4k</text><text x="667.1" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">D3</text><text x="667.1" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">陷阱#1厚云</text><rect x="706.8" y="244.1" width="11.5" height="10.5" fill="#9AA2AC" rx="1"/><rect x="720.2" y="244.1" width="11.5" height="5.7" fill="#C26D00" rx="1"/><rect x="733.8" y="244.1" width="11.5" height="1.5" fill="#0F52BA" rx="1"/><polygon points="726.0,239.9 730.2,244.1 726.0,248.3 721.8,244.1" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="726.0" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">D4</text><text x="726.0" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">阴雨平盘</text><rect x="757.8" y="100.0" width="54.1" height="194.0" fill="#FFF3ED" stroke="#D9480F" stroke-width="0.9" stroke-dasharray="3,2" rx="2"/><rect x="765.6" y="244.1" width="11.5" height="34.6" fill="#9AA2AC" rx="1"/><rect x="779.1" y="244.1" width="11.5" height="15.6" fill="#C26D00" rx="1"/><rect x="792.6" y="242.8" width="11.5" height="1.5" fill="#0F52BA" rx="1"/><polygon points="784.9,228.8 789.1,233.0 784.9,237.2 780.7,233.0" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="784.9" y="113.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#D9480F">决胜局</text><text x="798.9" y="236.8" text-anchor="middle" font-size="8.1" font-weight="700" fill="#0F52BA" class="halo">+1.3k</text><text x="789.9" y="270.6" text-anchor="middle" font-size="7.9" font-weight="700" fill="#C26D00" class="halo">−16.2k</text><text x="774.9" y="288.6" text-anchor="middle" font-size="7.9" font-weight="600" fill="#575B5F" class="halo">−36.0k</text><text x="784.9" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#D9480F">D5</text><text x="784.9" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">陷阱#2大风</text><rect x="824.5" y="188.2" width="11.5" height="55.9" fill="#9AA2AC" rx="1"/><rect x="838.0" y="172.2" width="11.5" height="71.8" fill="#C26D00" rx="1"/><rect x="851.5" y="172.9" width="11.5" height="71.1" fill="#0F52BA" rx="1"/><polygon points="843.7,168.0 847.9,172.2 843.7,176.4 839.5,172.2" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="843.7" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">D6</text><text x="843.7" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">周末深负</text><rect x="883.3" y="164.1" width="11.5" height="79.9" fill="#9AA2AC" rx="1"/><rect x="896.8" y="109.8" width="11.5" height="134.2" fill="#C26D00" rx="1"/><rect x="910.3" y="110.9" width="11.5" height="133.2" fill="#0F52BA" rx="1"/><polygon points="902.6,105.6 906.8,109.8 902.6,114.0 898.4,109.8" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/><text x="902.6" y="307.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111111">D7</text><text x="902.6" y="318.0" text-anchor="middle" font-size="7.8" fill="#575B5F">1160尖峰</text>
+
+  <!-- ================= LOWER TIER: Left = Day 5 Trap Anatomy + Breakeven; Right = Pareto Frontier ================= -->
+  <line x1="600" y1="346" x2="600" y2="584" stroke="#E4E8EC" stroke-width="1"/>
+
+  <!-- PANEL C (LOWER LEFT): Day 5 Trap Decision Anatomy (100% Verbatim Facts) -->
+  <text x="24" y="358" class="t-panel">C. 决胜局 D5「晚峰大风突袭」策略行为剖面与套利门限</text>
+  <text x="24" y="373" class="t-sub">预测晚峰 980 元 vs 寒潮大风突袭实际崩至 130 元：对比确定性 MPC 盲目锁仓与 CVaR 避雷机制</text>
+
+  <!-- 3-Phase Timeline Cards for Day 5 -->
+  <!-- Phase 1: 03:00 Morning Valley -->
+  <rect x="24" y="384" width="174" height="122" rx="4" fill="#FFF9F0" stroke="#EBD2AE" stroke-width="1.2"/>
+  <rect x="24" y="384" width="174" height="22" rx="3" fill="#0F294A"/>
+  <text x="111" y="398.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">① 凌晨 03:00 · 建仓抉择</text>
+  <text x="33" y="421" class="t-body-b">D-1 点预测赌晚峰 980 元</text>
+  <text x="33" y="437" font-size="8.7" font-weight="700" fill="#C26D00">• MPC：305 元满充 +86 MWh</text>
+  <text x="33" y="451" class="t-body">  死赌单点预测，推高至满仓</text>
+  <text x="33" y="469" font-size="8.7" font-weight="700" fill="#0F52BA">• CVaR：识别集合风灾尾部</text>
+  <text x="33" y="483" class="t-body">  拒绝高价重仓，保留弹性空间</text>
+  <text x="33" y="498" font-size="8.2" font-weight="600" fill="#575B5F">初始 SoC = 100.0 MWh (50%)</text>
+
+  <!-- Connector 1->2 -->
+  <line x1="198" y1="445" x2="216" y2="445" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+  <!-- Phase 2: Evening Wind Surge Crash -->
+  <rect x="218" y="384" width="174" height="122" rx="4" fill="#FFF4EE" stroke="#F0B8A0" stroke-width="1.2"/>
+  <rect x="218" y="384" width="174" height="22" rx="3" fill="#D9480F"/>
+  <text x="305" y="398.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">② 晚峰突袭 · 980 → 130 崩盘</text>
+  <text x="227" y="421" class="t-body-b" fill="#D9480F">寒潮大风突袭，真实电价腰斩再腰斩</text>
+  <text x="227" y="437" font-size="8.7" font-weight="700" fill="#C26D00">• MPC 惨遭高位套牢：</text>
+  <text x="227" y="451" class="t-body">  305 元买入成本 + 80 元折旧，</text>
+  <text x="227" y="464" class="t-body">  被迫 130 元低价清仓归位</text>
+  <text x="227" y="481" font-size="8.7" font-weight="700" fill="#0F52BA">• CVaR 反手顺势抄底：</text>
+  <text x="227" y="495" class="t-body">  趁晚间 130 元低价补仓套利</text>
+
+  <!-- Connector 2->3 -->
+  <line x1="392" y1="445" x2="410" y2="445" stroke="#0F52BA" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+  <!-- Phase 3: Daily Settlement Verdict -->
+  <rect x="412" y="384" width="174" height="122" rx="4" fill="#F0F6FF" stroke="#0F52BA" stroke-width="1.4"/>
+  <rect x="412" y="384" width="174" height="22" rx="3" fill="#0F52BA"/>
+  <text x="499" y="398.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">③ 24:00 日末结算（SoC=100）</text>
+  <text x="421" y="423" font-size="8.8" font-weight="600" fill="#575B5F">定时 TOU：<tspan fill="#D9480F" font-weight="700">−36,011.7 元</tspan></text>
+  <text x="421" y="440" font-size="8.8" font-weight="600" fill="#575B5F">确定性 MPC：<tspan fill="#C26D00" font-weight="700">−16,192.6 元</tspan></text>
+  <text x="421" y="459" font-size="9.4" font-weight="700" fill="#0F52BA">随机+CVaR：+1,325.9 元</text>
+  <text x="421" y="476" font-size="8.5" font-weight="600" fill="#0D7A5F">完美先知上界：+11,509.2 元</text>
+  <rect x="420" y="483" width="158" height="17" rx="2.5" fill="#0F52BA"/>
+  <text x="499" y="494.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">单日相对 MPC 避雷 +17,518.5 元</text>
+
+  <!-- Bottom Breakeven Formula Strip under Panel C -->
+  <rect x="24" y="518" width="562" height="64" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1"/>
+  <rect x="24" y="518" width="4" height="64" rx="2" fill="#0D7A5F"/>
+  <text x="36" y="535" font-size="9.5" font-weight="700" fill="#0F294A">套利经济盈亏平衡门限：<tspan fill="#0D7A5F">P<tspan baseline-shift="sub" font-size="72%">dis</tspan> − P<tspan baseline-shift="sub" font-size="72%">ch</tspan> / RTE &gt; c<tspan baseline-shift="sub" font-size="72%">deg</tspan></tspan><tspan fill="#575B5F" font-weight="500">（基准：RTE = 86.49%, c<tspan baseline-shift="sub" font-size="72%">deg</tspan> = 80 元/MWh）</tspan></text>
+  <text x="36" y="553" font-size="8.9" fill="#1F2328">• 例：充电价 280 元/MWh 时，放电价须 <tspan font-weight="700" fill="#D9480F">&gt; 280 / 0.8649 + 80 = 403.7 元/MWh</tspan> 才产生正净现金流。</text>
+  <text x="36" y="570" font-size="8.8" fill="#4E5256">• 解释 D4 阴雨平盘日：TOU 机械充放倒贴电损与寿命亏 −10,918 元，而 CVaR 自动近乎零损耗休眠（仅 −759 元）。</text>
+
+  <!-- PANEL D (LOWER RIGHT): Risk-Return Pareto Frontier -->
+  <text x="616" y="358" class="t-panel">D. 收益—尾部风险帕累托前沿</text>
+  <text x="616" y="373" class="t-sub">越靠右上角越优：CVaR 同时推高 7 日收益并削平尾部回撤</text>
+
+  <line x1="656.0" y1="540.0" x2="922.0" y2="540.0" stroke="#111111" stroke-width="1"/><text x="650.0" y="543.2" text-anchor="end" class="t-axis">20万</text><line x1="656.0" y1="495.6" x2="922.0" y2="495.6" stroke="#ECEFF2" stroke-width="1"/><text x="650.0" y="498.8" text-anchor="end" class="t-axis">30万</text><line x1="656.0" y1="451.2" x2="922.0" y2="451.2" stroke="#ECEFF2" stroke-width="1"/><text x="650.0" y="454.4" text-anchor="end" class="t-axis">40万</text><line x1="656.0" y1="406.9" x2="922.0" y2="406.9" stroke="#ECEFF2" stroke-width="1"/><text x="650.0" y="410.1" text-anchor="end" class="t-axis">50万</text><line x1="656.0" y1="398.0" x2="656.0" y2="540.0" stroke="#ECEFF2" stroke-width="1"/><text x="656.0" y="553.0" text-anchor="middle" class="t-axis">−4万</text><line x1="719.3" y1="398.0" x2="719.3" y2="540.0" stroke="#ECEFF2" stroke-width="1"/><text x="719.3" y="553.0" text-anchor="middle" class="t-axis">−3万</text><line x1="782.7" y1="398.0" x2="782.7" y2="540.0" stroke="#ECEFF2" stroke-width="1"/><text x="782.7" y="553.0" text-anchor="middle" class="t-axis">−2万</text><line x1="846.0" y1="398.0" x2="846.0" y2="540.0" stroke="#ECEFF2" stroke-width="1"/><text x="846.0" y="553.0" text-anchor="middle" class="t-axis">−1万</text><line x1="909.3" y1="398.0" x2="909.3" y2="540.0" stroke="#8C959F" stroke-width="1"/><text x="909.3" y="553.0" text-anchor="middle" class="t-axis">0</text><polyline points="681.3,526.9 806.8,440.7 904.5,423.7" fill="none" stroke="#0F52BA" stroke-width="1.8" stroke-dasharray="4,2"/><circle cx="681.3" cy="526.9" r="4.2" fill="#8C959F" stroke="#FFFFFF" stroke-width="1.4"/><text x="691.3" y="530.9" text-anchor="start" font-size="8.6" font-weight="600" fill="#8C959F" class="halo">TOU 22.95万</text><circle cx="806.8" cy="440.7" r="4.2" fill="#C26D00" stroke="#FFFFFF" stroke-width="1.4"/><text x="798.8" y="453.7" text-anchor="end" font-size="8.6" font-weight="600" fill="#C26D00" class="halo">MPC 42.37万 (−1.62万)</text><circle cx="904.5" cy="423.7" r="5.5" fill="#0F52BA" stroke="#FFFFFF" stroke-width="1.4"/><text x="894.5" y="421.7" text-anchor="end" font-size="8.6" font-weight="700" fill="#0F52BA" class="halo">随机+CVaR 46.21万 (−759元)</text><circle cx="909.3" cy="409.5" r="4.2" fill="#0D7A5F" stroke="#FFFFFF" stroke-width="1.4"/><text x="899.3" y="403.5" text-anchor="end" font-size="8.6" font-weight="600" fill="#0D7A5F" class="halo">Oracle 49.41万 (上界)</text>
+
+  <text x="650.0" y="393.0" text-anchor="end" class="t-axis" style="font-weight:600;fill:#111111">7日净利</text>
+  <text x="789.0" y="569.0" text-anchor="middle" class="t-axis" style="font-weight:600;fill:#111111">最差单日盈亏（元 · 越右风险越小）</text>
+
+  <!-- Optimal region arrow indicator -->
+  <rect x="836" y="454" width="82" height="32" rx="3" fill="#EFF8F5" stroke="#0D7A5F" stroke-width="0.9"/>
+  <text x="877" y="467" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0D7A5F">右上帕累托最优</text>
+  <text x="877" y="479" text-anchor="middle" font-size="8.0" fill="#0D7A5F">高收益 + 低回撤</text>
+</svg>
+</body>
+</html>

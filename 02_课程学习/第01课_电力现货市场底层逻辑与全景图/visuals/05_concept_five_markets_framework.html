@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中国电力市场“五大拼图”时间尺度与功能分工结构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 560px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 560px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16.5px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.6px; font-weight: 500; fill: #575B5F; }
+  .axis-hd { font-size: 10px; font-weight: 700; fill: #0F294A; }
+  .axis-sub { font-size: 8.8px; font-weight: 500; fill: #575B5F; }
+  .card-hd { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .lbl { font-size: 8.8px; font-weight: 700; fill: #575B5F; }
+  .val { font-size: 9.5px; font-weight: 700; fill: #111111; }
+  .body { font-size: 9px; font-weight: 400; fill: #4A4E52; }
+  .couple { font-size: 9px; font-weight: 600; fill: #111111; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-blue-s" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-green-s" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+    <marker id="arr-red-s" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M7,1 L0,4 L7,7 Z" fill="#D9480F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">中国电力市场“五大拼图”时间尺度与功能分工结构图</text>
+  <text x="936" y="29" text-anchor="end" class="legend">从长期装机投资到秒级频率控制，以现货价格为中枢协同闭环</text>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== TOP HORIZONTAL TIME-HORIZON SPECTRUM (y: 52..126) ==================== -->
+  <rect x="24" y="52" width="912" height="74" rx="5" fill="#F4F7FB" stroke="#C7D6EE" stroke-width="1.1"/>
+  <!-- Clock icon -->
+  <g transform="translate(36, 61)" stroke="#0F294A" stroke-width="1.4" fill="none">
+    <circle cx="8" cy="8" r="7"/>
+    <polyline points="8,4 8,8 11,10" stroke-linecap="round"/>
+  </g>
+  <text x="58" y="73" class="axis-hd">时间尺度光谱（交易周期由长至短 → 物理交付由远及近）</text>
+
+  <!-- Main horizontal arrow bar -->
+  <line x1="40" y1="92" x2="914" y2="92" stroke="#0F294A" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+
+  <!-- 5 Time Scale Nodes aligned to the 5 cards below (centers: 110, 295, 480, 665, 850) -->
+  <!-- Tick 1 -->
+  <circle cx="110" cy="92" r="5" fill="#C26D00" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="110" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C26D00">多年 / 年度</text>
+
+  <!-- Tick 2 -->
+  <circle cx="295" cy="92" r="5" fill="#0F52BA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="295" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F52BA">年 / 季 / 月 / D-2</text>
+
+  <!-- Tick 3 -->
+  <circle cx="480" cy="92" r="5" fill="#0D7A5F" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="480" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7A5F">多年 PPA · 月 · 分时溯源</text>
+
+  <!-- Tick 4 (Focal) -->
+  <circle cx="665" cy="92" r="6" fill="#0F294A" stroke="#FFFFFF" stroke-width="1.8"/>
+  <text x="665" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F294A">D-1 日前 / 15·5min 实时</text>
+
+  <!-- Tick 5 -->
+  <circle cx="850" cy="92" r="5" fill="#D9480F" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="850" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D9480F">秒级 / 分钟级</text>
+
+  <!-- Drop connectors from timeline to cards (y: 126..142) -->
+  <g stroke="#B8C0C8" stroke-width="1.2" stroke-dasharray="3,2">
+    <line x1="110" y1="126" x2="110" y2="142"/>
+    <line x1="295" y1="126" x2="295" y2="142"/>
+    <line x1="480" y1="126" x2="480" y2="142"/>
+    <line x1="665" y1="126" x2="665" y2="142" stroke="#0F294A" stroke-dasharray="none" stroke-width="1.6"/>
+    <line x1="850" y1="126" x2="850" y2="142"/>
+  </g>
+
+  <!-- ==================== 5 MARKET PILLAR CARDS (y: 142..434, height 292) ==================== -->
+  <!-- Card width = 172, gaps = 13 -> x = 24, 209, 394, 579, 764 (rightmost = 936) -->
+
+  <!-- CARD 1: 容量补偿机制 -->
+  <g transform="translate(24, 142)">
+    <rect width="172" height="292" rx="5" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.3"/>
+    <path d="M5,0 H167 Q172,0 172,5 V42 H0 V5 Q0,0 5,0 Z" fill="#C26D00"/>
+    <!-- Shield icon -->
+    <g transform="translate(10, 11)" stroke="#FFFFFF" stroke-width="1.4" fill="none">
+      <path d="M8,1 L15,4 V9.5 C15,14 12,17 8,18.5 C4,17 1,14 1,9.5 V4 Z"/>
+      <line x1="8" y1="5" x2="8" y2="12"/>
+      <line x1="5" y1="8.5" x2="11" y2="8.5"/>
+    </g>
+    <text x="32" y="20" class="card-hd">① 容量机制</text>
+    <text x="32" y="34" font-size="8.6" fill="#FCECD4">1501 号文 / 114 号文</text>
+
+    <!-- What it prices -->
+    <rect x="10" y="52" width="152" height="44" rx="3" fill="#FFFFFF" stroke="#ECD7B8" stroke-width="1"/>
+    <text x="18" y="66" class="lbl" fill="#C26D00">核心定价对象</text>
+    <text x="18" y="83" font-size="11" font-weight="700" fill="#111111">装机充裕度（可靠容量）</text>
+
+    <text x="12" y="114" class="lbl">功能定位</text>
+    <text x="12" y="129" class="body">• 弥补纯电能量“缺钱问题”</text>
+    <text x="12" y="143" class="body">• 回收煤电/储能固定投资</text>
+    <text x="12" y="157" class="body">• 按申报顶峰出力硬考核</text>
+
+    <line x1="12" y1="170" x2="160" y2="170" stroke="#ECD7B8" stroke-width="1"/>
+    <text x="12" y="186" class="lbl" fill="#C26D00">2025–2026 量化基准</text>
+    <text x="12" y="202" class="val">煤电 ≥165 元/kW·年</text>
+    <text x="12" y="216" class="body">2026 回收比例提至 ≥50%</text>
+    <text x="12" y="232" class="val">独立储能首纳容量电价</text>
+    <text x="12" y="246" class="body">按连续放电时长/峰期折算</text>
+
+    <rect x="10" y="258" width="152" height="24" rx="3" fill="#FDEFD8"/>
+    <text x="86" y="273.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#C26D00">费用入“系统运行费”疏导</text>
+  </g>
+
+  <!-- CARD 2: 中长期市场 -->
+  <g transform="translate(209, 142)">
+    <rect width="172" height="292" rx="5" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.3"/>
+    <path d="M5,0 H167 Q172,0 172,5 V42 H0 V5 Q0,0 5,0 Z" fill="#0F52BA"/>
+    <!-- Contract icon -->
+    <g transform="translate(10, 11)" stroke="#FFFFFF" stroke-width="1.4" fill="none">
+      <rect x="1" y="1" width="13" height="17" rx="1.5"/>
+      <line x1="4" y1="6" x2="11" y2="6"/>
+      <line x1="4" y1="10" x2="11" y2="10"/>
+      <line x1="4" y1="14" x2="8.5" y2="14"/>
+    </g>
+    <text x="31" y="20" class="card-hd">② 中长期市场</text>
+    <text x="31" y="34" font-size="8.6" fill="#D5E3F8">20 号令 · 中长期基本规则</text>
+
+    <rect x="10" y="52" width="152" height="44" rx="3" fill="#FFFFFF" stroke="#C7D6EE" stroke-width="1"/>
+    <text x="18" y="66" class="lbl" fill="#0F52BA">核心定价对象</text>
+    <text x="18" y="83" font-size="11" font-weight="700" fill="#111111">价格稳定（金融避险）</text>
+
+    <text x="12" y="114" class="lbl">功能定位</text>
+    <text x="12" y="129" class="body">• 保供“压舱石”，锁基本盘</text>
+    <text x="12" y="143" class="body">• 纯金融差价合约（CfD）</text>
+    <text x="12" y="157" class="body">• 带曲线签约，不干扰物理</text>
+
+    <line x1="12" y1="170" x2="160" y2="170" stroke="#C7D6EE" stroke-width="1"/>
+    <text x="12" y="186" class="lbl" fill="#0F52BA">2025–2026 量化基准</text>
+    <text x="12" y="202" class="val">6.35 万亿 kWh（95.7%）</text>
+    <text x="12" y="216" class="body">跨省跨区 1.59 万亿 kWh</text>
+    <text x="12" y="232" class="val">全国 D-2 连续开市</text>
+    <text x="12" y="246" class="body">均价 230–478 元/MWh</text>
+
+    <rect x="10" y="258" width="152" height="24" rx="3" fill="#DCE8FA"/>
+    <text x="86" y="273.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F52BA">照付不议 · 对冲现货暴跌</text>
+  </g>
+
+  <!-- CARD 3: 绿电与绿证市场 -->
+  <g transform="translate(394, 142)">
+    <rect width="172" height="292" rx="5" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.3"/>
+    <path d="M5,0 H167 Q172,0 172,5 V42 H0 V5 Q0,0 5,0 Z" fill="#0D7A5F"/>
+    <!-- Leaf icon -->
+    <g transform="translate(10, 11)" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round">
+      <path d="M2,16 C2,7 8,2 16,2 C16,10 10,16 2,16 Z"/>
+      <path d="M2,16 L10,8"/>
+    </g>
+    <text x="32" y="20" class="card-hd">③ 绿电与绿证</text>
+    <text x="32" y="34" font-size="8.6" fill="#CBECE0">136 号文 · 650 号文</text>
+
+    <rect x="10" y="52" width="152" height="44" rx="3" fill="#FFFFFF" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="18" y="66" class="lbl" fill="#0D7A5F">核心定价对象</text>
+    <text x="18" y="83" font-size="11" font-weight="700" fill="#111111">绿色属性（环境溢价）</text>
+
+    <text x="12" y="114" class="lbl">功能定位</text>
+    <text x="12" y="129" class="body">• 度量低碳减排环境价值</text>
+    <text x="12" y="143" class="body">• 136 号文护航全面入市</text>
+    <text x="12" y="157" class="body">• 机制电量不重复领绿证</text>
+
+    <line x1="12" y1="170" x2="160" y2="170" stroke="#B9E0D2" stroke-width="1"/>
+    <text x="12" y="186" class="lbl" fill="#0D7A5F">2025–2026 量化基准</text>
+    <text x="12" y="202" class="val">绿电 3,285 亿 kWh</text>
+    <text x="12" y="216" class="body">同比 +40.6% · 84 绿电直连</text>
+    <text x="12" y="232" class="val">2025.6.1 存增量划断</text>
+    <text x="12" y="246" class="body">增量边际竞价 · 取消配储</text>
+
+    <rect x="10" y="258" width="152" height="24" rx="3" fill="#D5F1E6"/>
+    <text x="86" y="273.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7A5F">市场外差价结算多退少补</text>
+  </g>
+
+  <!-- CARD 4: 电力现货市场 (FOCAL CENTERPIECE) -->
+  <g transform="translate(579, 138)">
+    <rect width="172" height="300" rx="5" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.2"/>
+    <path d="M4,0 H168 Q172,0 172,4 V46 H0 V4 Q0,0 4,0 Z" fill="#0F294A"/>
+    <!-- Bolt icon -->
+    <g transform="translate(10, 12)" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linejoin="round">
+      <polygon points="9,1 2,11 8,11 7,19 15,9 9,9"/>
+    </g>
+    <text x="31" y="21" class="card-hd">④ 现货市场 ★</text>
+    <text x="31" y="36" font-size="8.6" fill="#C7D6EE">1217 号文 / 394 号文</text>
+
+    <rect x="10" y="56" width="152" height="44" rx="3" fill="#F4F7FB" stroke="#0F294A" stroke-width="1.2"/>
+    <text x="18" y="70" class="lbl" fill="#0F294A">核心定价对象（中枢）</text>
+    <text x="18" y="87" font-size="11" font-weight="700" fill="#0F294A">时空电能量（分时+节点）</text>
+
+    <text x="12" y="118" class="lbl">功能定位</text>
+    <text x="12" y="133" class="body">• 发现真实供需与阻塞价格</text>
+    <text x="12" y="147" class="body">• SCUC/SCED 全电量优化</text>
+    <text x="12" y="161" class="body">• 承担物理平衡与偏差定价</text>
+
+    <line x1="12" y1="174" x2="160" y2="174" stroke="#C7D6EE" stroke-width="1"/>
+    <text x="12" y="190" class="lbl" fill="#0F294A">2025–2026 量化基准</text>
+    <text x="12" y="206" class="val" fill="#0F52BA">29 省级电网连续结算</text>
+    <text x="12" y="220" class="body">正式运行 7→9 省 · 南方区域</text>
+    <text x="12" y="236" class="val">5 省升级 5min 出清</text>
+    <text x="12" y="250" class="body">2025 均价 229–346 元/MWh</text>
+
+    <rect x="10" y="264" width="152" height="24" rx="3" fill="#0F294A"/>
+    <text x="86" y="279.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">全市场价格基准与锚点</text>
+  </g>
+
+  <!-- CARD 5: 辅助服务市场 -->
+  <g transform="translate(764, 142)">
+    <rect width="172" height="292" rx="5" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.3"/>
+    <path d="M5,0 H167 Q172,0 172,5 V42 H0 V5 Q0,0 5,0 Z" fill="#D9480F"/>
+    <!-- Wave icon -->
+    <g transform="translate(10, 12)" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="0,9 4,9 6,2 10,16 13,6 15,9 18,9"/>
+    </g>
+    <text x="33" y="20" class="card-hd">⑤ 辅助服务</text>
+    <text x="33" y="34" font-size="8.6" fill="#FADAD0">411 号文 / 196 号文</text>
+
+    <rect x="10" y="52" width="152" height="44" rx="3" fill="#FFFFFF" stroke="#F0C6B4" stroke-width="1"/>
+    <text x="18" y="66" class="lbl" fill="#D9480F">核心定价对象</text>
+    <text x="18" y="83" font-size="11" font-weight="700" fill="#111111">安全灵活性（频/备/爬坡）</text>
+
+    <text x="12" y="114" class="lbl">功能定位</text>
+    <text x="12" y="129" class="body">• 守住 50Hz 频率与电压安全</text>
+    <text x="12" y="143" class="body">• 变现储能/火电快速调节值</text>
+    <text x="12" y="157" class="body">• 调峰融入现货不再重复设</text>
+
+    <line x1="12" y1="170" x2="160" y2="170" stroke="#F0C6B4" stroke-width="1"/>
+    <text x="12" y="186" class="lbl" fill="#D9480F">2025–2026 量化基准</text>
+    <text x="12" y="202" class="val">30 个地区方案获批</text>
+    <text x="12" y="216" class="body">浙江调频与现货联合 1.02亿MW</text>
+    <text x="12" y="232" class="val">山东双向爬坡 6,030 MW</text>
+    <text x="12" y="246" class="body">探索惯量与黑启动市场</text>
+
+    <rect x="10" y="258" width="152" height="24" rx="3" fill="#FBE3D8"/>
+    <text x="86" y="273.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#D9480F">谁提供谁获利 · 谁受益谁承担</text>
+  </g>
+
+  <!-- ==================== BOTTOM COUPLING BUS (y: 446..544) ==================== -->
+  <!-- Coupling 1: 中长期 <-> 现货 (y=464) -->
+  <path d="M 295 434 L 295 466 L 638 466 L 638 440" fill="none" stroke="#0F52BA" stroke-width="1.5" marker-start="url(#arr-blue-s)" marker-end="url(#arr-blue)"/>
+  <!-- Label cleanly positioned between x=295 and x=474 so it NEVER crosses x=480 green vertical line -->
+  <rect x="303" y="451" width="166" height="13" rx="2" fill="#FFFFFF"/>
+  <text x="386" y="460.5" text-anchor="middle" class="couple" fill="#0F52BA">差价锚定：以现货价结转 CfD</text>
+
+  <!-- Coupling 2: 绿电/136号文 <-> 现货 (y=494) -->
+  <path d="M 480 434 L 480 494 L 665 494 L 665 440" fill="none" stroke="#0D7A5F" stroke-width="1.5" marker-start="url(#arr-green-s)" marker-end="url(#arr-green)"/>
+  <rect x="488" y="479" width="168" height="13" rx="2" fill="#FFFFFF"/>
+  <text x="572" y="488.5" text-anchor="middle" class="couple" fill="#0D7A5F">136 号文：对标实时均价多退少补</text>
+
+  <!-- Coupling 3: 现货 <-> 辅助服务 (y=466) -->
+  <path d="M 692 440 L 692 466 L 850 466 L 850 436" fill="none" stroke="#D9480F" stroke-width="1.5" marker-start="url(#arr-red-s)" marker-end="url(#arr-red)"/>
+  <text x="771" y="462" text-anchor="middle" class="couple halo" fill="#D9480F">调频/爬坡联合出清</text>
+
+  <!-- Coupling 4: 容量 + 绿电差价 + 辅助 -> 统一疏导底条 (y=512..544) -->
+  <line x1="110" y1="434" x2="110" y2="514" stroke="#C26D00" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <line x1="850" y1="466" x2="850" y2="514" stroke="#D9480F" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
+  <rect x="24" y="516" width="912" height="30" rx="4" fill="#F7F8FA" stroke="#D8DCE0" stroke-width="1.1"/>
+  <text x="480" y="534.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#111111">终端协同疏导闭环：<tspan fill="#C26D00">容量电费</tspan> + <tspan fill="#D9480F">辅助服务费</tspan> + <tspan fill="#0D7A5F">136 号文机制差价</tspan> 统一归集至“系统运行费用”，随工商业电价账单透明疏导</text>
+</svg>
+</body>
+</html>

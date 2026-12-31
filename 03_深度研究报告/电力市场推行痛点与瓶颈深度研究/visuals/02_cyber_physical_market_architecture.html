@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>电力市场赛博-物理闭环系统架构</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 750px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 1200px;
+    height: 750px;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .title { font-size: 21px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .zone-title { font-size: 13.5px; font-weight: 700; fill: #111111; }
+  .zone-title-blue { font-size: 13.5px; font-weight: 700; fill: #0F5CA8; }
+  .zone-sub { font-size: 10.5px; fill: #575B5F; }
+  .node-title { font-size: 12.5px; font-weight: 700; fill: #111111; }
+  .node-title-blue { font-size: 12.5px; font-weight: 700; fill: #0F5CA8; }
+  .node-body { font-size: 11px; fill: #3A3F44; }
+  .node-muted { font-size: 10.5px; fill: #575B5F; }
+  .num-blue { font-weight: 700; fill: #0F5CA8; }
+  .num-red { font-weight: 700; fill: #C2412D; }
+  .num-dark { font-weight: 700; fill: #111111; }
+  .flow-label { font-size: 10.5px; font-weight: 600; fill: #575B5F; }
+  .flow-blue { font-size: 10.5px; font-weight: 600; fill: #0F5CA8; }
+  .flow-red { font-size: 11px; font-weight: 700; fill: #C2412D; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 750" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#575B5F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#0F5CA8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2412D"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Ground -->
+  <rect x="0" y="0" width="1200" height="750" fill="#FFFFFF"/>
+
+  <!-- Single Declarative Heading -->
+  <text x="48" y="45" class="title">电力市场将基尔霍夫物理约束实时编译为价格信号，借四维解耦破解能源不可能三角</text>
+  <line x1="48" y1="60" x2="1152" y2="60" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 1: SECURITY ZONE I (PHYSICAL GRID & REAL-TIME EXECUTION)         -->
+  <!-- y = 78 to 192                                                          -->
+  <!-- ====================================================================== -->
+  <!-- Left Zone Rail -->
+  <line x1="48" y1="84" x2="48" y2="184" stroke="#111111" stroke-width="2.5"/>
+  <text x="60" y="102" class="zone-title">安全 I 区</text>
+  <text x="60" y="121" class="zone-sub">物理电网与</text>
+  <text x="60" y="136" class="zone-sub">实时执行层</text>
+  <text x="60" y="158" class="node-muted">SCADA / AGC</text>
+  <text x="60" y="173" class="node-muted">TMR 关口计量</text>
+
+  <!-- 3 Open Schematic Modules inside Zone I (x=176 to 934) -->
+  <!-- Module 1.1: Sources & Storage (x=176..430) -->
+  <rect x="176" y="84" width="254" height="100" fill="#FFFFFF" stroke="#B8BEC4" stroke-width="1"/>
+  <line x1="176" y1="84" x2="430" y2="84" stroke="#111111" stroke-width="2"/>
+  <text x="190" y="106" class="node-title">电源与新型储能集群</text>
+  <text x="190" y="127" class="node-body">全国总装机 <tspan class="num-dark">38.91亿 kW</tspan></text>
+  <text x="190" y="146" class="node-body">风光 <tspan class="num-blue">18.42亿 kW</tspan>（占装机 47.3%）</text>
+  <text x="190" y="165" class="node-body">风光发电仅占 <tspan class="num-red">21.7%</tspan> · 储能 <tspan class="num-dark">1.36亿 kW</tspan></text>
+
+  <!-- Module 1.2: Transmission Grid Physics (x=456..692) -->
+  <rect x="456" y="84" width="236" height="100" fill="#FFFFFF" stroke="#B8BEC4" stroke-width="1"/>
+  <line x1="456" y1="84" x2="692" y2="84" stroke="#111111" stroke-width="2"/>
+  <text x="470" y="106" class="node-title">输配电网物理约束</text>
+  <text x="470" y="127" class="node-body">光速发用瞬时平衡（<tspan class="num-dark">50 Hz</tspan>）</text>
+  <text x="470" y="146" class="node-body">基尔霍夫潮流不可定向路由</text>
+  <text x="470" y="165" class="node-body">线路断面热稳与暂态安全边界</text>
+
+  <!-- Module 1.3: TMR Metering & Load Execution (x=718..934) -->
+  <rect x="718" y="84" width="216" height="100" fill="#FFFFFF" stroke="#B8BEC4" stroke-width="1"/>
+  <line x1="718" y1="84" x2="934" y2="84" stroke="#111111" stroke-width="2"/>
+  <text x="732" y="106" class="node-title">TMR计量与负荷执行</text>
+  <text x="732" y="127" class="node-body">关口 <tspan class="num-dark">15分钟</tspan>（<tspan class="num-dark">96点/日</tspan>）计量</text>
+  <text x="732" y="146" class="node-body">AGC 自动发电控制跟踪曲线</text>
+  <text x="732" y="165" class="node-body">源网荷储毫秒至分钟级响应</text>
+
+  <!-- Horizontal physical connectors inside Layer 1 -->
+  <line x1="430" y1="134" x2="454" y2="134" stroke="#575B5F" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+  <line x1="692" y1="134" x2="716" y2="134" stroke="#575B5F" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+  <!-- Corridor between Layer 1 and Layer 2 (y = 184 to 224) -->
+  <line x1="48" y1="204" x2="942" y2="204" stroke="#D8DCE0" stroke-width="1"/>
+  <!-- Telemetry DOWN: x=264 -->
+  <line x1="264" y1="184" x2="264" y2="222" stroke="#575B5F" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <text x="274" y="208" class="flow-label halo">实时量测、网架状态与TMR曲线下传</text>
+  <!-- AGC Control UP: x=636 -->
+  <line x1="636" y1="224" x2="636" y2="186" stroke="#0F5CA8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <text x="646" y="208" class="flow-blue halo">安全可行出力计划回传执行（AGC）</text>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 2: SECURITY ZONE II (FOCAL: SCUC/SCED/LMP & AC N-1 CHECK)        -->
+  <!-- y = 224 to 424                                                         -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="228" x2="48" y2="416" stroke="#0F5CA8" stroke-width="3"/>
+  <text x="60" y="248" class="zone-title-blue">安全 II 区</text>
+  <text x="60" y="267" class="zone-sub" style="fill:#0F5CA8">物理与经济联合</text>
+  <text x="60" y="282" class="zone-sub" style="fill:#0F5CA8">出清计算中枢</text>
+  <text x="60" y="305" class="node-muted">现货技术支持</text>
+  <text x="60" y="320" class="node-muted">核心优化引擎</text>
+
+  <!-- 4-Step Pipeline Row (y = 228 to 306, x = 176 to 934) -->
+  <!-- Step 1: SE (x=176..342, w=166) -->
+  <rect x="176" y="228" width="166" height="76" fill="#FFFFFF" stroke="#0F5CA8" stroke-width="1.2"/>
+  <text x="188" y="249" class="node-title-blue">1 状态估计 SE</text>
+  <text x="188" y="269" class="node-body">校准实时拓扑网架</text>
+  <text x="188" y="288" class="node-body">生成断面潮流边界</text>
+
+  <!-- Step 2: SCUC (x=368..540, w=172) -->
+  <rect x="368" y="228" width="172" height="76" fill="#FFFFFF" stroke="#0F5CA8" stroke-width="1.5"/>
+  <text x="380" y="249" class="node-title-blue">2 机组组合 SCUC</text>
+  <text x="380" y="269" class="node-body">混合整数规划 MILP</text>
+  <text x="380" y="288" class="node-body">优化全网开停机方案</text>
+
+  <!-- Step 3: SCED (x=566..738, w=172) -->
+  <rect x="566" y="228" width="172" height="76" fill="#FFFFFF" stroke="#0F5CA8" stroke-width="1.5"/>
+  <text x="578" y="249" class="node-title-blue">3 经济调度 SCED</text>
+  <text x="578" y="269" class="node-body">线性规划 DC-OPF</text>
+  <text x="578" y="288" class="node-body">计算各时段精确出力</text>
+
+  <!-- Step 4: LMP (x=764..934, w=170) -->
+  <rect x="764" y="228" width="170" height="76" fill="#FFFFFF" stroke="#0F5CA8" stroke-width="1.8"/>
+  <line x1="764" y1="228" x2="934" y2="228" stroke="#0F5CA8" stroke-width="3"/>
+  <text x="776" y="249" class="node-title-blue">4 节点边际电价 LMP</text>
+  <text x="776" y="269" class="node-body">系统能量价 + 阻塞价</text>
+  <text x="776" y="288" class="node-body">内生时空稀缺度信号</text>
+
+  <!-- Pipeline Arrows -->
+  <line x1="342" y1="266" x2="366" y2="266" stroke="#0F5CA8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="540" y1="266" x2="564" y2="266" stroke="#0F5CA8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="738" y1="266" x2="762" y2="266" stroke="#0F5CA8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom Row of Layer 2 (y = 338 to 416):
+       Left corridor (x=176..224): clean open shaft for Zone III -> SCUC red bid/contract feed
+       Center-left: AC N-1 Closed Security Loop (x=224..544, w=320)
+       Right: Verified Engineering Benchmarks (x=566..934, open typographic strip) -->
+  <rect x="224" y="338" width="320" height="78" fill="#FFFFFF" stroke="#0F5CA8" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="238" y="359" class="node-title-blue">交流潮流 AC 基态与 N-1 安全校核闭环</text>
+  <text x="238" y="379" class="node-body">校核全网输电断面与故障预案，一旦发生越限，</text>
+  <text x="238" y="398" class="node-body">自动回写割约束至 SCUC/SCED 迭代至100%安全</text>
+
+  <!-- Iterative loop arrows between SCUC/SCED and AC N-1 -->
+  <!-- Down from SCED (x=612 -> elbow left into AC check at x=524, y=336) -->
+  <polyline points="612,304 612,322 524,322 524,336" fill="none" stroke="#0F5CA8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <text x="568" y="317" text-anchor="middle" class="flow-blue">潮流送检</text>
+  <!-- Up from AC check back to SCUC (x=488) -->
+  <line x1="488" y1="338" x2="488" y2="306" stroke="#C2412D" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <text x="442" y="325" text-anchor="middle" class="flow-red" style="font-size:10px">越限回写割约束</text>
+
+  <!-- Engineering Benchmarks Strip (Open typographic layout, no box!) -->
+  <line x1="566" y1="338" x2="934" y2="338" stroke="#D8DCE0" stroke-width="1"/>
+  <text x="566" y="357" class="node-title">国产求解器与出清工程实证标杆</text>
+  <text x="566" y="377" class="node-body">· 南方区域天权求解器：<tspan class="num-blue">&gt;6,000</tspan> 模型节点、<tspan class="num-blue">&gt;120万</tspan> 出清变量</text>
+  <text x="566" y="396" class="node-body">· 实时出清 <tspan class="num-dark">15分钟</tspan>，晋浙蒙西渝赣达 <tspan class="num-blue">5分钟（288次/日）</tspan></text>
+  <text x="566" y="415" class="node-body">· 准入硬门槛：<tspan class="num-dark">394号文</tspan> 强制独立第三方技术支持系统校验</text>
+
+  <!-- ====================================================================== -->
+  <!-- PHYSICAL AIR-GAP SECURITY BOUNDARY BAND (y = 436 to 476)               -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="448" x2="942" y2="448" stroke="#C2412D" stroke-width="1.3" stroke-dasharray="7,4"/>
+  <line x1="48" y1="454" x2="942" y2="454" stroke="#C2412D" stroke-width="1.3" stroke-dasharray="7,4"/>
+
+  <!-- Solid white clear-gap mask so double dashed barrier cleanly breaks around text -->
+  <rect x="442" y="440" width="228" height="22" fill="#FFFFFF"/>
+  <text x="556" y="455" text-anchor="middle" class="flow-red">安全 II / III 区横向物理单向隔离光闸带</text>
+
+  <!-- Left penetration UP: Zone III -> routed around AC N-1 cleanly into 2 SCUC bottom edge (x=388, y=306) -->
+  <polyline points="198,494 198,322 388,322 388,306" fill="none" stroke="#C2412D" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="208" y="476" class="flow-red" style="font-size:10.5px; font-weight:600">正向隔离：申报量价与合同曲线传入 SCUC</text>
+
+  <!-- Right penetration DOWN: Zone II -> Zone III routed cleanly along right corridor (x=950) -->
+  <polyline points="934,266 950,266 950,532 936,532" fill="none" stroke="#0F5CA8" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="938" y="476" text-anchor="end" class="flow-blue" style="font-size:10.5px">反向隔离：出清计划与LMP电价下发</text>
+
+  <!-- ====================================================================== -->
+  <!-- LAYER 3: SECURITY ZONE III (MARKET PLATFORM & 4D VALUE DECOUPLING)     -->
+  <!-- y = 490 to 724                                                         -->
+  <!-- ====================================================================== -->
+  <line x1="48" y1="494" x2="48" y2="718" stroke="#575B5F" stroke-width="2.5"/>
+  <text x="60" y="514" class="zone-title">安全 III 区</text>
+  <text x="60" y="533" class="zone-sub">市场交易组织与</text>
+  <text x="60" y="548" class="zone-sub">资金清算层</text>
+  <text x="60" y="572" class="node-muted">电力交易平台</text>
+  <text x="60" y="587" class="node-muted">日清月结账单</text>
+
+  <!-- Upper strip of Zone III (y = 494 to 574): Time-scale coupling + Clearing rhythm -->
+  <rect x="176" y="494" width="446" height="76" fill="#FFFFFF" stroke="#B8BEC4" stroke-width="1"/>
+  <text x="190" y="515" class="node-title">多时间尺度合约耦合</text>
+  <text x="190" y="536" class="node-body"><tspan class="num-dark">中长期差价合约稳底盘</tspan>（2025占 95.7%，2026前10月占 89.0%）</text>
+  <text x="190" y="556" class="node-body">→ <tspan class="num-blue">D-1 日前出清</tspan> → <tspan class="num-blue">实时偏差结算</tspan>（2026前10月现货占 11.0%）</text>
+
+  <rect x="642" y="494" width="292" height="76" fill="#FFFFFF" stroke="#B8BEC4" stroke-width="1"/>
+  <text x="656" y="515" class="node-title">96点计量与日清月结清算节拍</text>
+  <text x="656" y="536" class="node-body"><tspan class="num-dark">D+1</tspan> 推计量 → <tspan class="num-dark">D+3</tspan> 日清 → <tspan class="num-dark">M+1</tspan> 月结</text>
+  <text x="656" y="556" class="node-body"><tspan class="num-dark">1217号文</tspan> 明确禁设不平衡资金池</text>
+
+  <line x1="622" y1="532" x2="640" y2="532" stroke="#575B5F" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+  <!-- Lower strip of Zone III (y = 592 to 718): Four-Dimensional Value Decoupling -->
+  <text x="176" y="606" class="node-title">四维价值解耦入账机制（按安全、绿色、经济三维度独立定价）</text>
+
+  <!-- 4 Equal Open Columns (total width 758px: 4 x 176px + 3 x 18px gap = 758px) -->
+  <!-- Col 1: x=176..352 -->
+  <line x1="176" y1="620" x2="352" y2="620" stroke="#0F5CA8" stroke-width="2.2"/>
+  <text x="176" y="640" class="node-title-blue">电能量时空价</text>
+  <text x="176" y="660" class="node-body">现货 LMP 精确反映</text>
+  <text x="176" y="678" class="node-body">分时分地稀缺程度</text>
+  <text x="176" y="698" class="node-muted">对应经济高效目标</text>
+
+  <!-- Col 2: x=370..546 -->
+  <line x1="370" y1="620" x2="546" y2="620" stroke="#0F5CA8" stroke-width="2.2"/>
+  <text x="370" y="640" class="node-title-blue">新能源差价机制</text>
+  <text x="370" y="660" class="node-body"><tspan class="num-dark">136号文</tspan> 市场外多退少补</text>
+  <text x="370" y="678" class="node-body">平滑收益不扭曲实时出清</text>
+  <text x="370" y="698" class="node-muted">对应绿色低碳目标</text>
+
+  <!-- Col 3: x=564..740 -->
+  <line x1="564" y1="620" x2="740" y2="620" stroke="#111111" stroke-width="2.2"/>
+  <text x="564" y="640" class="node-title">顶峰容量底薪</text>
+  <text x="564" y="660" class="node-body"><tspan class="num-dark">114号文</tspan> 煤电 ≥165元/kW·年</text>
+  <text x="564" y="678" class="node-body">首建独立储能容量折算</text>
+  <text x="564" y="698" class="node-muted">对应可靠保供目标</text>
+
+  <!-- Col 4: x=758..934 -->
+  <line x1="758" y1="620" x2="934" y2="620" stroke="#111111" stroke-width="2.2"/>
+  <text x="758" y="640" class="node-title">辅助服务价值</text>
+  <text x="758" y="660" class="node-body"><tspan class="num-dark">411号文</tspan> 调频与备用定价</text>
+  <text x="758" y="678" class="node-body">现货连续区取消独立调峰</text>
+  <text x="758" y="698" class="node-muted">对应瞬时稳定目标</text>
+
+  <!-- Subtle bottom hairlines for the 4 columns -->
+  <line x1="176" y1="714" x2="934" y2="714" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT FEEDBACK LOOP: PRICE SIGNALS DRIVING AUTONOMOUS RESPONSE         -->
+  <!-- x = 972 to 1152                                                        -->
+  <!-- ====================================================================== -->
+  <!-- Continuous return rail from Zone III right side UP into Zone I right side -->
+  <polyline points="934,660 976,660 976,134 938,134" fill="none" stroke="#0F5CA8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <!-- Directional upward arrow chevron along the vertical spine for instant readability -->
+  <line x1="976" y1="420" x2="976" y2="392" stroke="#0F5CA8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Feedback Corridor Header & Two Empirical Blocks (unboxed, clean top rule) -->
+  <text x="994" y="106" class="node-title-blue">闭合价格反馈环</text>
+  <text x="994" y="124" class="node-muted">电价驱动源网荷储自主响应</text>
+  <text x="994" y="140" class="node-muted">替代纯行政指令调度</text>
+
+  <!-- Block A: Peak High-Price Response -->
+  <line x1="994" y1="226" x2="1152" y2="226" stroke="#C2412D" stroke-width="2"/>
+  <text x="994" y="248" class="node-title" style="fill:#C2412D">尖峰高价激励</text>
+  <text x="994" y="270" class="node-body">唤出煤电顶峰保供</text>
+  <text x="994" y="289" class="node-body">蒙西火电受阻率</text>
+  <text x="994" y="307" class="node-body"><tspan class="num-blue">13.7% → 4.9%</tspan></text>
+  <text x="994" y="332" class="node-body">引导用户主动削峰</text>
+  <text x="994" y="351" class="node-body">山东 <tspan class="num-dark">446万</tspan> 工商业</text>
+  <text x="994" y="369" class="node-body">晚峰移荷 <tspan class="num-blue">225万 kW</tspan></text>
+
+  <!-- Block B: Midday Low/Negative Price Response -->
+  <line x1="994" y1="448" x2="1152" y2="448" stroke="#0F5CA8" stroke-width="2"/>
+  <text x="994" y="470" class="node-title-blue">午间低价与负价信号</text>
+  <text x="994" y="492" class="node-body">劝退过剩时段发电</text>
+  <text x="994" y="511" class="node-body">引导储能充电与填谷</text>
+  <text x="994" y="534" class="node-body">山东午间腾出消纳空间</text>
+  <text x="994" y="553" class="node-body"><tspan class="num-blue">583万 kW</tspan></text>
+
+  <!-- Subtle connector ticks from vertical spine to the two response blocks -->
+  <line x1="976" y1="296" x2="990" y2="296" stroke="#C2412D" stroke-width="1.2"/>
+  <line x1="976" y1="504" x2="990" y2="504" stroke="#0F5CA8" stroke-width="1.2"/>
+</svg>
+</body>
+</html>

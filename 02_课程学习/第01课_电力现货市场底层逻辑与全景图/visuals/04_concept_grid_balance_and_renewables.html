@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新型电力系统“源—网—荷—储”瞬时平衡与新能源冲击概念图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 560px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg {
+    display: block;
+    width: 960px;
+    height: 560px;
+    background: #FFFFFF;
+  }
+  .title { font-size: 16.5px; font-weight: 700; fill: #111111; letter-spacing: -0.2px; }
+  .legend { font-size: 9.8px; font-weight: 500; fill: #575B5F; }
+  .sec-hd { font-size: 11.5px; font-weight: 700; fill: #111111; }
+  .card-hd { font-size: 10.8px; font-weight: 700; fill: #111111; }
+  .body { font-size: 9.2px; font-weight: 400; fill: #575B5F; }
+  .body-dk { font-size: 9.4px; font-weight: 600; fill: #22262A; }
+  .badge { font-size: 9px; font-weight: 700; }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F52BA"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#C26D00"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0F294A"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D9480F"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">新型电力系统“源—网—荷—储”瞬时平衡与新能源冲击概念图</text>
+  <g transform="translate(620, 26)">
+    <rect x="0" y="-7.5" width="10" height="8" rx="1.5" fill="#0D7A5F"/>
+    <text x="14" y="0" class="legend">零边际成本新能源 / 储能</text>
+    <rect x="142" y="-7.5" width="10" height="8" rx="1.5" fill="#C26D00"/>
+    <text x="156" y="0" class="legend">火电刚性支撑</text>
+    <rect x="234" y="-7.5" width="10" height="8" rx="1.5" fill="#D9480F"/>
+    <text x="248" y="0" class="legend">失衡与负电价</text>
+  </g>
+  <line x1="24" y1="42" x2="936" y2="42" stroke="#D8DCE0" stroke-width="1"/>
+
+  <!-- ==================== LEFT ZONE: 供给侧 (源) x: 24..332, y: 54..384 ==================== -->
+  <rect x="24" y="54" width="308" height="330" rx="5" fill="#FAFBFD" stroke="#D8DCE0" stroke-width="1.2"/>
+  <rect x="24" y="54" width="308" height="26" rx="5" fill="#0F294A"/>
+  <text x="38" y="71" font-size="11" font-weight="700" fill="#FFFFFF">源 · 发电供给侧（高波动与物理刚性并存）</text>
+
+  <!-- Supply 1: Solar PV -->
+  <g transform="translate(36, 92)">
+    <rect width="284" height="82" rx="4" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.2"/>
+    <!-- Solar Panel + Sun Vector Icon -->
+    <g transform="translate(12, 16)" stroke="#0D7A5F" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="8" r="4.5" fill="#DCF4EA"/>
+      <line x1="32" y1="0" x2="32" y2="1.5"/>
+      <line x1="40" y1="8" x2="41.5" y2="8"/>
+      <line x1="37.5" y1="2.5" x2="38.8" y2="1.2"/>
+      <path d="M2,38 L10,18 H34 L26,38 Z" fill="#FFFFFF"/>
+      <line x1="6" y1="28" x2="30" y2="28"/>
+      <line x1="18" y1="18" x2="10" y2="38"/>
+      <line x1="26" y1="18" x2="18" y2="38"/>
+      <line x1="14" y1="38" x2="14" y2="45"/>
+      <line x1="9" y1="45" x2="19" y2="45"/>
+    </g>
+    <text x="64" y="21" class="card-hd" fill="#0D7A5F">光伏发电 · 午间集中爆发</text>
+    <text x="64" y="36" class="body-dk">2025 装机 12.02 亿 kW（30.9%）｜电量 11.1%</text>
+    <text x="64" y="51" class="body">• 边际燃料成本 ≈ 0 元/MWh，优先上网</text>
+    <text x="64" y="65" class="body">• 11:00–14:00 剧烈压低净负荷，日落后骤降</text>
+  </g>
+
+  <!-- Supply 2: Wind -->
+  <g transform="translate(36, 184)">
+    <rect width="284" height="82" rx="4" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.2"/>
+    <!-- Wind Turbine Vector Icon -->
+    <g transform="translate(14, 15)" stroke="#0F52BA" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="16" x2="18" y2="46"/>
+      <line x1="11" y1="46" x2="25" y2="46"/>
+      <path d="M18,16 L18,2"/>
+      <path d="M18,16 L30,23"/>
+      <path d="M18,16 L6,23"/>
+      <circle cx="18" cy="16" r="2.2" fill="#0F52BA"/>
+      <!-- Wind streaks -->
+      <path d="M2,8 Q8,6 12,8" stroke-width="1.1" opacity="0.6"/>
+      <path d="M26,34 Q32,32 36,34" stroke-width="1.1" opacity="0.6"/>
+    </g>
+    <text x="64" y="21" class="card-hd" fill="#0F52BA">风力发电 · 随机波动反调峰</text>
+    <text x="64" y="36" class="body-dk">2025 装机 6.40 亿 kW（16.4%）｜电量 10.7%</text>
+    <text x="64" y="51" class="body">• 夜间与春秋季大发，常与低负荷窗口叠加</text>
+    <text x="64" y="65" class="body">• 气象突变引发实时出力偏差，冲击系统平衡</text>
+  </g>
+
+  <!-- Supply 3: Thermal / Coal Floor -->
+  <g transform="translate(36, 276)">
+    <rect width="284" height="96" rx="4" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.2"/>
+    <!-- Thermal Power Plant Vector Icon -->
+    <g transform="translate(13, 20)" stroke="#C26D00" stroke-width="1.4" fill="none" stroke-linejoin="round">
+      <path d="M3,44 L7,14 H17 L21,44 Z" fill="#FFFFFF"/>
+      <path d="M24,44 L27,22 H35 L38,44 Z" fill="#FFFFFF"/>
+      <line x1="1" y1="44" x2="40" y2="44"/>
+      <path d="M10,10 C12,5 17,6 19,2" stroke-linecap="round"/>
+      <path d="M29,18 C31,14 35,15 37,12" stroke-linecap="round"/>
+    </g>
+    <text x="64" y="21" class="card-hd" fill="#C26D00">传统煤电 · 最小出力底线与顶峰主力</text>
+    <text x="64" y="36" class="body-dk">39.6% 装机承担 59.8% 电量 · 爬坡与保供基石</text>
+    <text x="64" y="51" class="body">• 存在最小技术出力 P<tspan dy="2" font-size="7.2">min</tspan><tspan dy="-2"> 与高昂温/冷态启停成本</tspan></text>
+    <text x="64" y="65" class="body">• 停机需受最小停机时长约束，易错失晚峰盈利</text>
+    <text x="64" y="80" font-size="9" font-weight="700" fill="#D9480F">→ 午间过剩时宁报负价“买发电权”保开机！</text>
+  </g>
+
+  <!-- ==================== CENTER ZONE: 50Hz 物理平衡天平 (网) x: 356..604, y: 54..384 ==================== -->
+  <rect x="356" y="54" width="248" height="330" rx="5" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.5"/>
+  <rect x="356" y="54" width="248" height="26" rx="5" fill="#0F52BA"/>
+  <text x="480" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">网 · 50.00 Hz 瞬时物理平衡支点</text>
+
+  <!-- 50Hz Precision Frequency Gauge -->
+  <g transform="translate(480, 146)">
+    <!-- Semi-circle arc -->
+    <path d="M -56 0 A 56 56 0 0 1 56 0" fill="none" stroke="#E2E6EC" stroke-width="8" stroke-linecap="round"/>
+    <!-- Left green/orange overload zone -->
+    <path d="M -56 0 A 56 56 0 0 1 -22 -51" fill="none" stroke="#D9480F" stroke-width="8" stroke-linecap="round"/>
+    <!-- Center safe green zone -->
+    <path d="M -18 -53 A 56 56 0 0 1 18 -53" fill="none" stroke="#0D7A5F" stroke-width="8"/>
+    <!-- Right peak deficit zone -->
+    <path d="M 22 -51 A 56 56 0 0 1 56 0" fill="none" stroke="#C26D00" stroke-width="8" stroke-linecap="round"/>
+    <!-- Needle pointing to 50.00 Hz -->
+    <line x1="0" y1="0" x2="0" y2="-45" stroke="#0F294A" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="5" fill="#0F294A"/>
+    <text x="0" y="20" text-anchor="middle" font-size="16" font-weight="700" fill="#0F294A">50.00 Hz</text>
+    <text x="0" y="34" text-anchor="middle" font-size="9" font-weight="600" fill="#575B5F">发 = 用（毫秒至 15min 实时相等）</text>
+    <text x="-58" y="13" text-anchor="middle" font-size="8.2" font-weight="700" fill="#D9480F">&gt;50 Hz</text>
+    <text x="58" y="13" text-anchor="middle" font-size="8.2" font-weight="700" fill="#C26D00">&lt;50 Hz</text>
+  </g>
+
+  <!-- Balance Fulcrum Beam & Pylon Graphic -->
+  <g transform="translate(480, 232)">
+    <!-- Balance beam -->
+    <line x1="-96" y1="0" x2="96" y2="0" stroke="#0F294A" stroke-width="3" stroke-linecap="round"/>
+    <!-- Left Pan hanger -->
+    <line x1="-88" y1="0" x2="-88" y2="14" stroke="#0F294A" stroke-width="1.3"/>
+    <path d="M -104 14 H -72 L -76 22 H -100 Z" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.2"/>
+    <text x="-88" y="19.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0D7A5F">供给</text>
+    <!-- Right Pan hanger -->
+    <line x1="88" y1="0" x2="88" y2="14" stroke="#0F294A" stroke-width="1.3"/>
+    <path d="M 72 14 H 104 L 100 22 H 76 Z" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.2"/>
+    <text x="88" y="19.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0F52BA">需求</text>
+    <!-- Center Fulcrum Pylon -->
+    <polygon points="0,0 -13,26 13,26" fill="#0F294A"/>
+    <line x1="-22" y1="26" x2="22" y2="26" stroke="#0F294A" stroke-width="2"/>
+  </g>
+
+  <!-- Two Extreme Tilt Alert Boxes inside Center Zone -->
+  <rect x="368" y="269" width="224" height="49" rx="3.5" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.1"/>
+  <text x="378" y="284.5" class="badge" fill="#D9480F">① 午间光伏过剩（供 &gt; 需）</text>
+  <text x="378" y="299" class="body">净负荷跌破深调红线 → 弃风弃光 / 触发负电价</text>
+  <text x="378" y="311.5" font-size="8.4" fill="#D9480F">实证：山东 2025 负电价 &gt;1500h，低至 -80 元/MWh</text>
+
+  <rect x="368" y="325" width="224" height="49" rx="3.5" fill="#FFF9F0" stroke="#C26D00" stroke-width="1.1"/>
+  <text x="378" y="340.5" class="badge" fill="#C26D00">② 傍晚日落顶峰（需 &gt; 供）</text>
+  <text x="378" y="355" class="body">光伏归零叠加晚高峰 → 3h 陡峭爬坡，尖峰稀缺</text>
+  <text x="378" y="367.5" font-size="8.4" fill="#C26D00">现货冲高至 1000–1500 元/MWh 激励灵活顶峰</text>
+
+  <!-- Connectors Left -> Center -> Right -->
+  <line x1="332" y1="133" x2="354" y2="133" stroke="#0D7A5F" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="332" y1="225" x2="354" y2="225" stroke="#0F52BA" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="332" y1="324" x2="354" y2="324" stroke="#C26D00" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <line x1="604" y1="133" x2="626" y2="133" stroke="#0F294A" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <!-- Bidirectional arrows for Storage & VPP -->
+  <path d="M 604 220 L 626 220" fill="none" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 628 234 L 606 234" fill="none" stroke="#C26D00" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <path d="M 604 320 L 626 320" fill="none" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M 628 334 L 606 334" fill="none" stroke="#0F52BA" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== RIGHT ZONE: 需求与调节侧 (荷·储) x: 628..936, y: 54..384 ==================== -->
+  <rect x="628" y="54" width="308" height="330" rx="5" fill="#FAFBFD" stroke="#D8DCE0" stroke-width="1.2"/>
+  <rect x="628" y="54" width="308" height="26" rx="5" fill="#0D7A5F"/>
+  <text x="642" y="71" font-size="11" font-weight="700" fill="#FFFFFF">荷 · 储 · 负荷需求与时空灵活调节器</text>
+
+  <!-- Demand 1: Industrial & Residential Load -->
+  <g transform="translate(640, 92)">
+    <rect width="284" height="82" rx="4" fill="#F4F7FB" stroke="#0F294A" stroke-width="1.2"/>
+    <!-- Factory + Home Load Icon -->
+    <g transform="translate(13, 18)" stroke="#0F294A" stroke-width="1.4" fill="none" stroke-linejoin="round">
+      <path d="M2,40 V20 L11,26 V20 L20,26 V16 H34 V40 Z" fill="#FFFFFF"/>
+      <line x1="26" y1="16" x2="26" y2="7"/>
+      <line x1="31" y1="16" x2="31" y2="7"/>
+      <line x1="25" y1="7" x2="32" y2="7"/>
+      <rect x="23" y="29" width="7" height="11"/>
+    </g>
+    <text x="62" y="21" class="card-hd" fill="#0F294A">工商业与居民用电负荷</text>
+    <text x="62" y="36" class="body-dk">2025 全社会用电首破 10.37 万亿 kWh</text>
+    <text x="62" y="51" class="body">• 午间小谷、18:00–20:00 晚高峰双峰曲线</text>
+    <text x="62" y="65" class="body">• 响应现货分时价差，主动“移峰填谷”降本</text>
+  </g>
+
+  <!-- Demand 2: Independent Storage (Shock Absorber) -->
+  <g transform="translate(640, 184)">
+    <rect width="284" height="96" rx="4" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.5"/>
+    <!-- Battery Storage Rack Icon -->
+    <g transform="translate(14, 21)" stroke="#0D7A5F" stroke-width="1.45" fill="none" stroke-linejoin="round">
+      <rect x="4" y="6" width="28" height="38" rx="3" fill="#FFFFFF"/>
+      <rect x="11" y="2" width="14" height="4" rx="1" fill="#0D7A5F"/>
+      <rect x="8" y="12" width="20" height="7" rx="1" fill="#DCF4EA"/>
+      <rect x="8" y="22" width="20" height="7" rx="1" fill="#DCF4EA"/>
+      <rect x="8" y="32" width="20" height="7" rx="1" fill="#0D7A5F"/>
+    </g>
+    <text x="62" y="21" class="card-hd" fill="#0D7A5F">独立新型储能 · 能量时空搬运器</text>
+    <text x="62" y="36" class="body-dk">2025 投运 1.36 亿 kW / 3.51 亿 kWh（2.58h）</text>
+    <text x="62" y="52" font-size="9.2" font-weight="600" fill="#0D7A5F">▲ 午间充电：吸收光伏过剩与负电价</text>
+    <text x="62" y="67" font-size="9.2" font-weight="600" fill="#C26D00">▼ 晚峰放电：削平尖峰负荷，赚取价差</text>
+    <text x="62" y="82" class="body">叠加调频辅助服务 + 114 号文容量电价收益</text>
+  </g>
+
+  <!-- Demand 3: VPP & Demand Response -->
+  <g transform="translate(640, 290)">
+    <rect width="284" height="82" rx="4" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.2"/>
+    <!-- VPP Nodes Icon -->
+    <g transform="translate(13, 18)" stroke="#0F52BA" stroke-width="1.4" fill="none" stroke-linecap="round">
+      <circle cx="19" cy="10" r="6" fill="#FFFFFF"/>
+      <circle cx="6" cy="34" r="4.5" fill="#FFFFFF"/>
+      <circle cx="19" cy="36" r="4.5" fill="#FFFFFF"/>
+      <circle cx="32" cy="34" r="4.5" fill="#FFFFFF"/>
+      <line x1="15" y1="15" x2="8" y2="30"/>
+      <line x1="19" y1="16" x2="19" y2="31"/>
+      <line x1="23" y1="15" x2="30" y2="30"/>
+    </g>
+    <text x="62" y="21" class="card-hd" fill="#0F52BA">虚拟电厂 VPP 与车网互动（V2G）</text>
+    <text x="62" y="36" class="body-dk">VPP 调节 &gt;1600 万 kW · 车网聚合 &gt;1900 万 kW</text>
+    <text x="62" y="51" class="body">• 聚合空调、充电桩、工业可调负荷柔性响应</text>
+    <text x="62" y="65" class="body">• 如山西晚峰储能 + VPP 双向调节占负荷 6%</text>
+  </g>
+
+  <!-- ==================== LOWER CAUSAL CHAIN STRIP (y: 404..542) ==================== -->
+  <text x="24" y="418" class="sec-hd">底层因果链：为什么高比例新能源必然倒逼建设电力现货市场？</text>
+
+  <!-- Box 1: Scissors -->
+  <rect x="24" y="428" width="284" height="112" rx="4" fill="#F4F7FB" stroke="#0F52BA" stroke-width="1.2"/>
+  <rect x="24" y="428" width="284" height="22" rx="3" fill="#0F52BA"/>
+  <text x="36" y="443" font-size="10" font-weight="700" fill="#FFFFFF">① 物理现实：“47.3% 装机 vs 21.8% 电量”</text>
+  <text x="36" y="467" class="body-dk">2025 风光装机 18.42 亿 kW 实现“三连超”</text>
+  <text x="36" y="483" class="body">• 装机近半但发电仅略超两成，出力高度扎堆</text>
+  <text x="36" y="498" class="body">• 电厂平均利用小时降至 3,119 h（降 312 h）</text>
+  <text x="36" y="513" class="body">• 火电发电量十年首降，却仍须兜底晚峰保供</text>
+  <text x="36" y="529" font-size="9" font-weight="700" fill="#0F52BA">核心矛盾：电量充裕 ≠ 瞬时电力平衡</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="308" y1="484" x2="334" y2="484" stroke="#0F294A" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <!-- Box 2: Fixed Price Failure -->
+  <rect x="338" y="428" width="284" height="112" rx="4" fill="#FFF7F3" stroke="#D9480F" stroke-width="1.2"/>
+  <rect x="338" y="428" width="284" height="22" rx="3" fill="#D9480F"/>
+  <text x="350" y="443" font-size="10" font-weight="700" fill="#FFFFFF">② 传统机制失灵：计划调度与固定目录价失效</text>
+  <text x="350" y="467" class="body-dk">“按年算总账”与“按 5–15 min 算瞬时账”割裂</text>
+  <text x="350" y="483" class="body">• 固定标杆电价无法识别午间过剩与晚峰稀缺</text>
+  <text x="350" y="498" class="body">• 煤电深调亏损、储能无价差套利盈利坐标</text>
+  <text x="350" y="513" class="body">• 行政强制配储导致“建而不用”，效率低下</text>
+  <text x="350" y="529" font-size="9" font-weight="700" fill="#D9480F">迫切需求：发现高分辨率的分时分位置真价格</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="622" y1="484" x2="648" y2="484" stroke="#0D7A5F" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Box 3: Spot Market Solution -->
+  <rect x="652" y="428" width="284" height="112" rx="4" fill="#F2FAF7" stroke="#0D7A5F" stroke-width="1.3"/>
+  <rect x="652" y="428" width="284" height="22" rx="3" fill="#0D7A5F"/>
+  <text x="664" y="443" font-size="10" font-weight="700" fill="#FFFFFF">③ 制度破局：现货价格中枢 + 136/114 号文协同</text>
+  <text x="664" y="467" class="body-dk">谁在稀缺时段调节，谁就获得高额市场回报</text>
+  <text x="664" y="483" class="body">• 15 min / 5 min 节点边际电价自动指挥发用储</text>
+  <text x="664" y="498" class="body">• 136 号文取消强制配储，新能源全面入市竞价</text>
+  <text x="664" y="513" class="body">• 114 号文容量电价兜底煤电与独立储能固定成本</text>
+  <text x="664" y="529" font-size="9" font-weight="700" fill="#0D7A5F">落地进程：29 省级电网已实现现货连续结算</text>
+</svg>
+</body>
+</html>
