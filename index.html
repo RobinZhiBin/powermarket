@@ -16,14 +16,6 @@
   <section id="login-view" class="login-shell" aria-label="系统登录">
     <!-- Left Institutional Brand Panel -->
     <div class="login-brand">
-      <div class="login-brand-top">
-        <span class="brand-eyebrow">
-          <span class="offline-dot" aria-hidden="true"></span>
-          ENTERPRISE RESEARCH WORKBENCH · 100% OFFLINE
-        </span>
-        <span class="login-brand-pill" id="login-version-pill">V3.1.0 · UNIFIED AUTH</span>
-      </div>
-
       <div class="login-brand-main">
         <div class="brand-lockup">
           <div class="brand-emblem" aria-hidden="true">
@@ -42,9 +34,7 @@
           </div>
         </div>
 
-        <p class="brand-desc">
-          面向<strong>电网仿真 · 电力信息化 · AI 交易算法工程师</strong>的系统化研学与仿真工作台。穿透 SCUC/SCED 出清数学、LMP 节点电价、2025–2026 新能源全面入市规则与智能交易中台闭环。
-        </p>
+        <p class="brand-desc">新能源电力现货市场与交易研学平台</p>
 
         <!-- Engineered 3-Node Grid Topology + LMP Schematic SVG -->
         <div class="login-schematic-box" aria-hidden="true">
@@ -117,30 +107,21 @@
           </svg>
         </div>
 
-        <!-- Verified Real Workspace Stats -->
+        <!-- Minimal Inventory Summary -->
         <div class="login-stats-grid" id="login-stats-grid">
           <div class="login-stat-card">
-            <div class="login-stat-val" id="stat-login-policies">14 份 · 60 词条</div>
-            <div class="login-stat-label">一手政策 (.gov.cn) + 术语百科</div>
+            <div class="login-stat-val" id="stat-login-lessons">5 门课程</div>
           </div>
           <div class="login-stat-card">
-            <div class="login-stat-val" id="stat-login-pdfs">16 份 · 2,033 页</div>
-            <div class="login-stat-label">完整核验原版 PDF 资料库</div>
+            <div class="login-stat-val" id="stat-login-reports">1 篇研报</div>
           </div>
           <div class="login-stat-card">
-            <div class="login-stat-val" id="stat-login-curriculum">5 阶段 · 114 项</div>
-            <div class="login-stat-label">系统课题体系与实战清单</div>
+            <div class="login-stat-val" id="stat-login-diagrams">36 张图谱</div>
           </div>
           <div class="login-stat-card">
-            <div class="login-stat-val" id="stat-login-labs">5 课 · 1 研报 · 36 图 · 5 脚本</div>
-            <div class="login-stat-label">互动课堂 · 深度研报 · 图谱仿真</div>
+            <div class="login-stat-val" id="stat-login-pdfs">16 份 PDF</div>
           </div>
         </div>
-      </div>
-
-      <div class="login-brand-foot">
-        <span>规则基准：2023–2026（含 20 号令 · 1217 · 136 · 357 · 394 · 411 · 114 号文）</span>
-        <span class="mono">ZERO-CDN · FILE:// READY</span>
       </div>
     </div>
 
@@ -148,21 +129,20 @@
     <div class="login-form-pane">
       <div class="login-card">
         <div class="login-card-head">
-          <h2 class="login-card-title">统一账号登录</h2>
-          <p class="login-card-sub">请输入统一研学账号与访问密码；进入工作台后可在右上角随时切换专业视角</p>
+          <h2 class="login-card-title">系统登录</h2>
         </div>
 
         <form id="login-form" novalidate>
           <div class="form-field">
             <div class="form-label-row">
-              <label class="form-label" for="login-account">统一研学账号</label>
+              <label class="form-label" for="login-account">账号</label>
             </div>
             <input
               id="login-account"
               class="text-input"
               type="text"
               value=""
-              placeholder="请输入统一研学账号"
+              placeholder="请输入账号"
               autocomplete="username"
               required
             />
@@ -170,14 +150,14 @@
 
           <div class="form-field">
             <div class="form-label-row">
-              <label class="form-label" for="login-password">访问密码</label>
+              <label class="form-label" for="login-password">密码</label>
             </div>
             <div class="input-wrap">
               <input
                 id="login-password"
                 class="text-input has-suffix"
                 type="password"
-                placeholder="请输入访问密码"
+                placeholder="请输入密码"
                 autocomplete="current-password"
                 required
               />
@@ -196,28 +176,21 @@
               <input type="checkbox" id="login-remember" checked />
               <span>记住登录状态</span>
             </label>
-            <span class="mono" id="login-auth-mode-badge" style="font-size:11.5px; color:var(--ink-muted);">统一身份认证</span>
           </div>
 
           <div class="login-actions">
             <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-login-submit">
-              进入研学系统
+              登录
             </button>
           </div>
         </form>
 
-        <div class="login-footnote">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0; margin-top:2px;">
-            <rect x="4" y="11" width="16" height="10" rx="2"/>
-            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-          </svg>
-          <span>HTTPS 服务端统一认证保护 · 角色视角与学习进度保存在本地浏览器</span>
-        </div>
-
         <div class="login-offline-hint" id="login-offline-hint" hidden>
-          当前为本地离线模式，默认账号 <code class="mono">powermarket</code> / <code class="mono">PMS@2026</code>
+          离线模式：<code class="mono">powermarket</code> / <code class="mono">PMS@2026</code>
         </div>
       </div>
+
+      <footer class="login-copyright">copyright 金智科技 2027</footer>
     </div>
   </section>
 

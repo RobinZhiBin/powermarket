@@ -4055,13 +4055,8 @@
 
   function updateLoginModeUI() {
     const hintEl = document.getElementById("login-offline-hint");
-    const badgeEl = document.getElementById("login-auth-mode-badge");
-    if (state.authMode === "offline") {
-      if (hintEl) hintEl.hidden = false;
-      if (badgeEl) badgeEl.textContent = "本地离线模式";
-    } else {
-      if (hintEl) hintEl.hidden = true;
-      if (badgeEl) badgeEl.textContent = "HTTPS 服务端认证";
+    if (hintEl) {
+      hintEl.hidden = state.authMode !== "offline";
     }
   }
 
@@ -4091,24 +4086,14 @@
   function populateLoginStats() {
     if (!CATALOG || !CATALOG.stats) return;
     const s = CATALOG.stats;
-    const glTotal = getGlossaryCount();
-    document.getElementById("stat-login-policies").textContent =
-      s.policyTotal + " 份 · " + glTotal + " 词条";
-    document.getElementById("stat-login-pdfs").textContent =
-      s.totalPdfCount + " 份 · " + s.totalPdfPages.toLocaleString() + " 页";
-    document.getElementById("stat-login-curriculum").textContent =
-      s.stageCount + " 阶段 · " + s.checklistTotal + " 项";
-    document.getElementById("stat-login-labs").textContent =
-      s.lessonReadyCount +
-      " 课 · " +
-      (s.reportTotal || 0) +
-      " 研报 · " +
-      s.diagramTotal +
-      " 图 · " +
-      s.scriptCount +
-      " 脚本";
-    document.getElementById("login-version-pill").textContent =
-      "V" + CATALOG.meta.version + " · " + CATALOG.meta.generatedAt.slice(0, 10);
+    const lessonsEl = document.getElementById("stat-login-lessons");
+    const reportsEl = document.getElementById("stat-login-reports");
+    const diagramsEl = document.getElementById("stat-login-diagrams");
+    const pdfsEl = document.getElementById("stat-login-pdfs");
+    if (lessonsEl) lessonsEl.textContent = s.lessonReadyCount + " 门课程";
+    if (reportsEl) reportsEl.textContent = (s.reportTotal || 0) + " 篇研报";
+    if (diagramsEl) diagramsEl.textContent = s.diagramTotal + " 张图谱";
+    if (pdfsEl) pdfsEl.textContent = s.totalPdfCount + " 份 PDF";
   }
 
   function initEventListeners() {
@@ -4131,19 +4116,19 @@
       const remember = document.getElementById("login-remember").checked;
 
       if (!username) {
-        errEl.textContent = "请输入统一研学账号。";
+        errEl.textContent = "请输入账号。";
         accEl.focus();
         return;
       }
       if (!password) {
-        errEl.textContent = "请输入访问密码。";
+        errEl.textContent = "请输入密码。";
         pwdEl.focus();
         return;
       }
 
       errEl.textContent = "";
       submitBtn.disabled = true;
-      submitBtn.textContent = "正在验证...";
+      submitBtn.textContent = "登录中...";
 
       try {
         if (state.authMode === "server") {
@@ -4202,7 +4187,7 @@
         errEl.textContent = "无法连接认证服务，请检查网络后重试。";
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "进入研学系统";
+        submitBtn.textContent = "登录";
       }
     });
 
